@@ -1,0 +1,421 @@
+<div class="deliverables-page">
+
+  <div class="page-header">
+
+    <div>
+      <h1>My Deliverables</h1>
+      <p>Submit documents related to your internship.</p>
+    </div>
+
+    <button
+      class="btn btn-primary"
+      [disabled]="loading() || saving() || !internship()"
+      (click)="openCreateForm()">
+
+      <i class="bi bi-plus-lg me-2"></i>
+      New deliverable
+
+    </button>
+
+  </div>
+
+
+
+  @if (loading()) {
+
+    <div class="loading-container">
+      <div class="spinner-border text-primary"></div>
+      <p>Loading deliverables...</p>
+    </div>
+
+  } @else if (internship(); as stage) {
+
+    <div class="content-card p-4 mb-4">
+
+      <h5>{{ stage.sujet }}</h5>
+
+      <p class="text-muted mb-0">
+        {{ deliverables().length }} submitted deliverable(s)
+      </p>
+
+    </div>
+
+    <div class="content-card">
+
+      <div class="table-toolbar">
+
+        <div class="search-box">
+
+          <i class="bi bi-search"></i>
+
+          <input
+            type="search"
+            class="form-control"
+            placeholder="Search a deliverable..."
+            aria-label="Search a deliverable"
+            [value]="searchTerm()"
+            (input)="search($event)">
+
+        </div>
+
+        <button
+          class="btn btn-outline-secondary"
+          [disabled]="loading() || saving()"
+          (click)="loadDeliverables()">
+
+          <i class="bi bi-arrow-clockwise"></i>
+
+        </button>
+
+      </div>
+
+      <div class="deliverables-list">
+
+        @for (
+          deliverable of paginatedDeliverables();
+          track deliverable.id
+        ) {
+
+          <article class="deliverable-row">
+
+            <div class="deliverable-icon">
+              <i class="bi bi-file-earmark-text"></i>
+            </div>
+
+            <div class="deliverable-info">
+
+              <strong>{{ deliverable.nom }}</strong>
+
+              <small>
+                Submitted on
+                {{ deliverable.dateDepot | date:'dd/MM/yyyy' }}
+              </small>
+
+              <small class="deliverable-link">
+                {{ deliverable.lienUrl }}
+              </small>
+
+            </div>
+
+            <div class="deliverable-actions">
+
+              @if (isSafeLink(deliverable.lienUrl)) {
+
+                <a
+                  [href]="deliverable.lienUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-sm btn-outline-primary">
+
+                  <i class="bi bi-box-arrow-up-right me-1"></i>
+                  Open
+
+                </a>
+
+              }
+
+              <button
+                class="btn btn-sm btn-outline-danger"
+                aria-label="Delete deliverable"
+                [disabled]="saving()"
+                (click)="deleteDeliverable(deliverable)">
+
+                <i class="bi bi-trash"></i>
+
+              </button>
+
+            </div>
+
+          </article>
+
+        } @empty {
+
+          <div class="empty-state">
+
+            <i class="bi bi-folder2-open"></i>
+
+            <p>No deliverable found.</p>
+
+          </div>
+
+        }
+
+      </div>
+
+      <!-- =========================================
+           PAGINATION
+      ========================================== -->
+
+      <div class="pagination-footer">
+
+        <!-- Display information -->
+        <div class="pagination-information">
+
+          Showing
+
+          <strong>{{ startIndex() }}</strong>
+
+          to
+
+          <strong>{{ endIndex() }}</strong>
+
+          of
+
+          <strong>{{ totalItems() }}</strong>
+
+          deliverable(s)
+
+        </div>
+
+        <!-- Pagination controls -->
+        <div class="pagination-controls">
+
+          <!-- Rows per page -->
+          <div class="page-size">
+
+            <label for="page-size-livrables">
+
+              Rows per page:
+
+            </label>
+
+            <select
+              id="page-size-livrables"
+              class="form-select form-select-sm"
+              [value]="pageSize()"
+              (change)="changePageSize($event)">
+
+              @for (size of pageSizeOptions; track size) {
+
+                <option [value]="size">
+
+                  {{ size }}
+
+                </option>
+
+              }
+
+            </select>
+
+          </div>
+
+          <!-- Page navigation -->
+          <nav
+            class="pagination-navigation"
+            aria-label="Deliverable pagination">
+
+            <!-- First page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="First page"
+              aria-label="First page"
+              [disabled]="activePage() === 1"
+              (click)="firstPage()">
+
+              <i class="bi bi-chevron-double-left"></i>
+
+            </button>
+
+            <!-- Previous page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="Previous page"
+              aria-label="Previous page"
+              [disabled]="activePage() === 1"
+              (click)="previousPage()">
+
+              <i class="bi bi-chevron-left"></i>
+
+            </button>
+
+            <!-- Page numbers -->
+            @for (page of visiblePages(); track page) {
+
+              <button
+                type="button"
+                class="pagination-button page-number"
+                [class.active]="activePage() === page"
+                [attr.aria-label]="'Page ' + page"
+                [attr.aria-current]="
+                  activePage() === page ? 'page' : null
+                "
+                (click)="goToPage(page)">
+
+                {{ page }}
+
+              </button>
+
+            }
+
+            <!-- Next page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="Next page"
+              aria-label="Next page"
+              [disabled]="activePage() === totalPages()"
+              (click)="nextPage()">
+
+              <i class="bi bi-chevron-right"></i>
+
+            </button>
+
+            <!-- Last page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="Last page"
+              aria-label="Last page"
+              [disabled]="activePage() === totalPages()"
+              (click)="lastPage()">
+
+              <i class="bi bi-chevron-double-right"></i>
+
+            </button>
+
+          </nav>
+
+        </div>
+
+      </div>
+
+    </div>
+
+}    @else {
+
+    <div class="content-card empty-state">
+
+      <i class="bi bi-briefcase"></i>
+
+      <p>No internship is assigned to you.</p>
+
+    </div>
+
+  }
+
+</div>
+
+
+<!-- Create deliverable dialog -->
+@if (showForm()) {
+
+  <div class="form-overlay">
+
+    <section
+      class="form-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="deliverable-title">
+
+      <div class="dialog-header">
+
+        <h2 id="deliverable-title">
+          Add a deliverable
+        </h2>
+
+        <button
+          type="button"
+          class="btn-close"
+          aria-label="Close"
+          [disabled]="saving()"
+          (click)="closeForm()">
+        </button>
+
+      </div>
+
+      <form
+        [formGroup]="deliverableForm"
+        (ngSubmit)="save()"
+        novalidate>
+
+        <div class="dialog-body">
+
+          @if (formError()) {
+
+            <div class="alert alert-danger">
+              {{ formError() }}
+            </div>
+
+          }
+
+          <div class="mb-3">
+
+            <label for="nom" class="form-label">
+              Deliverable name *
+            </label>
+
+            <input
+              id="nom"
+              type="text"
+              class="form-control"
+              maxlength="255"
+              formControlName="nom"
+              placeholder="e.g. Internship report">
+
+          </div>
+
+          <div class="mb-3">
+
+            <label for="lien" class="form-label">
+              Deliverable link *
+            </label>
+
+            <input
+              id="lien"
+              type="url"
+              class="form-control"
+              maxlength="255"
+              formControlName="lienUrl"
+              placeholder="https://...">
+
+            <small class="text-muted">
+              Link to a document or repository accessible
+              to your supervisor.
+            </small>
+
+          </div>
+
+          <div class="alert alert-info mb-0">
+
+            <i class="bi bi-info-circle me-2"></i>
+
+            Make sure your supervisor has the necessary
+            permissions to view the document.
+
+          </div>
+
+        </div>
+
+        <div class="dialog-footer">
+
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            [disabled]="saving()"
+            (click)="closeForm()">
+
+            Cancel
+
+          </button>
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="saving()">
+
+            <i class="bi bi-check-lg me-2"></i>
+            Save
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+  </div>
+
+}

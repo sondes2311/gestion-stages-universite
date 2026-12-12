@@ -1,0 +1,543 @@
+<div class="student-dashboard">
+
+  <!-- Header -->
+  <div class="page-header">
+
+    <div>
+      <h1>Dashboard</h1>
+      <p>Your personal internship tracking space.</p>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-outline-primary"
+      [disabled]="loading() || loadingDetails()"
+      (click)="loadInternship()">
+
+      <i class="bi bi-arrow-clockwise me-2"></i>
+      Refresh
+
+    </button>
+
+  </div>
+
+  <!-- Welcome -->
+  <div class="welcome-card">
+
+    <div>
+
+      <span class="welcome-label">
+        STUDENT SPACE
+      </span>
+
+      <h2>Welcome, {{ user()?.prenom }}!</h2>
+
+      <p>
+        Find all information related to your
+        internship and track your progress.
+      </p>
+
+    </div>
+
+    <i class="bi bi-mortarboard welcome-icon"></i>
+
+  </div>
+
+  <!-- Error -->
+  @if (errorMessage()) {
+
+    <div class="alert alert-danger mt-4" role="alert">
+      {{ errorMessage() }}
+    </div>
+
+  }
+
+  @if (loading()) {
+
+    <div class="loading-container">
+
+      <div class="spinner-border text-primary"></div>
+      <p>Loading your dashboard...</p>
+
+    </div>
+
+} @else if (!errorMessage()) {
+    @if (internship(); as stage) {
+
+      <!-- Statistics -->
+      <div class="row g-4 my-2">
+
+        <div class="col-xl-3 col-md-6">
+
+          <div class="stat-card">
+
+            <div class="stat-icon blue">
+              <i class="bi bi-graph-up"></i>
+            </div>
+
+            <strong>{{ progress() }} %</strong>
+
+            <span>Internship progress</span>
+
+          </div>
+
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+
+          <div class="stat-card">
+
+            <div class="stat-icon green">
+              <i class="bi bi-patch-check"></i>
+            </div>
+
+            <strong class="status-value">
+              {{ getStatusLabel(stage.statut) }}
+            </strong>
+
+            <span>Internship status</span>
+
+          </div>
+
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+
+          <div class="stat-card">
+
+            <div class="stat-icon purple">
+              <i class="bi bi-file-earmark-text"></i>
+            </div>
+
+            <strong>
+              {{ totalDeliverables() ?? '—' }}
+            </strong>
+
+            <span>Submitted deliverables</span>
+
+          </div>
+
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+
+          <div class="stat-card">
+
+            <div class="stat-icon orange">
+              <i class="bi bi-calendar-event"></i>
+            </div>
+
+            <strong>
+              {{ totalMeetings() ?? '—' }}
+            </strong>
+
+            <span>Tracking meetings</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Internship overview -->
+      <section class="dashboard-card mt-4">
+
+        <div class="section-header">
+
+          <div>
+            <h2>My internship</h2>
+            <p>Main information about your internship.</p>
+          </div>
+
+          <a
+            routerLink="/etudiant/mon-stage"
+            class="btn btn-outline-primary btn-sm">
+
+            View details
+            <i class="bi bi-arrow-right ms-2"></i>
+
+          </a>
+
+        </div>
+
+        <div class="internship-title mt-4">
+
+          <div class="stat-icon blue">
+            <i class="bi bi-briefcase"></i>
+          </div>
+
+          <div>
+
+            <h3>{{ stage.sujet }}</h3>
+
+            <span [class]="
+              'stage-badge ' + getStatusClass(stage.statut)
+            ">
+              {{ getStatusLabel(stage.statut) }}
+            </span>
+
+          </div>
+
+        </div>
+
+        <div class="internship-information">
+
+          <div class="information-item">
+
+            <i class="bi bi-buildings"></i>
+
+            <div>
+
+              <small>Company</small>
+
+              <strong>
+                {{ stage.entrepriseNom ?? 'Not specified' }}
+              </strong>
+
+            </div>
+
+          </div>
+
+          <div class="information-item">
+
+            <i class="bi bi-person-video3"></i>
+
+            <div>
+
+              <small>Academic supervisor</small>
+
+              @if (stage.encadrantId != null) {
+
+                <strong>
+                  {{ stage.encadrantPrenom }}
+                  {{ stage.encadrantNom }}
+                </strong>
+
+              } @else {
+
+                <span class="text-warning">
+                  Not assigned
+                </span>
+
+              }
+
+            </div>
+
+          </div>
+
+          <div class="information-item">
+
+            <i class="bi bi-calendar-check"></i>
+
+            <div>
+
+              <small>Start date</small>
+
+              <strong>
+                {{ stage.dateDebut | date:'dd/MM/yyyy' }}
+              </strong>
+
+            </div>
+
+          </div>
+
+          <div class="information-item">
+
+            <i class="bi bi-calendar-range"></i>
+
+            <div>
+
+              <small>End date</small>
+
+              <strong>
+                {{ stage.dateFin | date:'dd/MM/yyyy' }}
+              </strong>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-section">
+
+          <div class="progress-label">
+
+            <span>Overall progress</span>
+
+            <strong>{{ progress() }} %</strong>
+
+          </div>
+
+          <div
+            class="progress"
+            role="progressbar"
+            aria-label="Internship progress"
+            [attr.aria-valuenow]="progress()"
+            aria-valuemin="0"
+            aria-valuemax="100">
+
+            <div
+              class="progress-bar"
+              [class.bg-success]="progress() === 100"
+              [style.width.%]="progress()">
+
+            </div>
+
+          </div>
+
+        </div>
+
+        @if (stage.statut === 'VALIDE') {
+
+          <div class="alert alert-success mt-4 mb-0">
+
+            <i class="bi bi-patch-check-fill me-2"></i>
+
+            Congratulations! Your internship has been validated
+            by your supervisor.
+
+          </div>
+
+        } @else if (
+          progress() === 100 &&
+          stage.statut !== 'ABANDONNE'
+        ) {
+
+          <div class="alert alert-info mt-4 mb-0">
+
+            You have reached 100%.
+            Your internship is awaiting validation.
+
+          </div>
+
+        }
+
+      </section>
+
+      <!-- Quick access -->
+      <div class="quick-access mt-4">
+
+        <h2 class="quick-access-title">
+          Quick access
+        </h2>
+
+        <div class="row g-3">
+
+          <!-- Progress -->
+          <div class="col-xl-3 col-md-6 col-sm-6">
+
+            <a routerLink="/etudiant/avancement"
+               class="quick-link">
+
+              <div class="quick-icon blue">
+                <i class="bi bi-graph-up"></i>
+              </div>
+
+              <strong>My progress</strong>
+
+              <small>Declare my progression</small>
+
+              <i class="bi bi-arrow-right link-arrow"></i>
+
+            </a>
+
+          </div>
+
+          <!-- Deliverables -->
+          <div class="col-xl-3 col-md-6 col-sm-6">
+
+            <a routerLink="/etudiant/livrables"
+               class="quick-link">
+
+              <div class="quick-icon purple">
+                <i class="bi bi-file-earmark-text"></i>
+              </div>
+
+              <strong>My deliverables</strong>
+
+              <small>Manage my documents</small>
+
+              <i class="bi bi-arrow-right link-arrow"></i>
+
+            </a>
+
+          </div>
+
+          <!-- Meetings -->
+          <div class="col-xl-3 col-md-6 col-sm-6">
+
+            <a routerLink="/etudiant/reunions"
+               class="quick-link">
+
+              <div class="quick-icon orange">
+                <i class="bi bi-calendar-event"></i>
+              </div>
+
+              <strong>My meetings</strong>
+
+              <small>View my calendar</small>
+
+              <i class="bi bi-arrow-right link-arrow"></i>
+
+            </a>
+
+          </div>
+
+          <!-- Observations -->
+          <div class="col-xl-3 col-md-6 col-sm-6">
+
+            <a routerLink="/etudiant/observations"
+               class="quick-link">
+
+              <div class="quick-icon green">
+                <i class="bi bi-chat-left-text"></i>
+              </div>
+
+              <strong>My observations</strong>
+
+              <small>View recommendations</small>
+
+              <i class="bi bi-arrow-right link-arrow"></i>
+
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      @if (detailsError()) {
+
+        <div class="alert alert-warning mt-4">
+          {{ detailsError() }}
+        </div>
+
+      }
+
+      @if (loadingDetails()) {
+
+        <div class="loading-container">
+
+          <div class="spinner-border text-primary"></div>
+
+          <p>Loading tracking information...</p>
+
+        </div>
+
+      } @else {
+
+        <!-- Recent activities -->
+        <div class="row g-4 mt-2">
+
+          <!-- Next meeting -->
+          <div class="col-lg-6">
+
+            <section class="quick-card">
+
+              <div class="stat-icon blue">
+                <i class="bi bi-calendar-event"></i>
+              </div>
+
+              <h3>Next meeting</h3>
+
+              @if (meetings() === null) {
+
+                <p>Information unavailable.</p>
+
+              } @else if (nextMeeting(); as meeting) {
+
+                <strong>{{ meeting.titre }}</strong>
+
+                <p class="mt-2">
+
+                  <i class="bi bi-calendar3 me-2"></i>
+
+                  {{ meeting.dateHeure | date:'dd/MM/yyyy' }}
+
+                </p>
+
+                <p>
+
+                  <i class="bi bi-clock me-2"></i>
+
+                  {{ meeting.dateHeure | date:'HH:mm' }}
+
+                </p>
+
+              } @else {
+
+                <p>No upcoming meeting.</p>
+
+              }
+
+            </section>
+
+          </div>
+
+          <!-- Latest observation -->
+          <div class="col-lg-6">
+
+            <section class="quick-card">
+
+              <div class="stat-icon purple">
+                <i class="bi bi-chat-left-text"></i>
+              </div>
+
+              <h3>Latest observation</h3>
+
+              @if (observations() === null) {
+
+                <p>Information unavailable.</p>
+
+              } @else if (latestObservation(); as observation) {
+
+                <p class="observation-content">
+
+                  {{ observation.contenu }}
+
+                </p>
+
+                <small class="text-muted">
+
+                  {{ observation.date | date:'dd/MM/yyyy' }}
+
+                </small>
+
+              } @else {
+
+                <p>No observation yet.</p>
+
+              }
+
+            </section>
+
+          </div>
+
+        </div>
+
+      }
+
+    } @else {
+
+      <!-- No internship -->
+      <div class="dashboard-card empty-state mt-4">
+
+        <i class="bi bi-briefcase"></i>
+
+        <h3>No internship assigned</h3>
+
+        <p>
+          You do not have a registered internship yet.
+          Please contact the administration.
+        </p>
+
+      </div>
+
+    }
+
+  }
+
+</div>

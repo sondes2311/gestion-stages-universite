@@ -1,0 +1,595 @@
+<div class="teacher-stages">
+
+  <!-- Header -->
+  <div class="page-header">
+
+    <div>
+
+      <h1>My Supervised Internships</h1>
+
+      <p>
+        View and track your students' internships.
+      </p>
+
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-outline-primary"
+      [disabled]="loading() || saving()"
+      (click)="loadInternships()">
+
+      <i class="bi bi-arrow-clockwise me-2"></i>
+
+      Refresh
+
+    </button>
+
+  </div>
+
+
+
+
+
+  <div class="content-card">
+
+    <!-- Filters -->
+    <div class="table-toolbar">
+
+      <div class="search-box">
+
+        <i class="bi bi-search"></i>
+
+        <input
+          type="search"
+          class="form-control"
+          placeholder="Search an internship..."
+          aria-label="Search an internship"
+          [value]="searchTerm()"
+          (input)="search($event)">
+
+      </div>
+
+
+      <div class="filter-actions">
+
+        <select
+          class="form-select"
+          aria-label="Filter by status"
+          [value]="selectedStatus()"
+          (change)="filterByStatus($event)">
+
+          <option value="TOUS">All statuses</option>
+          <option value="EN_COURS">In progress</option>
+          <option value="TERMINE">Completed</option>
+          <option value="VALIDE">Validated</option>
+          <option value="ABANDONNE">Abandoned</option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+
+    @if (loading()) {
+
+      <div class="loading-container">
+
+        <div class="spinner-border text-primary"></div>
+
+        <p>Loading internships...</p>
+
+      </div>
+
+    } @else {
+
+      <div class="stage-list">
+
+        @for (
+          internship of paginatedInternships();
+          track internship.id
+        ) {
+
+          <article class="stage-card">
+
+            <div class="stage-header">
+
+              <div class="stage-icon">
+                <i class="bi bi-briefcase"></i>
+              </div>
+
+              <div class="stage-title">
+                <h2>{{ internship.sujet }}</h2>
+                <small>Internship #{{ internship.id }}</small>
+              </div>
+
+              <span [class]="'stage-badge ' + getStatusClass(internship.statut)">
+                {{ getStatusLabel(internship.statut) }}
+              </span>
+
+            </div>
+
+
+            <div class="stage-information">
+
+              <!-- Student -->
+              <div class="info-item">
+                <i class="bi bi-person"></i>
+                <div>
+                  <small>Student</small>
+                  <strong>{{ internship.etudiantPrenom }} {{ internship.etudiantNom }}</strong>
+                </div>
+              </div>
+
+              <!-- Company -->
+              <div class="info-item">
+                <i class="bi bi-buildings"></i>
+                <div>
+                  <small>Company</small>
+                  <strong>{{ internship.entrepriseNom ?? 'Not specified' }}</strong>
+                </div>
+              </div>
+
+              <!-- Dates -->
+              <div class="info-item">
+                <i class="bi bi-calendar-range"></i>
+                <div>
+                  <small>Internship period</small>
+                  <strong>
+                    {{ internship.dateDebut | date:'dd/MM/yyyy' }}
+                    –
+                    {{ internship.dateFin | date:'dd/MM/yyyy' }}
+                  </strong>
+                </div>
+              </div>
+
+            </div>
+
+
+            <!-- Progress -->
+            <div class="stage-progress">
+
+              <div class="progress-label">
+                <span>Progress</span>
+                <strong>{{ internship.pourcentageAvancement }} %</strong>
+              </div>
+
+              <div
+                class="progress"
+                role="progressbar"
+                aria-label="Internship progress"
+                [attr.aria-valuenow]="internship.pourcentageAvancement"
+                aria-valuemin="0"
+                aria-valuemax="100">
+
+                <div
+                  class="progress-bar"
+                  [class.bg-success]="internship.pourcentageAvancement === 100"
+                  [style.width.%]="internship.pourcentageAvancement">
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- Validation message -->
+            @if (internship.statut === 'VALIDE') {
+
+              <div class="validation-message">
+                <i class="bi bi-patch-check-fill"></i>
+                This internship is validated.
+              </div>
+
+            } @else if (canValidate(internship)) {
+
+              <div class="alert alert-success small">
+                The student has reached 100%.
+                The internship can be validated.
+              </div>
+
+            }
+
+
+            <!-- Actions -->
+            <div class="stage-actions">
+
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-secondary"
+                [disabled]="saving()"
+                (click)="viewDetails(internship)">
+                <i class="bi bi-eye me-1"></i>
+                Details
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-primary"
+                [disabled]="saving()"
+                (click)="viewDeliverables(internship)">
+                <i class="bi bi-file-earmark-text me-1"></i>
+                Deliverables
+              </button>
+
+              @if (internship.statut !== 'VALIDE') {
+
+                <button
+                  type="button"
+                  class="btn btn-sm btn-success"
+                  [disabled]="saving() || !canValidate(internship)"
+                  (click)="validateInternship(internship)">
+                  <i class="bi bi-check-circle me-1"></i>
+                  Validate
+                </button>
+
+              }
+
+            </div>
+
+          </article>
+
+        } @empty {
+
+          <div class="empty-state">
+            <i class="bi bi-briefcase"></i>
+            <p>No internship found.</p>
+          </div>
+
+        }
+
+      </div>
+
+      <!-- =========================================
+           PAGINATION
+      ========================================== -->
+
+      <div class="pagination-footer">
+
+        <!-- Display information -->
+        <div class="pagination-information">
+
+          Showing
+
+          <strong>{{ startIndex() }}</strong>
+
+          to
+
+          <strong>{{ endIndex() }}</strong>
+
+          of
+
+          <strong>{{ totalItems() }}</strong>
+
+          internships
+
+        </div>
+
+        <!-- Pagination controls -->
+        <div class="pagination-controls">
+
+          <!-- Rows per page -->
+          <div class="page-size">
+
+            <label for="page-size-teacher-stages">
+
+              Rows per page:
+
+            </label>
+
+            <select
+              id="page-size-teacher-stages"
+              class="form-select form-select-sm"
+              [value]="pageSize()"
+              (change)="changePageSize($event)">
+
+              @for (size of pageSizeOptions; track size) {
+
+                <option [value]="size">
+
+                  {{ size }}
+
+                </option>
+
+              }
+
+            </select>
+
+          </div>
+
+          <!-- Page navigation -->
+          <nav
+            class="pagination-navigation"
+            aria-label="Internship pagination">
+
+            <!-- First page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="First page"
+              aria-label="First page"
+              [disabled]="activePage() === 1"
+              (click)="firstPage()">
+
+              <i class="bi bi-chevron-double-left"></i>
+
+            </button>
+
+            <!-- Previous page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="Previous page"
+              aria-label="Previous page"
+              [disabled]="activePage() === 1"
+              (click)="previousPage()">
+
+              <i class="bi bi-chevron-left"></i>
+
+            </button>
+
+            <!-- Page numbers -->
+            @for (page of visiblePages(); track page) {
+
+              <button
+                type="button"
+                class="pagination-button page-number"
+                [class.active]="activePage() === page"
+                [attr.aria-label]="'Page ' + page"
+                [attr.aria-current]="
+                  activePage() === page ? 'page' : null
+                "
+                (click)="goToPage(page)">
+
+                {{ page }}
+
+              </button>
+
+            }
+
+            <!-- Next page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="Next page"
+              aria-label="Next page"
+              [disabled]="activePage() === totalPages()"
+              (click)="nextPage()">
+
+              <i class="bi bi-chevron-right"></i>
+
+            </button>
+
+            <!-- Last page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="Last page"
+              aria-label="Last page"
+              [disabled]="activePage() === totalPages()"
+              (click)="lastPage()">
+
+              <i class="bi bi-chevron-double-right"></i>
+
+            </button>
+
+          </nav>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>
+
+
+<!-- Internship details -->
+@if (showDetails()) {
+
+  @if (selectedInternship(); as internship) {
+
+    <div class="form-overlay">
+
+      <section
+        class="form-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="details-title">
+
+        <div class="dialog-header">
+
+          <h2 id="details-title">Internship details</h2>
+
+          <button
+            type="button"
+            class="btn-close"
+            aria-label="Close"
+            (click)="closeDetails()">
+          </button>
+
+        </div>
+
+
+        <div class="dialog-body">
+
+          <h3 class="details-subject">{{ internship.sujet }}</h3>
+
+          <span [class]="'stage-badge ' + getStatusClass(internship.statut)">
+            {{ getStatusLabel(internship.statut) }}
+          </span>
+
+          <div class="details-row">
+            <span>Student</span>
+            <strong>{{ internship.etudiantPrenom }} {{ internship.etudiantNom }}</strong>
+          </div>
+
+          <div class="details-row">
+            <span>Company</span>
+            <strong>{{ internship.entrepriseNom ?? 'Not specified' }}</strong>
+          </div>
+
+          <div class="details-row">
+            <span>Start date</span>
+            <strong>{{ internship.dateDebut | date:'dd/MM/yyyy' }}</strong>
+          </div>
+
+          <div class="details-row">
+            <span>End date</span>
+            <strong>{{ internship.dateFin | date:'dd/MM/yyyy' }}</strong>
+          </div>
+
+          <div class="details-row">
+            <span>Progress</span>
+            <strong>{{ internship.pourcentageAvancement }} %</strong>
+          </div>
+
+        </div>
+
+
+        <div class="dialog-footer">
+
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            (click)="closeDetails()">
+            Close
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-primary"
+            (click)="viewDeliverables(internship)">
+            <i class="bi bi-file-earmark-text me-2"></i>
+            View deliverables
+          </button>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  }
+
+}
+
+
+<!-- Deliverables dialog -->
+@if (showDeliverables()) {
+
+  <div class="form-overlay">
+
+    <section
+      class="form-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="deliverables-title">
+
+      <div class="dialog-header">
+
+        <div>
+          <h2 id="deliverables-title">Internship deliverables</h2>
+          <small class="text-muted">
+            {{ selectedInternship()?.etudiantPrenom }}
+            {{ selectedInternship()?.etudiantNom }}
+          </small>
+        </div>
+
+        <button
+          type="button"
+          class="btn-close"
+          aria-label="Close"
+          [disabled]="loadingDeliverables()"
+          (click)="closeDeliverables()">
+        </button>
+
+      </div>
+
+
+      <div class="dialog-body">
+
+        @if (loadingDeliverables()) {
+
+          <div class="loading-container">
+            <div class="spinner-border text-primary"></div>
+            <p>Loading deliverables...</p>
+          </div>
+
+        } @else if (deliverablesError()) {
+
+          <div class="alert alert-danger">
+            {{ deliverablesError() }}
+          </div>
+
+        } @else {
+
+          @for (deliverable of deliverables(); track deliverable.id) {
+
+            <div class="deliverable-row">
+
+              <div class="deliverable-icon">
+                <i class="bi bi-file-earmark-text"></i>
+              </div>
+
+              <div class="deliverable-info">
+                <strong>{{ deliverable.nom }}</strong>
+                <small>
+                  Submitted on
+                  {{ deliverable.dateDepot | date:'dd/MM/yyyy' }}
+                </small>
+              </div>
+
+              @if (isSafeLink(deliverable.lienUrl)) {
+
+                <a
+                  [href]="deliverable.lienUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-sm btn-outline-primary">
+                  <i class="bi bi-box-arrow-up-right me-1"></i>
+                  Open
+                </a>
+
+              } @else {
+
+                <small class="text-danger">Invalid link</small>
+
+              }
+
+            </div>
+
+          } @empty {
+
+            <div class="empty-state">
+              <i class="bi bi-folder2-open"></i>
+              <p>No deliverable submitted.</p>
+            </div>
+
+          }
+
+        }
+
+      </div>
+
+
+      <div class="dialog-footer">
+
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          [disabled]="loadingDeliverables()"
+          (click)="closeDeliverables()">
+          Close
+        </button>
+
+      </div>
+
+    </section>
+
+  </div>
+
+}

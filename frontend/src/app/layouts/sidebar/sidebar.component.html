@@ -1,0 +1,56 @@
+<aside class="sidebar">
+
+  <div class="sidebar-brand">
+
+    <div class="brand-icon">
+      <i class="bi bi-mortarboard-fill"></i>
+    </div>
+
+    <div>
+      <h2>Stages Univ.</h2>
+      <span>University Management</span>
+    </div>
+
+  </div>
+
+  <div class="sidebar-section">
+    {{ role() }} SPACE
+  </div>
+
+  <nav class="sidebar-menu">
+
+    @for (item of menuItems(); track item.route) {
+
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        class="menu-link">
+
+        <i [class]="'bi ' + item.icon"></i>
+
+        <span>{{ item.label }}</span>
+
+      </a>
+
+    }
+
+  </nav>
+
+  <div class="sidebar-footer">
+
+    <button
+      type="button"
+      class="logout-button"
+      (click)="logout()">
+
+      <i class="bi bi-box-arrow-right"></i>
+
+      <span>Log out</span>
+
+    </button>
+
+    <p>University project 2026–2027</p>
+
+  </div>
+
+</aside>

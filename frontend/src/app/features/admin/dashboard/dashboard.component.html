@@ -1,0 +1,368 @@
+<div class="dashboard">
+
+  <!-- Header -->
+  <div class="page-header">
+
+    <div>
+
+      <h1>Dashboard</h1>
+
+      <p>
+        Welcome, {{ utilisateur()?.prenom }}.
+        Here is the current state of university internships.
+      </p>
+
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-outline-primary"
+      [disabled]="loading()"
+      (click)="chargerStatistiques()">
+
+      <i class="bi bi-arrow-clockwise me-2"></i>
+
+      Refresh
+
+    </button>
+
+  </div>
+
+
+  <!-- Loading -->
+  @if (loading()) {
+
+    <div class="loading-container">
+
+      <div class="spinner-border text-primary"></div>
+
+      <p>Loading statistics...</p>
+
+    </div>
+
+  }
+
+
+  <!-- Error -->
+  @if (errorMessage()) {
+
+    <div class="alert alert-danger" role="alert">
+
+      <i class="bi bi-exclamation-circle me-2"></i>
+
+      {{ errorMessage() }}
+
+    </div>
+
+  }
+
+
+  @if (statistiques(); as stats) {
+
+    <!-- Main statistics -->
+    <div class="row g-4 mb-4">
+
+      <div class="col-xl-3 col-md-6">
+
+        <div class="stat-card">
+
+          <div class="stat-icon blue">
+            <i class="bi bi-people"></i>
+          </div>
+
+          <div class="stat-value">
+            {{ stats.totalEtudiants }}
+          </div>
+
+          <div class="stat-label">
+            Students
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-xl-3 col-md-6">
+
+        <div class="stat-card">
+
+          <div class="stat-icon purple">
+            <i class="bi bi-person-video3"></i>
+          </div>
+
+          <div class="stat-value">
+            {{ stats.totalEnseignants }}
+          </div>
+
+          <div class="stat-label">
+            Teachers
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-xl-3 col-md-6">
+
+        <div class="stat-card">
+
+          <div class="stat-icon orange">
+            <i class="bi bi-buildings"></i>
+          </div>
+
+          <div class="stat-value">
+            {{ stats.totalEntreprises }}
+          </div>
+
+          <div class="stat-label">
+            Companies
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-xl-3 col-md-6">
+
+        <div class="stat-card">
+
+          <div class="stat-icon green">
+            <i class="bi bi-briefcase"></i>
+          </div>
+
+          <div class="stat-value">
+            {{ stats.totalStages }}
+          </div>
+
+          <div class="stat-label">
+            Internships
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="row g-4 mb-4">
+
+      <!-- Internship status breakdown -->
+      <div class="col-lg-6">
+
+        <div class="dashboard-card">
+
+          <h2>
+            <i class="bi bi-pie-chart me-2"></i>
+            Internship breakdown
+          </h2>
+
+          <div class="status-row">
+
+            <span class="status-label">
+              <span class="status-dot bg-primary"></span>
+              In progress
+            </span>
+
+            <strong>{{ stats.stagesEnCours }}</strong>
+
+          </div>
+
+          <div class="status-row">
+
+            <span class="status-label">
+              <span class="status-dot bg-warning"></span>
+              Completed
+            </span>
+
+            <strong>{{ stats.stagesTermines }}</strong>
+
+          </div>
+
+          <div class="status-row">
+
+            <span class="status-label">
+              <span class="status-dot bg-success"></span>
+              Validated
+            </span>
+
+            <strong>{{ stats.stagesValides }}</strong>
+
+          </div>
+
+          <div class="status-row">
+
+            <span class="status-label">
+              <span class="status-dot bg-danger"></span>
+              Abandoned
+            </span>
+
+            <strong>{{ stats.stagesAbandonnes }}</strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Indicators -->
+      <div class="col-lg-6">
+
+        <div class="dashboard-card">
+
+          <h2>
+            <i class="bi bi-bar-chart me-2"></i>
+            Tracking indicators
+          </h2>
+
+          <div class="indicator">
+
+            <div class="indicator-label">
+
+              <span>Average progress</span>
+
+              <strong>
+                {{ stats.avancementMoyen | number:'1.0-1' }} %
+              </strong>
+
+            </div>
+
+            <div class="progress">
+
+              <div
+                class="progress-bar bg-primary"
+                [style.width.%]="stats.avancementMoyen">
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="indicator">
+
+            <div class="indicator-label">
+
+              <span>Internship assignment</span>
+
+              <strong>
+                {{ stats.tauxAffectationStages | number:'1.0-1' }} %
+              </strong>
+
+            </div>
+
+            <div class="progress">
+
+              <div
+                class="progress-bar bg-success"
+                [style.width.%]="stats.tauxAffectationStages">
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="indicator">
+
+            <div class="indicator-label">
+
+              <span>Supervisor assignment</span>
+
+              <strong>
+                {{ stats.tauxAffectationEncadrants | number:'1.0-1' }} %
+              </strong>
+
+            </div>
+
+            <div class="progress">
+
+              <div
+                class="progress-bar bg-info"
+                [style.width.%]="stats.tauxAffectationEncadrants">
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Assignment tracking -->
+    <div class="row g-4">
+
+      <div class="col-md-6">
+
+        <div class="dashboard-card">
+
+          <h2>Internship assignment</h2>
+
+          <div class="status-row">
+
+            <span>Students with internship</span>
+
+            <strong class="text-success">
+              {{ stats.etudiantsAvecStage }}
+            </strong>
+
+          </div>
+
+          <div class="status-row">
+
+            <span>Students without internship</span>
+
+            <strong class="text-danger">
+              {{ stats.etudiantsSansStage }}
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-md-6">
+
+        <div class="dashboard-card">
+
+          <h2>Supervisor assignment</h2>
+
+          <div class="status-row">
+
+            <span>Students with supervisor</span>
+
+            <strong class="text-success">
+              {{ stats.etudiantsAvecEncadrant }}
+            </strong>
+
+          </div>
+
+          <div class="status-row">
+
+            <span>Students without supervisor</span>
+
+            <strong class="text-danger">
+              {{ stats.etudiantsSansEncadrant }}
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

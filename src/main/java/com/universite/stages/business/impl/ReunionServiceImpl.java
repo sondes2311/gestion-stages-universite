@@ -24,7 +24,7 @@ public class ReunionServiceImpl implements ReunionService {
     @Override
     public List<Reunion> findByStageId(Long stageId) {
         Stage stage = stageRepository.findById(stageId)
-                .orElseThrow(() -> new ResourceNotFoundException("Stage introuvable"));
+                .orElseThrow(() -> new ResourceNotFoundException("Internship not found"));
         return stage.getReunions();
     }
 
@@ -34,13 +34,13 @@ public class ReunionServiceImpl implements ReunionService {
         if (reunion.getStage() == null ||
                 reunion.getStage().getId() == null) {
             throw new BusinessException(
-                    "Un stage doit être associé à la réunion."
+                    "A meeting must be associated with an internship."
             );
         }
 
         Stage stage = stageRepository.findById(reunion.getStage().getId())
                 .orElseThrow(() ->
-                        new ResourceNotFoundException("Stage introuvable"));
+                        new ResourceNotFoundException("Internship not found"));
 
         reunion.setStage(stage);
         stage.getReunions().add(reunion);
@@ -52,7 +52,7 @@ public class ReunionServiceImpl implements ReunionService {
     public void annulerReunion(Long id) {
         Reunion reunion = reunionRepository.findById(id)
                 .orElseThrow(() ->
-                        new ResourceNotFoundException("Réunion introuvable"));
+                        new ResourceNotFoundException("Meeting not found"));
 
         Stage stage = reunion.getStage();
 

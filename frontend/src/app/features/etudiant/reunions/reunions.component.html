@@ -1,0 +1,335 @@
+<div class="meetings-page">
+
+  <div class="page-header">
+
+    <div>
+      <h1>Mes réunions</h1>
+      <p>Consultez les réunions programmées par votre encadrant.</p>
+    </div>
+
+    <button
+      class="btn btn-outline-primary"
+      [disabled]="loading()"
+      (click)="loadMeetings()">
+
+      <i class="bi bi-arrow-clockwise me-2"></i>
+      Actualiser
+    </button>
+
+  </div>
+
+  @if (errorMessage()) {
+
+    <div class="alert alert-danger">
+      {{ errorMessage() }}
+    </div>
+
+  }
+
+  @if (loading()) {
+
+    <div class="loading-container">
+      <div class="spinner-border text-primary"></div>
+      <p>Chargement des réunions...</p>
+    </div>
+
+  } @else if (!errorMessage()) {
+
+    @if (internship(); as stage) {
+
+      <div class="content-card p-4 mb-4">
+
+        <h5>{{ stage.sujet }}</h5>
+
+        <p class="text-muted mb-0">
+          Encadrant :
+          {{ stage.encadrantPrenom }}
+          {{ stage.encadrantNom }}
+        </p>
+
+      </div>
+
+      <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+
+          <div class="meeting-stat">
+
+            <i class="bi bi-calendar3 text-primary"></i>
+            <strong>{{ meetings().length }}</strong>
+            <span>Total des réunions</span>
+
+          </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+          <div class="meeting-stat">
+
+            <i class="bi bi-calendar-event text-success"></i>
+            <strong>{{ upcomingMeetings().length }}</strong>
+            <span>Réunions à venir</span>
+
+          </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+          <div class="meeting-stat">
+
+            <i class="bi bi-clock-history text-secondary"></i>
+            <strong>{{ pastMeetings().length }}</strong>
+            <span>Réunions passées</span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <section class="content-card">
+
+        <div class="section-header">
+
+          <h2>Calendrier des réunions</h2>
+
+          <select
+            class="form-select mt-3"
+            aria-label="Filtrer les réunions"
+            [value]="selectedFilter()"
+            (change)="filterMeetings($event)">
+
+            <option value="TOUS">Toutes les réunions</option>
+            <option value="UPCOMING">Réunions à venir</option>
+            <option value="PAST">Réunions passées</option>
+
+          </select>
+
+        </div>
+
+        <div class="meetings-list">
+
+          @for (
+            meeting of paginatedMeetings();
+            track meeting.id
+          ) {
+
+            <article class="meeting-card">
+
+              <div class="calendar-box">
+
+                <strong>
+                  {{ meeting.dateHeure | date:'dd' }}
+                </strong>
+
+                <small>
+                  {{ meeting.dateHeure | date:'MMM' }}
+                </small>
+
+              </div>
+
+              <div class="meeting-info">
+
+                <h3>{{ meeting.titre }}</h3>
+
+                <div class="meeting-date">
+
+                  <span>
+                    <i class="bi bi-calendar3 me-1"></i>
+                    {{ meeting.dateHeure | date:'dd/MM/yyyy' }}
+                  </span>
+
+                  <span>
+                    <i class="bi bi-clock me-1"></i>
+                    {{ meeting.dateHeure | date:'HH:mm' }}
+                  </span>
+
+                </div>
+
+                @if (isUpcoming(meeting)) {
+
+                  <span class="meeting-badge upcoming">
+                    À venir
+                  </span>
+
+                } @else {
+
+                  <span class="meeting-badge past">
+                    Passée
+                  </span>
+
+                }
+
+              </div>
+
+            </article>
+
+          } @empty {
+
+            <div class="empty-state">
+
+              <i class="bi bi-calendar-x"></i>
+
+              <p>Aucune réunion trouvée.</p>
+
+            </div>
+
+          }
+
+        </div>
+
+        <!-- =========================================
+             PAGINATION
+        ========================================== -->
+
+        <div class="pagination-footer">
+
+          <!-- Display information -->
+          <div class="pagination-information">
+
+            Showing
+
+            <strong>{{ startIndex() }}</strong>
+
+            to
+
+            <strong>{{ endIndex() }}</strong>
+
+            of
+
+            <strong>{{ totalItems() }}</strong>
+
+            réunion(s)
+
+          </div>
+
+          <!-- Pagination controls -->
+          <div class="pagination-controls">
+
+            <!-- Rows per page -->
+            <div class="page-size">
+
+              <label for="page-size-student-reunions">
+
+                Rows per page:
+
+              </label>
+
+              <select
+                id="page-size-student-reunions"
+                class="form-select form-select-sm"
+                [value]="pageSize()"
+                (change)="changePageSize($event)">
+
+                @for (size of pageSizeOptions; track size) {
+
+                  <option [value]="size">
+
+                    {{ size }}
+
+                  </option>
+
+                }
+
+              </select>
+
+            </div>
+
+            <!-- Page navigation -->
+            <nav
+              class="pagination-navigation"
+              aria-label="Meeting pagination">
+
+              <!-- First page -->
+              <button
+                type="button"
+                class="pagination-button"
+                title="First page"
+                aria-label="First page"
+                [disabled]="activePage() === 1"
+                (click)="firstPage()">
+
+                <i class="bi bi-chevron-double-left"></i>
+
+              </button>
+
+              <!-- Previous page -->
+              <button
+                type="button"
+                class="pagination-button"
+                title="Previous page"
+                aria-label="Previous page"
+                [disabled]="activePage() === 1"
+                (click)="previousPage()">
+
+                <i class="bi bi-chevron-left"></i>
+
+              </button>
+
+              <!-- Page numbers -->
+              @for (page of visiblePages(); track page) {
+
+                <button
+                  type="button"
+                  class="pagination-button page-number"
+                  [class.active]="activePage() === page"
+                  [attr.aria-label]="'Page ' + page"
+                  [attr.aria-current]="
+                    activePage() === page ? 'page' : null
+                  "
+                  (click)="goToPage(page)">
+
+                  {{ page }}
+
+                </button>
+
+              }
+
+              <!-- Next page -->
+              <button
+                type="button"
+                class="pagination-button"
+                title="Next page"
+                aria-label="Next page"
+                [disabled]="activePage() === totalPages()"
+                (click)="nextPage()">
+
+                <i class="bi bi-chevron-right"></i>
+
+              </button>
+
+              <!-- Last page -->
+              <button
+                type="button"
+                class="pagination-button"
+                title="Last page"
+                aria-label="Last page"
+                [disabled]="activePage() === totalPages()"
+                (click)="lastPage()">
+
+                <i class="bi bi-chevron-double-right"></i>
+
+              </button>
+
+            </nav>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    } @else {
+
+      <div class="content-card empty-state">
+        <i class="bi bi-calendar-x"></i>
+        <p>Aucun stage affecté.</p>
+      </div>
+
+    }
+
+  }
+
+</div>

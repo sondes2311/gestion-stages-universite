@@ -6,11 +6,12 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 import org.springframework.context.annotation.Profile;
-
+import org.springframework.core.annotation.Order;
 import java.time.LocalDate;
 
 @Component
 @Profile("dev")
+@Order(1)
 @RequiredArgsConstructor
 public class DataInitializer implements CommandLineRunner {
 

@@ -1,0 +1,563 @@
+<div class="meetings-page">
+
+  <!-- Header -->
+  <div class="page-header">
+
+    <div>
+      <h1>Meeting Management</h1>
+      <p>Schedule tracking meetings with your students.</p>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-primary"
+      [disabled]="
+        loading() ||
+        loadingMeetings() ||
+        saving() ||
+        selectedStageId() === null
+      "
+      (click)="openCreateForm()">
+
+      <i class="bi bi-plus-lg me-2"></i>
+      New meeting
+
+    </button>
+
+  </div>
+
+
+
+  <!-- Internship selection -->
+  <div class="content-card selection-card mb-4">
+
+    <label for="stage" class="form-label">
+
+      <i class="bi bi-briefcase me-2"></i>
+      Select an internship
+
+    </label>
+
+    <select
+      id="stage"
+      class="form-select"
+      [value]="selectedStageId() ?? ''"
+      [disabled]="
+        loading() ||
+        loadingMeetings() ||
+        saving() ||
+        showForm()
+      "
+      (change)="selectInternship($event)">
+
+      <option value="">
+        Select an internship
+      </option>
+
+      @for (internship of internships(); track internship.id) {
+
+        <option [value]="internship.id">
+
+          {{ internship.etudiantPrenom }}
+          {{ internship.etudiantNom }}
+          — {{ internship.sujet }}
+
+        </option>
+
+      }
+
+    </select>
+
+    @if (selectedInternship(); as internship) {
+
+      <div class="student-summary">
+
+        <div class="student-avatar">
+
+          {{ internship.etudiantPrenom.charAt(0) }}
+          {{ internship.etudiantNom.charAt(0) }}
+
+        </div>
+
+        <div>
+
+          <strong>
+            {{ internship.etudiantPrenom }}
+            {{ internship.etudiantNom }}
+          </strong>
+
+          <small>{{ internship.sujet }}</small>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+  <!-- Loading -->
+  @if (loading() || loadingMeetings()) {
+
+    <div class="loading-container">
+
+      <div class="spinner-border text-primary"></div>
+      <p>Loading meetings...</p>
+
+    </div>
+
+  } @else if (selectedStageId() === null) {
+
+    <div class="content-card empty-state">
+
+      <i class="bi bi-calendar-x"></i>
+      <p>No internship selected.</p>
+
+    </div>
+
+} @else {
+    <!-- Statistics -->
+    <div class="row g-3 mb-4">
+
+      <div class="col-md-4">
+
+        <div class="meeting-stat">
+
+          <i class="bi bi-calendar3 text-primary"></i>
+
+          <strong>{{ meetings().length }}</strong>
+
+          <span>Total meetings</span>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-4">
+
+        <div class="meeting-stat">
+
+          <i class="bi bi-calendar-event text-success"></i>
+
+          <strong>{{ upcomingMeetings() }}</strong>
+
+          <span>Upcoming meetings</span>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-4">
+
+        <div class="meeting-stat">
+
+          <i class="bi bi-clock-history text-secondary"></i>
+
+          <strong>{{ pastMeetings() }}</strong>
+
+          <span>Past meetings</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Meeting list -->
+    <div class="content-card">
+
+      <div class="section-header">
+        <h2>Internship meetings</h2>
+      </div>
+
+      <div class="meetings-list">
+
+        @for (meeting of paginatedMeetings(); track meeting.id) {
+
+          <article class="meeting-card">
+
+            <!-- Calendar -->
+            <div class="calendar-box">
+
+              <strong>
+                {{ meeting.dateHeure | date:'dd' }}
+              </strong>
+
+              <small>
+                {{ meeting.dateHeure | date:'MMM' }}
+              </small>
+
+            </div>
+
+            <!-- Meeting information -->
+            <div class="meeting-info">
+
+              <h3>{{ meeting.titre }}</h3>
+
+              <div class="meeting-date">
+
+                <span>
+
+                  <i class="bi bi-calendar3 me-1"></i>
+
+                  {{ meeting.dateHeure | date:'dd/MM/yyyy' }}
+
+                </span>
+
+                <span>
+
+                  <i class="bi bi-clock me-1"></i>
+
+                  {{ meeting.dateHeure | date:'HH:mm' }}
+
+                </span>
+
+              </div>
+
+              @if (isUpcoming(meeting)) {
+
+                <span class="meeting-badge upcoming">
+                  Upcoming
+                </span>
+
+              } @else {
+
+                <span class="meeting-badge past">
+                  Past
+                </span>
+
+              }
+
+            </div>
+
+            <!-- Actions -->
+            <button
+              type="button"
+              class="btn btn-sm btn-outline-danger"
+              title="Delete"
+              aria-label="Delete this meeting"
+              [disabled]="saving()"
+              (click)="deleteMeeting(meeting)">
+
+              <i class="bi bi-trash"></i>
+
+            </button>
+
+          </article>
+
+        } @empty {
+
+          <div class="empty-state">
+
+            <i class="bi bi-calendar-plus"></i>
+
+            <p>No meeting scheduled for this internship.</p>
+
+            <button
+              type="button"
+              class="btn btn-outline-primary"
+              (click)="openCreateForm()">
+
+              Schedule a meeting
+
+            </button>
+
+          </div>
+
+        }
+
+      </div>
+
+      <!-- =========================================
+           PAGINATION
+      ========================================== -->
+
+      <div class="pagination-footer">
+
+        <!-- Display information -->
+        <div class="pagination-information">
+
+          Showing
+
+          <strong>{{ startIndex() }}</strong>
+
+          to
+
+          <strong>{{ endIndex() }}</strong>
+
+          of
+
+          <strong>{{ totalItems() }}</strong>
+
+          meetings
+
+        </div>
+
+        <!-- Pagination controls -->
+        <div class="pagination-controls">
+
+          <!-- Rows per page -->
+          <div class="page-size">
+
+            <label for="page-size-teacher-reunions">
+
+              Rows per page:
+
+            </label>
+
+            <select
+              id="page-size-teacher-reunions"
+              class="form-select form-select-sm"
+              [value]="pageSize()"
+              (change)="changePageSize($event)">
+
+              @for (size of pageSizeOptions; track size) {
+
+                <option [value]="size">
+
+                  {{ size }}
+
+                </option>
+
+              }
+
+            </select>
+
+          </div>
+
+          <!-- Page navigation -->
+          <nav
+            class="pagination-navigation"
+            aria-label="Meeting pagination">
+
+            <!-- First page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="First page"
+              aria-label="First page"
+              [disabled]="activePage() === 1"
+              (click)="firstPage()">
+
+              <i class="bi bi-chevron-double-left"></i>
+
+            </button>
+
+            <!-- Previous page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="Previous page"
+              aria-label="Previous page"
+              [disabled]="activePage() === 1"
+              (click)="previousPage()">
+
+              <i class="bi bi-chevron-left"></i>
+
+            </button>
+
+            <!-- Page numbers -->
+            @for (page of visiblePages(); track page) {
+
+              <button
+                type="button"
+                class="pagination-button page-number"
+                [class.active]="activePage() === page"
+                [attr.aria-label]="'Page ' + page"
+                [attr.aria-current]="
+                  activePage() === page ? 'page' : null
+                "
+                (click)="goToPage(page)">
+
+                {{ page }}
+
+              </button>
+
+            }
+
+            <!-- Next page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="Next page"
+              aria-label="Next page"
+              [disabled]="activePage() === totalPages()"
+              (click)="nextPage()">
+
+              <i class="bi bi-chevron-right"></i>
+
+            </button>
+
+            <!-- Last page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="Last page"
+              aria-label="Last page"
+              [disabled]="activePage() === totalPages()"
+              (click)="lastPage()">
+
+              <i class="bi bi-chevron-double-right"></i>
+
+            </button>
+
+          </nav>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>
+
+
+<!-- Create meeting dialog -->
+@if (showForm()) {
+
+  <div class="form-overlay">
+
+    <section
+      class="form-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="meeting-form-title">
+
+      <div class="dialog-header">
+
+        <h2 id="meeting-form-title">
+          Schedule a meeting
+        </h2>
+
+        <button
+          type="button"
+          class="btn-close"
+          aria-label="Close"
+          [disabled]="saving()"
+          (click)="closeForm()">
+        </button>
+
+      </div>
+
+      <form
+        [formGroup]="meetingForm"
+        (ngSubmit)="save()"
+        novalidate>
+
+        <div class="dialog-body">
+
+          @if (formError()) {
+
+            <div class="alert alert-danger" role="alert">
+              {{ formError() }}
+            </div>
+
+          }
+
+          @if (selectedInternship(); as internship) {
+
+            <div class="alert alert-info">
+
+              Student:
+
+              <strong>
+                {{ internship.etudiantPrenom }}
+                {{ internship.etudiantNom }}
+              </strong>
+
+            </div>
+
+          }
+
+          <!-- Title -->
+          <div class="mb-3">
+
+            <label for="titre" class="form-label">
+              Meeting title *
+            </label>
+
+            <input
+              id="titre"
+              type="text"
+              class="form-control"
+              maxlength="255"
+              formControlName="titre"
+              placeholder="e.g. Weekly follow-up meeting"
+              [class.is-invalid]="
+                meetingForm.controls.titre.invalid &&
+                meetingForm.controls.titre.touched
+              ">
+
+          </div>
+
+          <!-- Date -->
+          <div class="mb-3">
+
+            <label for="dateHeure" class="form-label">
+              Date and time *
+            </label>
+
+            <input
+              id="dateHeure"
+              type="datetime-local"
+              class="form-control"
+              formControlName="dateHeure"
+              [min]="getMinimumDateTime()"
+              [class.is-invalid]="
+                meetingForm.controls.dateHeure.invalid &&
+                meetingForm.controls.dateHeure.touched
+              ">
+
+            <small class="text-muted">
+              The meeting must be scheduled in the future.
+            </small>
+
+          </div>
+
+        </div>
+
+        <div class="dialog-footer">
+
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            [disabled]="saving()"
+            (click)="closeForm()">
+
+            Cancel
+
+          </button>
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="saving()">
+
+            @if (saving()) {
+
+              <span
+                class="spinner-border spinner-border-sm me-2">
+              </span>
+
+              Saving...
+
+            } @else {
+
+              <i class="bi bi-check-lg me-2"></i>
+              Schedule
+
+            }
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+  </div>
+
+}

@@ -28,7 +28,7 @@ public class EnseignantServiceImpl implements EnseignantService {
     @Override
     public Enseignant findById(Long id) {
         return enseignantRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Enseignant introuvable"));
+                .orElseThrow(() -> new ResourceNotFoundException("Teacher not found"));
     }
 
     @Override
@@ -39,7 +39,46 @@ public class EnseignantServiceImpl implements EnseignantService {
 
     @Override
     public List<Etudiant> getEtudiantsAffectes(Long enseignantId) {
-        findById(enseignantId); // Vérifie que l'enseignant existe
+        findById(enseignantId); // Verify the teacher exists
         return etudiantRepository.findByEncadrantId(enseignantId);
+    }
+
+    @Override
+    @Transactional
+    public void delete(Long id) {
+
+        Enseignant enseignant = findById(id);
+
+        if (!getEtudiantsAffectes(id).isEmpty()) {
+
+            throw new IllegalStateException(
+                "Cannot delete this teacher: "
+                + "students are still assigned to them."
+            );
+        }
+
+        enseignantRepository.delete(enseignant);
+    }
+
+    @Override
+    @Transactional
+    public Enseignant deactivate(Long id) {
+        Enseignant enseignant = findById(id);
+        if (!enseignant.isActif()) {
+            throw new IllegalStateException("Ce compte est déjà désactivé.");
+        }
+        enseignant.setActif(false);
+        return enseignantRepository.save(enseignant);
+    }
+
+    @Override
+    @Transactional
+    public Enseignant reactivate(Long id) {
+        Enseignant enseignant = findById(id);
+        if (enseignant.isActif()) {
+            throw new IllegalStateException("Ce compte est déjà actif.");
+        }
+        enseignant.setActif(true);
+        return enseignantRepository.save(enseignant);
     }
 }
