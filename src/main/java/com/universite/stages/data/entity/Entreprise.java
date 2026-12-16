@@ -23,6 +23,9 @@ public class Entreprise {
 
     private String secteur;
 
+    @Column(columnDefinition = "TEXT")
+    private String image;
+
     @OneToMany(mappedBy = "entreprise")
     private List<Stage> stages = new ArrayList<>();
 }

@@ -1,4 +1,3 @@
-
 package com.universite.stages.business.impl;
 
 import com.universite.stages.business.service.LivrableService;
@@ -28,7 +27,7 @@ public class LivrableServiceImpl implements LivrableService {
 
         Stage stage = stageRepository.findById(stageId)
                 .orElseThrow(() ->
-                        new ResourceNotFoundException("Stage introuvable"));
+                        new ResourceNotFoundException("Internship not found"));
 
         return stage.getLivrables();
     }
@@ -37,7 +36,7 @@ public class LivrableServiceImpl implements LivrableService {
     public Livrable findById(Long id) {
         return livrableRepository.findById(id)
                 .orElseThrow(() ->
-                        new ResourceNotFoundException("Livrable introuvable"));
+                        new ResourceNotFoundException("Deliverable not found"));
     }
 
     @Override
@@ -45,7 +44,7 @@ public class LivrableServiceImpl implements LivrableService {
 
         Stage stage = stageRepository.findById(stageId)
                 .orElseThrow(() ->
-                        new ResourceNotFoundException("Stage introuvable"));
+                        new ResourceNotFoundException("Internship not found"));
 
         livrable.setStage(stage);
         livrable.setDateDepot(LocalDate.now());

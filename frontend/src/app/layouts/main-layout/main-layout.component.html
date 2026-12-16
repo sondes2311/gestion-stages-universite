@@ -1,0 +1,34 @@
+<div
+  class="app-layout"
+  [class.sidebar-closed]="!sidebarOpen()">
+
+  <div class="sidebar-container">
+
+    <app-sidebar></app-sidebar>
+
+  </div>
+
+  @if (sidebarOpen()) {
+
+    <div
+      class="sidebar-overlay"
+      (click)="closeSidebar()">
+    </div>
+
+  }
+
+  <div class="main-container">
+
+    <app-navbar
+      (toggleMenu)="toggleSidebar()">
+    </app-navbar>
+
+    <main class="page-content">
+
+      <router-outlet></router-outlet>
+
+    </main>
+
+  </div>
+
+</div>

@@ -1,0 +1,36 @@
+<div class="toast-container" aria-live="polite" aria-atomic="false">
+
+  @for (toast of toasts(); track trackById($index, toast)) {
+
+    <div
+      class="toast-item"
+      [ngClass]="'toast-' + toast.type"
+      role="alert">
+
+      <!-- Left accent bar -->
+      <div class="toast-bar"></div>
+
+      <!-- Icon -->
+      <div class="toast-icon">
+        <i [class]="'bi ' + iconFor(toast.type)"></i>
+      </div>
+
+      <!-- Message -->
+      <div class="toast-message">
+        {{ toast.message }}
+      </div>
+
+      <!-- Close button -->
+      <button
+        type="button"
+        class="toast-close"
+        aria-label="Dismiss notification"
+        (click)="dismiss(toast.id)">
+        <i class="bi bi-x-lg"></i>
+      </button>
+
+    </div>
+
+  }
+
+</div>

@@ -8,4 +8,6 @@ public interface EtudiantService {
     Etudiant save(Etudiant etudiant);
     void delete(Long id);
     void affecterEnseignant(Long etudiantId, Long enseignantId);
+    Etudiant deactivate(Long id);
+    Etudiant reactivate(Long id);
 }

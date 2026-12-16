@@ -1,0 +1,168 @@
+<div class="progress-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Internship Progress</h1>
+      <p>Declare and track your progression.</p>
+    </div>
+
+    <button
+      class="btn btn-outline-primary"
+      [disabled]="loading() || saving()"
+      (click)="loadInternship()">
+      <i class="bi bi-arrow-clockwise me-2"></i>
+      Refresh
+    </button>
+  </div>
+
+
+
+  @if (loading()) {
+
+    <div class="loading-container">
+      <div class="spinner-border text-primary"></div>
+      <p>Loading...</p>
+    </div>
+
+  } @else if (internship(); as stage) {
+
+    <section class="dashboard-card mb-4">
+
+      <h2 class="section-title">{{ stage.sujet }}</h2>
+
+      <p class="text-muted">
+        Currently recorded progress
+      </p>
+
+      <div class="progress-number">
+        {{ stage.pourcentageAvancement }} %
+      </div>
+
+      <div class="progress"
+        role="progressbar"
+        aria-label="Recorded progress"
+        [attr.aria-valuenow]="stage.pourcentageAvancement"
+        aria-valuemin="0"
+        aria-valuemax="100">
+
+        <div
+          class="progress-bar"
+          [class.bg-success]="stage.pourcentageAvancement === 100"
+          [style.width.%]="stage.pourcentageAvancement">
+        </div>
+
+      </div>
+
+    </section>
+
+    @if (stage.statut === 'VALIDE') {
+
+      <div class="alert alert-success">
+        <i class="bi bi-patch-check-fill me-2"></i>
+        Your internship has been validated by your supervisor.
+      </div>
+
+    } @else if (stage.statut === 'ABANDONNE') {
+
+      <div class="alert alert-warning">
+        This internship has been abandoned.
+      </div>
+
+    } @else {
+
+      <section class="dashboard-card">
+
+        <h2 class="section-title">
+          Declare my progress
+        </h2>
+
+        <form
+          [formGroup]="progressForm"
+          (ngSubmit)="save()"
+          novalidate>
+
+          <fieldset [disabled]="saving()">
+
+            <div class="progress-number">
+              {{ progressForm.controls.pourcentage.value }} %
+            </div>
+
+            <input
+              type="range"
+              class="form-range"
+              min="0"
+              max="100"
+              step="1"
+              aria-label="Progress percentage"
+              formControlName="pourcentage">
+
+            <div class="d-flex justify-content-between text-muted">
+              <small>0 %</small>
+              <small>25 %</small>
+              <small>50 %</small>
+              <small>75 %</small>
+              <small>100 %</small>
+            </div>
+
+            <div class="mt-4">
+
+              <label for="percentage" class="form-label">
+                Exact percentage
+              </label>
+
+              <input
+                id="percentage"
+                type="number"
+                class="form-control"
+                min="0"
+                max="100"
+                step="1"
+                formControlName="pourcentage">
+
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                (click)="resetProgress()">
+                Cancel
+              </button>
+
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="saving() || progressForm.invalid">
+                <i class="bi bi-check-lg me-2"></i>
+                Save
+              </button>
+
+            </div>
+
+          </fieldset>
+
+        </form>
+
+      </section>
+
+      @if (stage.pourcentageAvancement === 100) {
+
+        <div class="alert alert-info mt-4">
+          Your progress has reached 100%.
+          Your supervisor can now validate your internship.
+        </div>
+
+      }
+
+    }
+
+} @else  {
+    <div class="dashboard-card empty-state">
+      <i class="bi bi-briefcase"></i>
+      <p>No internship is assigned to you.</p>
+    </div>
+
+  }
+
+</div>

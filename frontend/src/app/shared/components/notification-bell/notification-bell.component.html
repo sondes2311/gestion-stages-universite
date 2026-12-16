@@ -1,0 +1,228 @@
+<div class="notification-container">
+
+  <!-- Notification bell -->
+  <button
+    type="button"
+    class="notification-button"
+    aria-label="Notifications"
+    [attr.aria-expanded]="isOpen()"
+    (click)="togglePanel()">
+
+    <i class="bi bi-bell"></i>
+
+    @if (unreadCount() > 0) {
+
+      <span class="notification-count">
+
+        {{ unreadCount() > 99 ? '99+' : unreadCount() }}
+
+      </span>
+
+    }
+
+  </button>
+
+  <!-- Notification panel -->
+  @if (isOpen()) {
+
+    <section
+      class="notification-panel"
+      aria-label="Liste des notifications">
+
+      <!-- Header -->
+      <div class="notification-header">
+
+        <div>
+
+          <h3>Notifications</h3>
+
+          <small>
+            {{ unreadCount() }} non lue(s)
+          </small>
+
+        </div>
+
+        <button
+          type="button"
+          class="btn-close"
+          aria-label="Fermer les notifications"
+          (click)="closePanel()">
+        </button>
+
+      </div>
+
+      <!-- Toolbar -->
+      <div class="notification-toolbar">
+
+        <button
+          type="button"
+          class="read-all-button"
+          [disabled]="
+            unreadCount() === 0 ||
+            saving() ||
+            loading()
+          "
+          (click)="markAllAsRead()">
+
+          <i class="bi bi-check2-all me-1"></i>
+
+          Tout marquer comme lu
+
+        </button>
+
+        <button
+          type="button"
+          class="refresh-button"
+          title="Actualiser"
+          aria-label="Actualiser les notifications"
+          [disabled]="loading() || saving()"
+          (click)="loadNotifications()">
+
+          <i class="bi bi-arrow-clockwise"></i>
+
+        </button>
+
+      </div>
+
+      <!-- Error -->
+      @if (errorMessage()) {
+
+        <div class="alert alert-danger m-3" role="alert">
+
+          {{ errorMessage() }}
+
+        </div>
+
+      }
+
+      <!-- Loading -->
+      @if (loading() && notifications().length === 0) {
+
+        <div class="notification-loading">
+
+          <div class="spinner-border spinner-border-sm text-primary">
+          </div>
+
+          <p>Chargement...</p>
+
+        </div>
+
+      } @else {
+
+        <!-- Notification list -->
+        <div class="notification-list">
+
+          @for (
+            notification of notifications();
+            track notification.id
+          ) {
+
+            <article
+              class="notification-item"
+              [class.unread]="!notification.lue">
+
+              <button
+                type="button"
+                class="notification-content"
+                [disabled]="saving() || loading()"
+                (click)="openNotification(notification)">
+
+                <!-- Icon -->
+                <div
+                  [class]="
+                    'notification-icon ' +
+                    getColorClass(notification.type)
+                  ">
+
+                  <i [class]="'bi ' + getIcon(notification.type)">
+                  </i>
+
+                </div>
+
+                <!-- Information -->
+                <div class="notification-information">
+
+                  <strong>
+                    {{ notification.titre }}
+                  </strong>
+
+                  <p>
+                    {{ notification.message }}
+                  </p>
+
+                  <small>
+
+                    <i class="bi bi-clock me-1"></i>
+
+                    {{ notification.dateCreation
+                        | date:'dd/MM/yyyy HH:mm' }}
+
+                  </small>
+
+                </div>
+
+                @if (!notification.lue) {
+
+                  <span class="unread-dot"></span>
+
+                }
+
+              </button>
+
+              <!-- Delete -->
+              <button
+                type="button"
+                class="delete-notification"
+                title="Supprimer"
+                aria-label="Supprimer cette notification"
+                [disabled]="saving() || loading()"
+                (click)="deleteNotification(notification.id)">
+
+                <i class="bi bi-trash"></i>
+
+              </button>
+
+            </article>
+
+          } @empty {
+
+            @if (!errorMessage()) {
+
+              <div class="notification-empty">
+
+                <div class="empty-icon">
+
+                  <i class="bi bi-bell-slash"></i>
+
+                </div>
+
+                <h4>Aucune notification</h4>
+
+                <p>
+                  Vous êtes à jour !
+                </p>
+
+              </div>
+
+            }
+
+          }
+
+        </div>
+
+      }
+
+      <!-- Footer -->
+      <div class="notification-footer">
+
+        <i class="bi bi-arrow-repeat me-1"></i>
+
+        Actualisation automatique toutes les 30 secondes
+
+      </div>
+
+    </section>
+
+  }
+
+</div>

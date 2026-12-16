@@ -31,7 +31,7 @@ public class StageServiceImpl implements StageService {
     @Override
     public Stage findById(Long id) {
         return stageRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Stage introuvable"));
+                .orElseThrow(() -> new ResourceNotFoundException("Internship not found"));
     }
 
     @Override
@@ -42,7 +42,7 @@ public class StageServiceImpl implements StageService {
     @Override
     public void declarerAvancement(Long stageId, int pourcentage) {
         if (pourcentage < 0 || pourcentage > 100) {
-            throw new IllegalArgumentException("Le pourcentage d'avancement doit être compris entre 0 et 100.");
+            throw new IllegalArgumentException("Progress percentage must be between 0 and 100.");
         }
         Stage stage = findById(stageId);
         stage.setPourcentageAvancement(pourcentage);
@@ -53,12 +53,12 @@ public class StageServiceImpl implements StageService {
     public void validerEtape(Long stageId) {
         Stage stage = findById(stageId);
         if (stage.getPourcentageAvancement() < 100) {
-            // On remplace IllegalStateException par BusinessException
-            throw new BusinessException("Impossible de valider le stage : l'avancement doit être à 100%.");
+            throw new BusinessException("Cannot validate the internship: progress must be at 100%.");
         }
         stage.setStatut(StatutStage.VALIDE);
         stageRepository.save(stage);
     }
+
     @Override
     public void ajouterObservation(Long stageId, Observation observation) {
         Stage stage = findById(stageId);

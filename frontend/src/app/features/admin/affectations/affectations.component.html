@@ -1,0 +1,752 @@
+<div class="affectations-page">
+
+  <!-- Header -->
+  <div class="page-header">
+
+    <div>
+
+      <h1>Supervisor Assignment</h1>
+
+      <p>
+        Manage the academic supervision of students.
+      </p>
+
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-outline-primary"
+      [disabled]="loading() || saving()"
+      (click)="loadData()">
+
+      <i class="bi bi-arrow-clockwise me-2"></i>
+
+      Refresh
+
+    </button>
+
+  </div>
+
+
+
+
+
+  <!-- Statistics -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-xl-3 col-md-6">
+
+      <div class="affectation-stat">
+
+        <div class="stat-icon blue">
+          <i class="bi bi-people"></i>
+        </div>
+
+        <strong>{{ totalStudents() }}</strong>
+
+        <span>Total students</span>
+
+      </div>
+
+    </div>
+
+
+    <div class="col-xl-3 col-md-6">
+
+      <div class="affectation-stat">
+
+        <div class="stat-icon green">
+          <i class="bi bi-person-check"></i>
+        </div>
+
+        <strong>{{ assignedStudents() }}</strong>
+
+        <span>Assigned students</span>
+
+      </div>
+
+    </div>
+
+
+    <div class="col-xl-3 col-md-6">
+
+      <div class="affectation-stat">
+
+        <div class="stat-icon orange">
+          <i class="bi bi-person-exclamation"></i>
+        </div>
+
+        <strong>{{ unassignedStudents() }}</strong>
+
+        <span>Unassigned students</span>
+
+      </div>
+
+    </div>
+
+
+    <div class="col-xl-3 col-md-6">
+
+      <div class="affectation-stat">
+
+        <div class="stat-icon purple">
+          <i class="bi bi-pie-chart"></i>
+        </div>
+
+        <strong>{{ assignmentRate() }} %</strong>
+
+        <span>Assignment rate</span>
+
+        <div
+          class="progress mt-2"
+          role="progressbar"
+          aria-label="Assignment rate"
+          [attr.aria-valuenow]="assignmentRate()"
+          aria-valuemin="0"
+          aria-valuemax="100">
+
+          <div
+            class="progress-bar"
+            [style.width.%]="assignmentRate()">
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- Assignment list -->
+  <div class="content-card">
+
+    <div class="table-toolbar">
+
+      <div class="search-box">
+
+        <i class="bi bi-search"></i>
+
+        <input
+          type="search"
+          class="form-control"
+          placeholder="Search a student..."
+          aria-label="Search a student"
+          [value]="searchTerm()"
+          (input)="search($event)">
+
+      </div>
+
+
+      <select
+        class="form-select filter-select"
+        aria-label="Filter assignments"
+        [value]="selectedFilter()"
+        (change)="filter($event)">
+
+        <option value="TOUS">
+          All students
+        </option>
+
+        <option value="AFFECTES">
+          Assigned students
+        </option>
+
+        <option value="NON_AFFECTES">
+          Unassigned students
+        </option>
+
+      </select>
+
+    </div>
+
+
+    @if (loading()) {
+
+      <div class="loading-container">
+
+        <div class="spinner-border text-primary"></div>
+
+        <p>Loading assignments...</p>
+
+      </div>
+
+    } @else {
+
+      <div class="table-responsive">
+
+        <table class="table align-middle">
+
+          <thead>
+
+            <tr>
+
+              <th>Student</th>
+
+              <th>Student ID</th>
+
+              <th>Field of study</th>
+
+              <th>Current supervisor</th>
+
+              <th>Status</th>
+
+              <th class="text-end">Actions</th>
+
+            </tr>
+
+          </thead>
+
+
+          <tbody>
+
+            @for (
+              etudiant of filteredEtudiants();
+              track etudiant.id
+            ) {
+
+              <tr>
+
+                <!-- Student -->
+                <td>
+
+                  <div class="student-info">
+
+                    <div class="student-avatar">
+
+                      {{ etudiant.prenom.charAt(0) }}
+
+                      {{ etudiant.nom.charAt(0) }}
+
+                    </div>
+
+                    <div>
+
+                      <strong>
+
+                        {{ etudiant.prenom }}
+
+                        {{ etudiant.nom }}
+
+                      </strong>
+
+                      <small>
+
+                        {{ etudiant.email }}
+
+                      </small>
+
+                    </div>
+
+                  </div>
+
+                </td>
+
+
+                <!-- Student ID -->
+                <td>
+
+                  {{ etudiant.numeroEtudiant }}
+
+                </td>
+
+
+                <!-- Field of study -->
+                <td>
+
+                  {{ etudiant.filiere }}
+
+                </td>
+
+
+                <!-- Supervisor -->
+                <td>
+
+                  @if (etudiant.encadrantId != null) {
+
+                    <div class="encadrant-info">
+
+                      <div class="encadrant-avatar">
+
+                        <i class="bi bi-person-video3"></i>
+
+                      </div>
+
+                      <strong>
+
+                        {{ etudiant.encadrantPrenom }}
+
+                        {{ etudiant.encadrantNom }}
+
+                      </strong>
+
+                    </div>
+
+                  } @else {
+
+                    <span class="text-muted">
+
+                      No supervisor
+
+                    </span>
+
+                  }
+
+                </td>
+
+
+                <!-- Status -->
+                <td>
+
+                  @if (etudiant.encadrantId != null) {
+
+                    <span class="affectation-badge affected">
+
+                      <i class="bi bi-check-circle me-1"></i>
+
+                      Assigned
+
+                    </span>
+
+                  } @else {
+
+                    <span class="affectation-badge pending">
+
+                      <i class="bi bi-clock me-1"></i>
+
+                      Unassigned
+
+                    </span>
+
+                  }
+
+                </td>
+
+
+                <!-- Actions -->
+                <td class="text-end">
+
+                  @if (etudiant.encadrantId != null) {
+
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-outline-primary"
+                      [disabled]="saving()"
+                      (click)="openAssignmentForm(etudiant)">
+
+                      <i class="bi bi-pencil-square me-1"></i>
+
+                      Edit
+
+                    </button>
+
+                  } @else {
+
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-primary"
+                      [disabled]="saving()"
+                      (click)="openAssignmentForm(etudiant)">
+
+                      <i class="bi bi-person-plus me-1"></i>
+
+                      Assign
+
+                    </button>
+
+                  }
+
+                </td>
+
+              </tr>
+
+            } @empty {
+
+              <tr>
+
+                <td colspan="6">
+
+                  <div class="empty-state">
+
+                    <i class="bi bi-person-check"></i>
+
+                    <p>No student found.</p>
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+
+      <div class="table-footer">
+
+        {{ filteredEtudiants().length }}
+
+        student(s) out of {{ etudiants().length }}
+
+      </div>
+
+    }
+
+  </div>
+
+
+  <!-- Supervision breakdown -->
+  <div class="content-card mt-4">
+
+    <div class="section-header">
+
+      <h2>
+
+        <i class="bi bi-bar-chart me-2"></i>
+
+        Supervision breakdown
+
+      </h2>
+
+      <p>
+        Number of students assigned to each teacher.
+      </p>
+
+    </div>
+
+
+    @if (loading()) {
+
+      <div class="loading-container">
+
+        <div class="spinner-border text-primary"></div>
+
+      </div>
+
+    } @else {
+
+      <div class="teachers-list">
+
+        @for (
+          enseignant of enseignants();
+          track enseignant.id
+        ) {
+
+          <div class="teacher-card">
+
+            <div class="teacher-avatar">
+
+              {{ enseignant.prenom.charAt(0) }}
+
+              {{ enseignant.nom.charAt(0) }}
+
+            </div>
+
+            <div class="teacher-details">
+
+              <strong>
+
+                {{ enseignant.prenom }}
+
+                {{ enseignant.nom }}
+
+              </strong>
+
+              <small>
+
+                {{ enseignant.departement || 'Not specified' }}
+
+              </small>
+
+            </div>
+
+            <div class="teacher-count">
+
+              <strong>
+
+                {{ studentCount(enseignant.id) }}
+
+              </strong>
+
+              <small>Student(s)</small>
+
+            </div>
+
+          </div>
+
+        } @empty {
+
+          <p class="text-muted">
+
+            No teacher available.
+
+          </p>
+
+        }
+
+      </div>
+
+    }
+
+  </div>
+
+</div>
+
+
+<!-- Assignment form -->
+@if (showForm()) {
+
+  @if (selectedEtudiant(); as etudiant) {
+
+    <div class="form-overlay">
+
+      <section
+        class="form-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="affectation-title">
+
+
+        <!-- Header -->
+        <div class="dialog-header">
+
+          <h2 id="affectation-title">
+
+            {{ etudiant.encadrantId != null
+                ? 'Edit assignment'
+                : 'Assign a supervisor' }}
+
+          </h2>
+
+          <button
+            type="button"
+            class="btn-close"
+            aria-label="Close"
+            [disabled]="saving()"
+            (click)="closeForm()">
+
+          </button>
+
+        </div>
+
+
+        <form
+          [formGroup]="affectationForm"
+          (ngSubmit)="save()"
+          novalidate>
+
+          <div class="dialog-body">
+
+
+            <!-- Selected student -->
+            <div class="selected-student">
+
+              <div class="student-avatar">
+
+                {{ etudiant.prenom.charAt(0) }}
+
+                {{ etudiant.nom.charAt(0) }}
+
+              </div>
+
+              <div>
+
+                <strong>
+
+                  {{ etudiant.prenom }}
+
+                  {{ etudiant.nom }}
+
+                </strong>
+
+                <small>
+
+                  {{ etudiant.numeroEtudiant }}
+
+                  — {{ etudiant.filiere }}
+
+                </small>
+
+              </div>
+
+            </div>
+
+
+            <!-- Current supervisor -->
+            @if (etudiant.encadrantId != null) {
+
+              <div class="alert alert-info mt-3">
+
+                <i class="bi bi-info-circle me-2"></i>
+
+                Current supervisor:
+
+                <strong>
+
+                  {{ etudiant.encadrantPrenom }}
+
+                  {{ etudiant.encadrantNom }}
+
+                </strong>
+
+              </div>
+
+            }
+
+
+            <!-- Error -->
+            @if (formError()) {
+
+              <div class="alert alert-danger" role="alert">
+
+                {{ formError() }}
+
+              </div>
+
+            }
+
+
+            <!-- Teacher selection -->
+            <div class="mt-4">
+
+              <label
+                for="enseignant"
+                class="form-label">
+
+                Supervising teacher *
+
+              </label>
+
+              <select
+                id="enseignant"
+                class="form-select"
+                formControlName="enseignantId"
+                [class.is-invalid]="
+                  affectationForm.controls.enseignantId.invalid &&
+                  affectationForm.controls.enseignantId.touched
+                ">
+
+                <option [ngValue]="null">
+
+                  Select a teacher
+
+                </option>
+
+
+                @for (
+                  enseignant of enseignants();
+                  track enseignant.id
+                ) {
+
+                  <option [ngValue]="enseignant.id">
+
+                    {{ enseignant.prenom }}
+
+                    {{ enseignant.nom }}
+
+                    — {{ enseignant.departement || 'Not specified' }}
+
+                    ({{ studentCount(enseignant.id) }} student(s))
+
+                  </option>
+
+                }
+
+              </select>
+
+
+              @if (
+                affectationForm.controls.enseignantId.invalid &&
+                affectationForm.controls.enseignantId.touched
+              ) {
+
+                <div class="invalid-feedback">
+
+                  Please select a teacher.
+
+                </div>
+
+              }
+
+
+              @if (enseignants().length === 0) {
+
+                <div class="text-warning small mt-2">
+
+                  No teacher available.
+
+                  Please add a teacher first.
+
+                </div>
+
+              } @else {
+
+                <small class="text-muted">
+
+                  A student has only one supervisor.
+
+                  A teacher can supervise multiple students.
+
+                </small>
+
+              }
+
+            </div>
+
+          </div>
+
+
+          <!-- Buttons -->
+          <div class="dialog-footer">
+
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              [disabled]="saving()"
+              (click)="closeForm()">
+
+              Cancel
+
+            </button>
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+              [disabled]="saving() || enseignants().length === 0">
+
+              @if (saving()) {
+
+                <span
+                  class="spinner-border
+                         spinner-border-sm me-2">
+                </span>
+
+                Saving...
+
+              } @else {
+
+                <i class="bi bi-check-lg me-2"></i>
+
+                Save
+
+              }
+
+            </button>
+
+          </div>
+
+        </form>
+
+      </section>
+
+    </div>
+
+  }
+
+}

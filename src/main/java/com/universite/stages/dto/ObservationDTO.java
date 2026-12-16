@@ -1,0 +1,21 @@
+package com.universite.stages.dto;
+
+import lombok.*;
+
+import java.time.LocalDate;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class ObservationDTO {
+
+    private Long id;
+
+    private String contenu;
+
+    private LocalDate date;
+
+    private Long stageId;
+}

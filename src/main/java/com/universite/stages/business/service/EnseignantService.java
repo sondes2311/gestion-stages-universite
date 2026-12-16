@@ -8,4 +8,7 @@ public interface EnseignantService {
     Enseignant findById(Long id);
     Enseignant save(Enseignant enseignant);
     List<Etudiant> getEtudiantsAffectes(Long enseignantId);
+    void delete(Long id);
+    Enseignant deactivate(Long id);
+    Enseignant reactivate(Long id);
 }

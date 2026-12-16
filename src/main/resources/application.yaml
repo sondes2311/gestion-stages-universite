@@ -1,4 +1,3 @@
-
 spring:
   application:
     name: gestion-stages
@@ -17,7 +16,18 @@ spring:
       hibernate:
         format_sql: true
 
+# Configuration JWT
+app:
+  jwt:
+    issuer: gestion-stages-universite
+    audience: stages-api
+    private-key: "${JWT_PRIVATE_KEY:file:./private.pem}"
+    public-key: "${JWT_PUBLIC_KEY:file:./public.pem}"
+    access-token-duration: 900
+
 ---
+
+# Configuration du profil test
 spring:
   config:
     activate:
