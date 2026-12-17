@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Suivi de stage</title>
+</head>
+
+<body>
+<div layout:fragment="content">
+
+    <div class="container mt-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2>Suivi de stage</h2>
+                <p class="text-muted mb-0">
+                    Encadrant :
+                    <strong th:text="${enseignant.prenom + ' ' + enseignant.nom}"></strong>
+                </p>
+            </div>
+
+            <a th:href="@{/espace-enseignant/{id}/etudiants(id=${enseignant.id})}"
+               class="btn btn-outline-secondary">
+                Retour à mes étudiants
+            </a>
+        </div>
+
+        <div th:if="${success}" class="alert alert-success"
+             th:text="${success}"></div>
+
+        <div th:if="${error}" class="alert alert-danger"
+             th:text="${error}"></div>
+
+        <!-- Informations étudiant -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Informations de l'étudiant</h5>
+            </div>
+
+            <div class="card-body">
+                <p>
+                    <strong>Nom :</strong>
+                    <span th:text="${etudiant.nom}"></span>
+                </p>
+
+                <p>
+                    <strong>Prénom :</strong>
+                    <span th:text="${etudiant.prenom}"></span>
+                </p>
+
+                <p>
+                    <strong>Email :</strong>
+                    <span th:text="${etudiant.email}"></span>
+                </p>
+
+                <p>
+                    <strong>Numéro étudiant :</strong>
+                    <span th:text="${etudiant.numeroEtudiant ?: '-'}"></span>
+                </p>
+
+                <p>
+                    <strong>Filière :</strong>
+                    <span th:text="${etudiant.filiere ?: '-'}"></span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Informations stage -->
+        <div th:if="${stage != null}">
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Informations du stage</h5>
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+                        <strong>Sujet :</strong>
+                        <span th:text="${stage.sujet}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Entreprise :</strong>
+                        <span th:text="${stage.entreprise != null
+                            ? stage.entreprise.nom : '-'}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Date de début :</strong>
+                        <span th:text="${stage.dateDebut != null
+                            ? #temporals.format(stage.dateDebut, 'dd/MM/yyyy') : '-'}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Date de fin :</strong>
+                        <span th:text="${stage.dateFin != null
+                            ? #temporals.format(stage.dateFin, 'dd/MM/yyyy') : '-'}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Statut :</strong>
+                        <span class="badge bg-info"
+                              th:text="${stage.statut}"></span>
+                    </p>
+
+                    <hr>
+
+                    <strong>Avancement du stage</strong>
+
+                    <div class="progress mt-2" style="height: 25px;">
+                        <div class="progress-bar"
+                             role="progressbar"
+                             th:style="'width:' + ${stage.pourcentageAvancement} + '%'"
+                             th:text="${stage.pourcentageAvancement} + '%'">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Observations -->
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header">
+                    <h5 class="mb-0">Observations pédagogiques</h5>
+                </div>
+
+                <div class="card-body">
+
+                    <div th:if="${#lists.isEmpty(observations)}"
+                         class="alert alert-info">
+                        Aucune observation pour ce stage.
+                    </div>
+
+                    <div th:each="observation : ${observations}"
+                         class="border rounded p-3 mb-2">
+
+                        <p class="mb-1"
+                           th:text="${observation.contenu}"></p>
+
+                        <small class="text-muted"
+                               th:text="${observation.date != null
+                               ? #temporals.format(observation.date, 'dd/MM/yyyy') : '-'}">
+                        </small>
+                    </div>
+
+                    <hr>
+
+                    <h6>Ajouter une observation</h6>
+
+                    <form th:action="@{/espace-enseignant/{enseignantId}/suivi/{etudiantId}/observation(enseignantId=${enseignant.id}, etudiantId=${etudiant.id})}"
+                          method="post">
+
+                        <div class="mb-3">
+                            <textarea name="contenu"
+                                      class="form-control"
+                                      rows="3"
+                                      placeholder="Saisir une observation pédagogique..."
+                                      required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Ajouter l'observation
+                        </button>
+                    </form>
+
+                    <hr>
+                    <h6>Ajouter une recommandation</h6>
+                    <form th:action="@{/espace-enseignant/{enseignantId}/suivi/{etudiantId}/recommandation(enseignantId=${enseignant.id}, etudiantId=${etudiant.id})}"
+                          method="post">
+                        <div class="mb-3">
+                            <textarea name="contenu" class="form-control" rows="3"
+                                      placeholder="Saisir une recommandation pédagogique..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-outline-primary">Ajouter la recommandation</button>
+                    </form>
+
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-header"><h5 class="mb-0">Validation des étapes de progression</h5></div>
+                <div class="card-body">
+                    <p class="text-muted">Enregistrer et valider une étape reconnue du stage.</p>
+                    <form th:action="@{/espace-enseignant/{enseignantId}/suivi/{etudiantId}/etape(enseignantId=${enseignant.id}, etudiantId=${etudiant.id})}"
+                          method="post" class="d-flex flex-wrap gap-2">
+                        <button type="submit" name="pourcentage" value="25" class="btn btn-outline-primary">25 % — Début</button>
+                        <button type="submit" name="pourcentage" value="50" class="btn btn-outline-primary">50 % — Intermédiaire</button>
+                        <button type="submit" name="pourcentage" value="75" class="btn btn-outline-primary">75 % — Avancée</button>
+                        <button type="submit" name="pourcentage" value="100" class="btn btn-success">100 % — Finaliser</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Livrables -->
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header">
+                    <h5 class="mb-0">Livrables de l'étudiant</h5>
+                </div>
+
+                <div class="card-body">
+
+                    <div th:if="${#lists.isEmpty(livrables)}"
+                         class="alert alert-info">
+                        Aucun livrable déposé.
+                    </div>
+
+                    <div class="table-responsive"
+                         th:unless="${#lists.isEmpty(livrables)}">
+
+                        <table class="table table-striped">
+                            <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Date de dépôt</th>
+                                <th>Lien</th>
+                            </tr>
+                            </thead>
+
+                            <tbody>
+                            <tr th:each="livrable : ${livrables}">
+                                <td th:text="${livrable.nom}"></td>
+
+                                <td th:text="${livrable.dateDepot != null
+                                    ? #temporals.format(livrable.dateDepot, 'dd/MM/yyyy')
+                                    : '-'}"></td>
+
+                                <td>
+                                    <a th:href="${livrable.lienUrl}"
+                                       target="_blank"
+                                       rel="noopener noreferrer">
+                                        Consulter
+                                    </a>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Réunions -->
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header">
+                    <h5 class="mb-0">Réunions de suivi</h5>
+                </div>
+
+                <div class="card-body">
+
+                    <div th:if="${#lists.isEmpty(reunions)}"
+                         class="alert alert-info">
+                        Aucune réunion planifiée.
+                    </div>
+
+                    <div class="table-responsive"
+                         th:unless="${#lists.isEmpty(reunions)}">
+
+                        <table class="table table-striped">
+                            <thead>
+                            <tr>
+                                <th>Titre</th>
+                                <th>Date et heure</th>
+                                <th>Actions</th>
+                            </tr>
+                            </thead>
+
+                            <tbody>
+                            <tr th:each="reunion : ${reunions}">
+                                <td th:text="${reunion.titre}"></td>
+
+                                <td th:text="${reunion.dateHeure != null
+                                    ? #temporals.format(reunion.dateHeure, 'dd/MM/yyyy HH:mm')
+                                    : '-'}"></td>
+                                <td>
+                                    <form th:action="@{/espace-enseignant/{enseignantId}/suivi/{etudiantId}/reunion/{reunionId}/modifier(enseignantId=${enseignant.id}, etudiantId=${etudiant.id}, reunionId=${reunion.id})}"
+                                          method="post" class="d-flex gap-2 mb-2">
+                                        <input type="text" name="titre" th:value="${reunion.titre}"
+                                               class="form-control form-control-sm" required>
+                                        <input type="datetime-local" name="dateHeure"
+                                               th:value="${reunion.dateHeure}"
+                                               class="form-control form-control-sm" required>
+                                        <button type="submit" class="btn btn-outline-primary btn-sm">Modifier</button>
+                                    </form>
+                                    <form th:action="@{/espace-enseignant/{enseignantId}/suivi/{etudiantId}/reunion/{reunionId}/annuler(enseignantId=${enseignant.id}, etudiantId=${etudiant.id}, reunionId=${reunion.id})}"
+                                          method="post"
+                                          onsubmit="return confirm('Annuler cette réunion ?');">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">Annuler</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <hr>
+
+                    <h6>Planifier une réunion</h6>
+
+                    <form th:action="@{/espace-enseignant/{enseignantId}/suivi/{etudiantId}/reunion(enseignantId=${enseignant.id}, etudiantId=${etudiant.id})}"
+                          method="post">
+
+                        <div class="mb-3">
+                            <label for="titre" class="form-label">
+                                Titre de la réunion
+                            </label>
+
+                            <input type="text"
+                                   id="titre"
+                                   name="titre"
+                                   class="form-control"
+                                   placeholder="Exemple : Réunion de suivi"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="dateHeure" class="form-label">
+                                Date et heure
+                            </label>
+
+                            <input type="datetime-local"
+                                   id="dateHeure"
+                                   name="dateHeure"
+                                   class="form-control"
+                                   required>
+                        </div>
+
+                        <button type="submit" class="btn btn-success">
+                            Planifier la réunion
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div th:unless="${stage != null}"
+             class="alert alert-warning">
+            Cet étudiant ne possède pas encore de stage associé.
+        </div>
+
+    </div>
+
+</div>
+</body>
+</html>

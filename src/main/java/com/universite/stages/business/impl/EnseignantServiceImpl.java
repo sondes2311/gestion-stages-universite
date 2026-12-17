@@ -42,4 +42,8 @@ public class EnseignantServiceImpl implements EnseignantService {
         findById(enseignantId); // Vérifie que l'enseignant existe
         return etudiantRepository.findByEncadrantId(enseignantId);
     }
+
+
+
+
 }

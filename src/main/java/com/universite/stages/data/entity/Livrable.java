@@ -1,15 +1,13 @@
 package com.universite.stages.data.entity;
 
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.Data;
 
 import java.time.LocalDate;
 
+@Data
 @Entity
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
+@Table(name = "livrables")
 public class Livrable {
 
     @Id
@@ -18,11 +16,16 @@ public class Livrable {
 
     private String nom;
 
+    @Column(name = "type_livrable")
+    private String type; // PDF, GIT, PREUVE, AUTRE
+
+    @Column(name = "lien_url", length = 1000)
     private String lienUrl;
 
+    @Column(name = "date_depot")
     private LocalDate dateDepot;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "stage_id")
     private Stage stage;
 }

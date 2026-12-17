@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Espace Étudiant</title>
+</head>
+
+<body>
+
+<div layout:fragment="content">
+
+    <section class="student-page">
+        <div class="container">
+
+            <div class="student-hero">
+                <div>
+                    <p class="student-hero__label">Parcours professionnel</p>
+                    <h2>Espace Étudiant</h2>
+                    <p class="student-hero__student">
+                        Étudiant :
+                        <strong th:text="${etudiant.nom + ' ' + etudiant.prenom}"></strong>
+                    </p>
+                </div>
+                <a th:href="@{/espace-etudiant}" class="btn btn-outline-light">
+                    ← Retour à l'espace étudiant
+                </a>
+            </div>
+
+            <div th:if="${success}" class="alert alert-success shadow-sm" th:text="${success}"></div>
+            <div th:if="${error}" class="alert alert-danger shadow-sm" th:text="${error}"></div>
+
+            <div th:if="${stage == null}" class="alert alert-warning university-card empty-state">
+                Aucun stage n'est associé à cet étudiant.
+            </div>
+
+            <div th:if="${stage != null}">
+
+                <div class="student-grid">
+                    <div class="student-main">
+
+                        <section class="university-card mb-4">
+                            <div class="university-card__header">
+                                <h3>Mon stage</h3>
+                                <span class="stage-status" th:text="${stage.statut}">Statut</span>
+                            </div>
+                            <div class="university-card__body">
+                                <p class="mb-3">
+                                    <strong>Sujet :</strong>
+                                    <span th:text="${stage.sujet}"></span>
+                                </p>
+                                <div class="d-flex align-items-end justify-content-between gap-3 mb-2">
+                                    <strong>Avancement global</strong>
+                                    <span class="progress-value"
+                                          th:text="${stage.pourcentageAvancement + ' %'}"></span>
+                                </div>
+                                <div class="progress-track">
+                                    <div class="progress-fill"
+                                         th:style="'width:' + ${stage.pourcentageAvancement} + '%'"></div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="university-card mb-4">
+                            <div class="university-card__header">
+                                <h3>Mes observations</h3>
+                            </div>
+                            <div th:if="${#lists.isEmpty(observations)}"
+                                 class="university-card__body empty-state text-center">
+                                Aucune observation pour le moment.
+                            </div>
+                            <ul th:unless="${#lists.isEmpty(observations)}"
+                                class="list-group list-group-flush">
+                                <li class="list-group-item observation-item"
+                                    th:each="obs : ${observations}">
+                                    <div th:text="${obs.contenu}"></div>
+                                    <small class="text-muted"
+                                           th:text="${obs.date != null ? #temporals.format(obs.date, 'dd/MM/yyyy') : ''}"></small>
+                                </li>
+                            </ul>
+                        </section>
+
+                        <section class="university-card mb-4">
+                            <div class="university-card__header">
+                                <h3>Mes livrables</h3>
+                            </div>
+                            <div class="university-card__body">
+                                <div th:if="${#lists.isEmpty(livrables)}"
+                                     class="empty-state rounded p-3 text-center">
+                                    Aucun livrable déposé pour le moment.
+                                </div>
+
+                                <div th:unless="${#lists.isEmpty(livrables)}" class="table-responsive">
+                                    <table class="table table-striped table-hover align-middle deliverables-table mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Nom</th>
+                                                <th>Type</th>
+                                                <th>Date de dépôt</th>
+                                                <th>Lien</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr th:each="livrable : ${livrables}">
+                                                <td th:text="${livrable.nom}"></td>
+                                                <td th:text="${livrable.type}"></td>
+                                                <td th:text="${livrable.dateDepot != null
+                                                    ? #temporals.format(livrable.dateDepot, 'dd/MM/yyyy')
+                                                    : '-'}"></td>
+                                                <td>
+                                                    <a th:href="${livrable.lienUrl}"
+                                                       target="_blank" rel="noopener noreferrer">Consulter</a>
+                                                </td>
+                                                <td>
+                                                    <form th:action="@{/espace-etudiant/{id}/livrables/{livrableId}/supprimer(id=${etudiant.id}, livrableId=${livrable.id})}"
+                                                          method="post"
+                                                          onsubmit="return confirm('Voulez-vous vraiment supprimer ce livrable ?');">
+                                                        <button type="submit" class="btn btn-outline-danger btn-sm">Supprimer</button>
+                                                    </form>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </section>
+
+                    </div>
+
+                    <aside class="student-side">
+
+                        <section class="university-card mb-4">
+                            <div class="university-card__header">
+                                <h5>Déclarer mon avancement</h5>
+                            </div>
+                            <form th:action="@{/espace-etudiant/{id}/avancement(id=${etudiant.id})}"
+                                  method="post"
+                                  class="university-card__body student-form">
+                                <div class="mb-3">
+                                    <label for="pourcentage" class="form-label">Pourcentage</label>
+                                    <input type="number" id="pourcentage" name="pourcentage"
+                                           class="form-control" min="0" max="100" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Mettre à jour</button>
+                            </form>
+                        </section>
+
+                        <section class="university-card">
+                            <div class="university-card__header">
+                                <h5>Déposer un livrable</h5>
+                            </div>
+                            <form th:action="@{/espace-etudiant/{id}/livrables/deposer(id=${etudiant.id})}"
+                                  method="post"
+                                  class="university-card__body student-form">
+                                <div class="mb-3">
+                                    <label for="nom" class="form-label">Nom du livrable</label>
+                                    <input type="text" id="nom" name="nom" class="form-control"
+                                           placeholder="Exemple : Rapport intermédiaire" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="type" class="form-label">Type de livrable</label>
+                                    <select id="type" name="type" class="form-select" required>
+                                        <option value="PDF">PDF</option>
+                                        <option value="GIT">Lien Git</option>
+                                        <option value="PREUVE">Preuve</option>
+                                        <option value="AUTRE">Autre</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="lienUrl" class="form-label">Lien du livrable</label>
+                                    <input type="url" id="lienUrl" name="lienUrl" class="form-control"
+                                           placeholder="https://" required>
+                                </div>
+
+                                <button type="submit" class="btn btn-gold w-100">Déposer le livrable</button>
+                            </form>
+                        </section>
+
+                    </aside>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>

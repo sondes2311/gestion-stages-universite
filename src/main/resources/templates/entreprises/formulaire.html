@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Formulaire entreprise</title>
+</head>
+
+<body>
+
+<div layout:fragment="content">
+
+    <div class="container mt-4">
+
+        <div class="card shadow-sm">
+
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0"
+                    th:text="${mode == 'ajout'}
+                    ? 'Ajouter une entreprise'
+                    : 'Modifier une entreprise'">
+                </h3>
+            </div>
+
+            <div class="card-body">
+
+                <form th:action="@{/entreprises/enregistrer}"
+                      th:object="${entreprise}"
+                      method="post">
+
+                    <input type="hidden" th:field="*{id}">
+
+                    <!-- Nom -->
+                    <div class="mb-3">
+                        <label for="nom" class="form-label">
+                            Nom de l'entreprise
+                        </label>
+
+                        <input type="text"
+                               id="nom"
+                               th:field="*{nom}"
+                               class="form-control"
+                               placeholder="Nom de l'entreprise"
+                               required>
+                    </div>
+
+                    <!-- Adresse -->
+                    <div class="mb-3">
+                        <label for="adresse" class="form-label">
+                            Adresse
+                        </label>
+
+                        <input type="text"
+                               id="adresse"
+                               th:field="*{adresse}"
+                               class="form-control"
+                               placeholder="Adresse de l'entreprise">
+                    </div>
+
+                    <!-- Secteur -->
+                    <div class="mb-3">
+                        <label for="secteur" class="form-label">
+                            Secteur d'activité
+                        </label>
+
+                        <input type="text"
+                               id="secteur"
+                               th:field="*{secteur}"
+                               class="form-control"
+                               placeholder="Exemple : Informatique, Industrie...">
+                    </div>
+
+                    <!-- Boutons -->
+                    <div class="d-flex gap-2">
+
+                        <button type="submit"
+                                class="btn btn-success">
+                            <span th:text="${mode == 'ajout'}
+                                ? 'Ajouter'
+                                : 'Enregistrer les modifications'">
+                            </span>
+                        </button>
+
+                        <a th:href="@{/entreprises}"
+                           class="btn btn-secondary">
+                            Annuler
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
