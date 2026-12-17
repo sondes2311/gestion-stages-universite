@@ -43,3 +43,7 @@ spring:
     hibernate:
       ddl-auto: create-drop
     show-sql: true
+app:
+  jwt:
+    private-key: classpath:jwt/private.pem
+    public-key: classpath:jwt/public.pem
