@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des affectations</title>
+</head>
+
+<body>
+
+<div layout:fragment="content">
+
+    <div class="container mt-4">
+
+        <h2 class="mb-4">Gestion des affectations</h2>
+
+        <!-- Messages -->
+        <div th:if="${success}"
+             class="alert alert-success"
+             th:text="${success}">
+        </div>
+
+        <div th:if="${error}"
+             class="alert alert-danger"
+             th:text="${error}">
+        </div>
+
+        <div class="card">
+
+            <div class="card-header bg-primary text-white">
+                Affectation des enseignants aux étudiants
+            </div>
+
+            <div class="card-body">
+
+                <!-- Recherche -->
+                <form th:action="@{/affectations}"
+                      method="get"
+                      class="row g-2 mb-3">
+
+                    <div class="col-md-8">
+                        <input type="text"
+                               name="motCle"
+                               class="form-control"
+                               placeholder="Rechercher par étudiant, email, filière ou encadrant..."
+                               th:value="${motCle}">
+                    </div>
+
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary w-100">
+                            Rechercher
+                        </button>
+                    </div>
+
+                    <div class="col-md-2">
+                        <a th:href="@{/affectations}"
+                           class="btn btn-secondary w-100">
+                            Réinitialiser
+                        </a>
+                    </div>
+
+                </form>
+
+                <!-- Nombre de résultats -->
+                <p class="text-muted">
+                    Nombre d'étudiants trouvés :
+                    <strong th:text="${etudiants.totalElements}"></strong>
+                </p>
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover align-middle">
+
+                        <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Étudiant</th>
+                            <th>Email</th>
+                            <th>Filière</th>
+                            <th>Encadrant actuel</th>
+                            <th>Nouvelle affectation</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        <tr th:each="etudiant : ${etudiants.content}">
+
+                            <td th:text="${etudiant.id}"></td>
+
+                            <td th:text="${etudiant.nom + ' ' + etudiant.prenom}"></td>
+
+                            <td th:text="${etudiant.email}"></td>
+
+                            <td th:text="${etudiant.filiere}"></td>
+
+                            <td>
+                                <span th:if="${etudiant.encadrant != null}"
+                                      th:text="${etudiant.encadrant.nom + ' ' + etudiant.encadrant.prenom}">
+                                </span>
+
+                                <span th:unless="${etudiant.encadrant != null}"
+                                      class="badge bg-warning text-dark">
+                                    Non affecté
+                                </span>
+                            </td>
+
+                            <td>
+                                <form th:action="@{/affectations/enregistrer}"
+                                      method="post"
+                                      class="d-flex gap-2">
+
+                                    <input type="hidden"
+                                           name="etudiantId"
+                                           th:value="${etudiant.id}">
+
+                                    <input type="hidden"
+                                           name="motCle"
+                                           th:value="${motCle}">
+
+                                    <input type="hidden"
+                                           name="page"
+                                           th:value="${currentPage}">
+
+                                    <select name="enseignantId"
+                                            class="form-select"
+                                            required>
+
+                                        <option value="">
+                                            Choisir un enseignant
+                                        </option>
+
+                                        <option th:each="enseignant : ${enseignants}"
+                                                th:value="${enseignant.id}"
+                                                th:text="${enseignant.nom + ' ' + enseignant.prenom}"
+                                                th:selected="${etudiant.encadrant != null and etudiant.encadrant.id == enseignant.id}">
+                                        </option>
+
+                                    </select>
+
+                                    <button type="submit"
+                                            class="btn btn-success btn-sm">
+                                        Affecter
+                                    </button>
+
+                                </form>
+                            </td>
+
+                        </tr>
+
+                        <tr th:if="${etudiants.isEmpty()}">
+                            <td colspan="6" class="text-center text-muted">
+                                Aucun étudiant trouvé.
+                            </td>
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- Pagination -->
+                <nav th:if="${etudiants.totalPages > 1}"
+                     aria-label="Pagination des affectations">
+
+                    <ul class="pagination justify-content-center">
+
+                        <!-- Précédent -->
+                        <li class="page-item"
+                            th:classappend="${etudiants.first} ? 'disabled'">
+
+                            <a class="page-link"
+                               th:href="@{/affectations(page=${currentPage - 1}, motCle=${motCle})}">
+                                Précédent
+                            </a>
+                        </li>
+
+                        <!-- Numéros des pages -->
+                        <li class="page-item"
+                            th:each="i : ${#numbers.sequence(0, etudiants.totalPages - 1)}"
+                            th:classappend="${i == currentPage} ? 'active'">
+
+                            <a class="page-link"
+                               th:href="@{/affectations(page=${i}, motCle=${motCle})}"
+                               th:text="${i + 1}">
+                            </a>
+
+                        </li>
+
+                        <!-- Suivant -->
+                        <li class="page-item"
+                            th:classappend="${etudiants.last} ? 'disabled'">
+
+                            <a class="page-link"
+                               th:href="@{/affectations(page=${currentPage + 1}, motCle=${motCle})}">
+                                Suivant
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </nav>
+
+                <p class="text-center text-muted"
+                   th:if="${etudiants.totalPages > 0}">
+                    Page <span th:text="${currentPage + 1}"></span>
+                    sur <span th:text="${etudiants.totalPages}"></span>
+                </p>
+
+            </div>
+        </div>
+
+        <div class="mt-3">
+            <a th:href="@{/etudiants}" class="btn btn-secondary">
+                Retour aux étudiants
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

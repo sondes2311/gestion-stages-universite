@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Connexion | Gestion des stages</title>
+    <link th:href="@{/css/login.css}" rel="stylesheet">
+</head>
+<body>
+<main class="login-page">
+    <section class="login-visual" aria-label="Présentation universitaire">
+        <div class="login-visual__overlay"></div>
+        <div class="login-visual__content">
+            <img th:src="@{/images/universite-embleme.png}"
+                 alt="Emblème universitaire"
+                 class="login-emblem">
+            <p class="login-eyebrow">Portail universitaire</p>
+            <h1>Gestion des stages</h1>
+            <p class="login-introduction">
+                Un espace institutionnel unique pour accompagner étudiants,
+                enseignants et entreprises tout au long du parcours professionnel.
+            </p>
+        </div>
+    </section>
+
+    <section class="login-form-section">
+        <div class="login-card">
+            <div class="login-card__heading">
+                <p class="login-card__eyebrow">Espace sécurisé</p>
+                <h2>Bienvenue</h2>
+                <p>Identifiez-vous pour accéder à votre espace.</p>
+            </div>
+
+            <div th:if="${param.error}" class="login-message login-message--error" role="alert">
+                Email ou mot de passe incorrect.
+            </div>
+            <div th:if="${param.logout}" class="login-message login-message--success" role="status">
+                Vous avez été déconnecté avec succès.
+            </div>
+
+            <form th:action="@{/login}" method="post" class="login-form">
+                <input th:if="${_csrf != null}"
+                       type="hidden"
+                       th:name="${_csrf.parameterName}"
+                       th:value="${_csrf.token}">
+
+                <div class="login-field">
+                    <label for="username">Adresse universitaire</label>
+                    <input id="username"
+                           name="username"
+                           type="email"
+                           autocomplete="username"
+                           placeholder="nom.prenom@universite.fr"
+                           required
+                           autofocus>
+                </div>
+
+                <div class="login-field">
+                    <label for="password">Mot de passe</label>
+                    <input id="password"
+                           name="password"
+                           type="password"
+                           autocomplete="current-password"
+                           placeholder="Votre mot de passe"
+                           required>
+                </div>
+
+                <div class="login-options">
+                    <label class="login-reminder">
+                        <input type="checkbox" name="remember-me">
+                        <span>Rester connecté</span>
+                    </label>
+                    <a th:href="@{/mot-de-passe-oublie}" class="login-link">
+                        Mot de passe oublié ?
+                    </a>
+                </div>
+
+                <button type="submit" class="login-submit">Se connecter</button>
+            </form>
+
+            <p class="login-help">
+                Besoin d’assistance ? Contactez le service pédagogique.
+            </p>
+        </div>
+    </section>
+</main>
+</body>
+</html>

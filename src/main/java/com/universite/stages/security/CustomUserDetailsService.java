@@ -2,22 +2,19 @@ package com.universite.stages.security;
 
 import com.universite.stages.data.entity.Utilisateur;
 import com.universite.stages.data.repository.UtilisateurRepository;
-
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
-public class CustomUserDetailsService
-        implements UserDetailsService {
+public class CustomUserDetailsService implements UserDetailsService {
 
     private final UtilisateurRepository utilisateurRepository;
 
@@ -33,7 +30,7 @@ public class CustomUserDetailsService
                                 )
                         );
 
-        // Verifier que le compte est utilisable
+        // Vérifier que le compte est utilisable
         if (utilisateur.getMotDePasse() == null
                 || utilisateur.getMotDePasse().isBlank()
                 || utilisateur.getRole() == null) {

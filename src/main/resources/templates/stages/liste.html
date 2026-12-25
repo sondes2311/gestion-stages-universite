@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des stages</title>
+</head>
+
+<body>
+
+<div layout:fragment="content">
+
+    <div class="container mt-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Gestion des stages</h2>
+        </div>
+
+        <!-- Messages -->
+        <div th:if="${success}"
+             class="alert alert-success"
+             th:text="${success}">
+        </div>
+
+        <div th:if="${error}"
+             class="alert alert-danger"
+             th:text="${error}">
+        </div>
+
+        <!-- Recherche -->
+        <form th:action="@{/stages}" method="get" class="mb-4">
+            <div class="input-group">
+                <input type="text"
+                       name="motCle"
+                       class="form-control"
+                       placeholder="Rechercher par sujet, étudiant ou entreprise..."
+                       th:value="${motCle}">
+
+                <button type="submit" class="btn btn-primary">
+                    Rechercher
+                </button>
+
+                <a th:href="@{/stages}" class="btn btn-secondary">
+                    Réinitialiser
+                </a>
+            </div>
+        </form>
+
+        <!-- Tableau des stages -->
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Sujet</th>
+                    <th>Étudiant</th>
+                    <th>Entreprise</th>
+                    <th>Date début</th>
+                    <th>Date fin</th>
+                    <th>Avancement</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="stage : ${stages.content}">
+
+                    <td th:text="${stage.id}"></td>
+
+                    <td th:text="${stage.sujet}"></td>
+
+                    <td>
+                        <span th:if="${stage.etudiant != null}"
+                              th:text="${stage.etudiant.nom + ' ' + stage.etudiant.prenom}">
+                        </span>
+                        <span th:unless="${stage.etudiant != null}">
+                            Non renseigné
+                        </span>
+                    </td>
+
+                    <td>
+                        <span th:if="${stage.entreprise != null}"
+                              th:text="${stage.entreprise.nom}">
+                        </span>
+                        <span th:unless="${stage.entreprise != null}">
+                            Non renseignée
+                        </span>
+                    </td>
+
+                    <td th:text="${stage.dateDebut != null ? #temporals.format(stage.dateDebut, 'dd/MM/yyyy') : '-'}"></td>
+
+                    <td th:text="${stage.dateFin != null ? #temporals.format(stage.dateFin, 'dd/MM/yyyy') : '-'}"></td>
+
+                    <td>
+                        <div class="progress" style="height: 20px;">
+                            <div class="progress-bar"
+                                 role="progressbar"
+                                 th:style="'width:' + ${stage.pourcentageAvancement} + '%'"
+                                 th:text="${stage.pourcentageAvancement} + '%'">
+                            </div>
+                        </div>
+                    </td>
+
+                    <td>
+                        <span th:if="${stage.statut != null}"
+                              class="badge"
+                              th:classappend="${stage.statut.name() == 'VALIDE' ? 'bg-success' : (stage.statut.name() == 'ABANDONNE' ? 'bg-danger' : (stage.statut.name() == 'TERMINE' ? 'bg-primary' : 'bg-warning text-dark'))}"
+                              th:text="${stage.statut}">
+                        </span>
+                        <span th:unless="${stage.statut != null}"
+                              class="badge bg-secondary">
+                            Non défini
+                        </span>
+                    </td>
+
+                    <td>
+                        <a th:href="@{/stages/{id}(id=${stage.id})}"
+                           class="btn btn-sm btn-info">
+                            Détails
+                        </a>
+                    </td>
+
+                </tr>
+
+                <tr th:if="${stages.empty}">
+                    <td colspan="9" class="text-center">
+                        Aucun stage trouvé.
+                    </td>
+                </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <nav th:if="${stages.totalPages > 1}">
+            <ul class="pagination justify-content-center">
+
+                <li class="page-item"
+                    th:classappend="${stages.first} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/stages(page=${stages.number - 1}, motCle=${motCle})}">
+                        Précédent
+                    </a>
+                </li>
+
+                <li class="page-item"
+                    th:each="i : ${#numbers.sequence(0, stages.totalPages - 1)}"
+                    th:classappend="${i == stages.number} ? 'active'">
+
+                    <a class="page-link"
+                       th:href="@{/stages(page=${i}, motCle=${motCle})}"
+                       th:text="${i + 1}">
+                    </a>
+                </li>
+
+                <li class="page-item"
+                    th:classappend="${stages.last} ? 'disabled'">
+                    <a class="page-link"
+                       th:href="@{/stages(page=${stages.number + 1}, motCle=${motCle})}">
+                        Suivant
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+        <p class="text-muted text-center">
+            Nombre total de stages :
+            <strong th:text="${stages.totalElements}"></strong>
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

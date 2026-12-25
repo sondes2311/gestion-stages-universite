@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Détail du stage</title>
+</head>
+
+<body>
+
+<div layout:fragment="content">
+
+    <div class="container mt-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Détail du stage</h2>
+
+            <a th:href="@{/stages}" class="btn btn-secondary">
+                Retour à la liste
+            </a>
+        </div>
+
+        <!-- Messages -->
+        <div th:if="${success}"
+             class="alert alert-success"
+             th:text="${success}">
+        </div>
+
+        <div th:if="${error}"
+             class="alert alert-danger"
+             th:text="${error}">
+        </div>
+
+        <!-- Informations générales -->
+        <div class="card mb-4">
+
+            <div class="card-header bg-primary text-white">
+                Informations générales
+            </div>
+
+            <div class="card-body">
+
+                <p>
+                    <strong>Identifiant :</strong>
+                    <span th:text="${stage.id}"></span>
+                </p>
+
+                <p>
+                    <strong>Sujet :</strong>
+                    <span th:text="${stage.sujet}"></span>
+                </p>
+
+                <p>
+                    <strong>Étudiant :</strong>
+                    <span th:if="${stage.etudiant != null}"
+                          th:text="${stage.etudiant.nom + ' ' + stage.etudiant.prenom}">
+                    </span>
+                    <span th:unless="${stage.etudiant != null}">
+                        Non renseigné
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Entreprise :</strong>
+                    <span th:if="${stage.entreprise != null}"
+                          th:text="${stage.entreprise.nom}">
+                    </span>
+                    <span th:unless="${stage.entreprise != null}">
+                        Non renseignée
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Date de début :</strong>
+                    <span th:text="${stage.dateDebut != null ? #temporals.format(stage.dateDebut, 'dd/MM/yyyy') : '-'}"></span>
+                </p>
+
+                <p>
+                    <strong>Date de fin :</strong>
+                    <span th:text="${stage.dateFin != null ? #temporals.format(stage.dateFin, 'dd/MM/yyyy') : '-'}"></span>
+                </p>
+
+                <p>
+                    <strong>Statut :</strong>
+                    <span th:text="${stage.statut}"></span>
+                </p>
+
+            </div>
+        </div>
+
+        <!-- Avancement -->
+        <div class="card mb-4">
+
+            <div class="card-header bg-info text-white">
+                Suivi de l'avancement
+            </div>
+
+            <div class="card-body">
+
+                <h5>
+                    Avancement actuel :
+                    <span th:text="${stage.pourcentageAvancement} + '%'"></span>
+                </h5>
+
+                <div class="progress mb-3" style="height: 25px;">
+                    <div class="progress-bar"
+                         role="progressbar"
+                         th:style="'width:' + ${stage.pourcentageAvancement} + '%'"
+                         th:text="${stage.pourcentageAvancement} + '%'">
+                    </div>
+                </div>
+
+                <form th:action="@{/stages/{id}/avancement(id=${stage.id})}"
+                      method="post"
+                      class="row g-3">
+
+                    <div class="col-md-6">
+                        <label for="pourcentage" class="form-label">
+                            Nouveau pourcentage d'avancement
+                        </label>
+
+                        <input type="number"
+                               id="pourcentage"
+                               name="pourcentage"
+                               class="form-control"
+                               min="0"
+                               max="100"
+                               required
+                               th:value="${stage.pourcentageAvancement}">
+                    </div>
+
+                    <div class="col-md-6 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary">
+                            Mettre à jour
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+        <!-- Validation -->
+        <div class="card mb-4">
+
+            <div class="card-header bg-success text-white">
+                Validation du stage
+            </div>
+
+            <div class="card-body">
+
+                <div th:if="${stage.statut != null and stage.statut.name() == 'VALIDE'}"
+                     class="alert alert-success mb-0">
+                    Ce stage a déjà été validé.
+                </div>
+
+                <div th:if="${stage.statut == null or stage.statut.name() != 'VALIDE'}">
+
+                    <p>
+                        La validation est possible uniquement lorsque
+                        l'avancement atteint 100 %.
+                    </p>
+
+                    <form th:if="${stage.pourcentageAvancement == 100}"
+                          th:action="@{/stages/{id}/valider(id=${stage.id})}"
+                          method="post">
+
+                        <button type="submit" class="btn btn-success">
+                            Valider le stage
+                        </button>
+
+                    </form>
+
+                    <div th:unless="${stage.pourcentageAvancement == 100}"
+                         class="alert alert-warning mb-0">
+                        Le stage ne peut pas encore être validé.
+                        L'avancement doit atteindre 100 %.
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Observations -->
+        <div class="card mb-4">
+
+            <div class="card-header bg-secondary text-white">
+                Observations de l'encadrant
+            </div>
+
+            <div class="card-body">
+
+                <div th:if="${#lists.isEmpty(observations)}"
+                     class="alert alert-info">
+                    Aucune observation enregistrée pour ce stage.
+                </div>
+
+                <div th:unless="${#lists.isEmpty(observations)}">
+
+                    <div class="list-group">
+
+                        <div class="list-group-item"
+                             th:each="observation : ${observations}">
+
+                            <div class="d-flex justify-content-between">
+
+                                <strong th:text="${observation.date != null ? #temporals.format(observation.date, 'dd/MM/yyyy') : 'Date non renseignée'}">
+                                </strong>
+
+                            </div>
+
+                            <p class="mb-0 mt-2"
+                               th:text="${observation.contenu}">
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Tableau de bord administratif</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <section class="container py-4">
+        <div class="mb-4">
+            <p class="student-hero__label text-uppercase">Administration pédagogique</p>
+            <h2>Tableau de bord &amp; statistiques</h2>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-sm-6 col-xl-3">
+                <div class="university-card h-100">
+                    <div class="university-card__body">
+                        <span class="text-muted">Étudiants</span>
+                        <h3 th:text="${nombreEtudiants}">0</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+                <div class="university-card h-100">
+                    <div class="university-card__body">
+                        <span class="text-muted">Enseignants</span>
+                        <h3 th:text="${nombreEnseignants}">0</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+                <div class="university-card h-100">
+                    <div class="university-card__body">
+                        <span class="text-muted">Entreprises</span>
+                        <h3 th:text="${nombreEntreprises}">0</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+                <div class="university-card h-100">
+                    <div class="university-card__body">
+                        <span class="text-muted">Stages</span>
+                        <h3 th:text="${nombreStages}">0</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-lg-4">
+                <div class="university-card h-100">
+                    <div class="university-card__header"><h5>Avancement moyen</h5></div>
+                    <div class="university-card__body text-center">
+                        <div class="progress-value" th:text="${avancementMoyen + ' %'}">0 %</div>
+                        <div class="progress-track mt-3">
+                            <div class="progress-fill" th:style="'width:' + ${avancementMoyen} + '%'"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="university-card h-100">
+                    <div class="university-card__header">
+                        <h5>Suivi des stages</h5>
+                        <span class="stage-status" th:text="${stagesComplets + ' complets'}">0 complets</span>
+                    </div>
+                    <div class="university-card__body">
+                        <div class="table-responsive">
+                            <table class="table align-middle">
+                                <thead>
+                                <tr><th>Étudiant</th><th>Sujet</th><th>Avancement</th></tr>
+                                </thead>
+                                <tbody>
+                                <tr th:each="stage : ${stages}">
+                                    <td th:text="${stage.etudiant != null ? stage.etudiant.nom + ' ' + stage.etudiant.prenom : '-'}"></td>
+                                    <td th:text="${stage.sujet}"></td>
+                                    <td>
+                                        <div class="progress-track">
+                                            <div class="progress-fill" th:style="'width:' + ${stage.pourcentageAvancement} + '%'"></div>
+                                        </div>
+                                        <small th:text="${stage.pourcentageAvancement + ' %'}"></small>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

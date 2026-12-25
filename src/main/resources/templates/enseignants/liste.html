@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des enseignants</title>
+</head>
+
+<body>
+
+<div layout:fragment="content" class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Gestion des enseignants</h2>
+
+        <a th:href="@{/enseignants/nouveau}" class="btn btn-primary">
+            Ajouter un enseignant
+        </a>
+    </div>
+
+    <div th:if="${successMessage}"
+         class="alert alert-success"
+         th:text="${successMessage}">
+    </div>
+
+    <div th:if="${errorMessage}"
+         class="alert alert-danger"
+         th:text="${errorMessage}">
+    </div>
+
+    <form th:action="@{/enseignants}" method="get"
+          class="row g-2 mb-4">
+
+        <div class="col-md-8">
+            <input type="text"
+                   name="motCle"
+                   class="form-control"
+                   placeholder="Rechercher par nom, prénom, email ou département..."
+                   th:value="${motCle}">
+        </div>
+
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-primary">
+                Rechercher
+            </button>
+        </div>
+
+        <div class="col-auto">
+            <a th:href="@{/enseignants}" class="btn btn-outline-secondary">
+                Réinitialiser
+            </a>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle">
+
+            <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Email</th>
+                <th>Département</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="e : ${pageEnseignants.content}">
+                <td th:text="${e.id}"></td>
+                <td th:text="${e.nom}"></td>
+                <td th:text="${e.prenom}"></td>
+                <td th:text="${e.email}"></td>
+                <td th:text="${e.departement}"></td>
+
+                <td>
+                    <div class="d-flex flex-wrap gap-1">
+
+                        <a th:href="@{/enseignants/{id}/modifier(id=${e.id})}"
+                           class="btn btn-sm btn-warning">
+                            Modifier
+                        </a>
+
+                        <a th:href="@{/enseignants/{id}/etudiants(id=${e.id})}"
+                           class="btn btn-sm btn-info">
+                            Étudiants
+                        </a>
+
+                        <form th:action="@{/enseignants/{id}/supprimer(id=${e.id})}"
+                              method="post"
+                              onsubmit="return confirm('Voulez-vous vraiment supprimer cet enseignant ?');">
+
+                            <button type="submit"
+                                    class="btn btn-sm btn-danger">
+                                Supprimer
+                            </button>
+                        </form>
+
+                    </div>
+                </td>
+            </tr>
+
+            <tr th:if="${pageEnseignants.empty}">
+                <td colspan="6" class="text-center">
+                    Aucun enseignant trouvé.
+                </td>
+            </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center">
+
+        <span th:text="${pageEnseignants.totalElements} + ' enseignant(s)'">
+        </span>
+
+        <nav th:if="${pages > 1}">
+            <ul class="pagination mb-0">
+
+                <li class="page-item"
+                    th:classappend="${pageEnseignants.first} ? 'disabled'">
+
+                    <a class="page-link"
+                       th:href="@{/enseignants(page=${pageCourante - 1},motCle=${motCle})}">
+                        Précédent
+                    </a>
+                </li>
+
+                <li class="page-item"
+                    th:each="p : ${#numbers.sequence(0, pages - 1)}"
+                    th:classappend="${p == pageCourante} ? 'active'">
+
+                    <a class="page-link"
+                       th:href="@{/enseignants(page=${p},motCle=${motCle})}"
+                       th:text="${p + 1}">
+                    </a>
+                </li>
+
+                <li class="page-item"
+                    th:classappend="${pageEnseignants.last} ? 'disabled'">
+
+                    <a class="page-link"
+                       th:href="@{/enseignants(page=${pageCourante + 1},motCle=${motCle})}">
+                        Suivant
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+    </div>
+
+</div>
+
+</body>
+</html>

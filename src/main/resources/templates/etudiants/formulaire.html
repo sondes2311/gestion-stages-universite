@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Formulaire étudiant</title>
+</head>
+
+<body>
+
+<div layout:fragment="content" class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 th:text="${mode == 'ajout'} ?
+            'Ajouter un étudiant' : 'Modifier un étudiant'">
+            Formulaire étudiant
+        </h2>
+
+        <a th:href="@{/etudiants}" class="btn btn-secondary">
+            Retour à la liste
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form th:action="@{/etudiants/enregistrer}"
+                  th:object="${etudiant}"
+                  method="post">
+
+                <input type="hidden" th:field="*{id}">
+
+                <!-- Nom -->
+                <div class="mb-3">
+                    <label for="nom" class="form-label">Nom</label>
+
+                    <input type="text"
+                           id="nom"
+                           th:field="*{nom}"
+                           class="form-control"
+                           th:classappend="${#fields.hasErrors('nom')} ?
+                               'is-invalid' : ''"
+                           placeholder="Saisir le nom">
+
+                    <div class="invalid-feedback"
+                         th:if="${#fields.hasErrors('nom')}"
+                         th:errors="*{nom}">
+                    </div>
+                </div>
+
+                <!-- Prénom -->
+                <div class="mb-3">
+                    <label for="prenom" class="form-label">Prénom</label>
+
+                    <input type="text"
+                           id="prenom"
+                           th:field="*{prenom}"
+                           class="form-control"
+                           th:classappend="${#fields.hasErrors('prenom')} ?
+                               'is-invalid' : ''"
+                           placeholder="Saisir le prénom">
+
+                    <div class="invalid-feedback"
+                         th:if="${#fields.hasErrors('prenom')}"
+                         th:errors="*{prenom}">
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                    <label for="email" class="form-label">Adresse e-mail</label>
+
+                    <input type="email"
+                           id="email"
+                           th:field="*{email}"
+                           class="form-control"
+                           th:classappend="${#fields.hasErrors('email')} ?
+                               'is-invalid' : ''"
+                           placeholder="exemple@email.com">
+
+                    <div class="invalid-feedback"
+                         th:if="${#fields.hasErrors('email')}"
+                         th:errors="*{email}">
+                    </div>
+                </div>
+
+                <!-- Numéro étudiant -->
+                <div class="mb-3">
+                    <label for="numeroEtudiant" class="form-label">
+                        Numéro étudiant
+                    </label>
+
+                    <input type="text"
+                           id="numeroEtudiant"
+                           th:field="*{numeroEtudiant}"
+                           class="form-control"
+                           th:classappend="${#fields.hasErrors('numeroEtudiant')} ?
+                               'is-invalid' : ''"
+                           placeholder="Exemple : ETU2026001">
+
+                    <div class="invalid-feedback"
+                         th:if="${#fields.hasErrors('numeroEtudiant')}"
+                         th:errors="*{numeroEtudiant}">
+                    </div>
+                </div>
+
+                <!-- Filière -->
+                <div class="mb-4">
+                    <label for="filiere" class="form-label">Filière</label>
+
+                    <input type="text"
+                           id="filiere"
+                           th:field="*{filiere}"
+                           class="form-control"
+                           th:classappend="${#fields.hasErrors('filiere')} ?
+                               'is-invalid' : ''"
+                           placeholder="Saisir la filière">
+
+                    <div class="invalid-feedback"
+                         th:if="${#fields.hasErrors('filiere')}"
+                         th:errors="*{filiere}">
+                    </div>
+                </div>
+
+                <!-- Boutons -->
+                <div class="d-flex gap-2">
+
+                    <button type="submit"
+                            class="btn btn-primary"
+                            th:text="${mode == 'ajout'} ?
+                                'Ajouter' : 'Enregistrer les modifications'">
+                        Enregistrer
+                    </button>
+
+                    <a th:href="@{/etudiants}"
+                       class="btn btn-outline-secondary">
+                        Annuler
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

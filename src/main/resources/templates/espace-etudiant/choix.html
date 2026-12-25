@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Espace Étudiant</title>
+</head>
+
+<body>
+
+<div layout:fragment="content">
+
+    <div class="container mt-4">
+
+        <h2 class="mb-4">Espace Étudiant</h2>
+
+        <p class="text-muted">
+            Sélectionnez votre profil pour consulter les informations
+            relatives à votre stage.
+        </p>
+
+        <div th:if="${#lists.isEmpty(etudiants)}"
+             class="alert alert-info">
+            Aucun étudiant disponible.
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-6 col-lg-4 mb-3"
+                 th:each="etudiant : ${etudiants}">
+
+                <div class="card h-100 shadow-sm">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title"
+                            th:text="${etudiant.nom + ' ' + etudiant.prenom}">
+                        </h5>
+
+                        <p class="mb-1">
+                            <strong>Email :</strong>
+                            <span th:text="${etudiant.email}"></span>
+                        </p>
+
+                        <p class="mb-3">
+                            <strong>Filière :</strong>
+                            <span th:text="${etudiant.filiere}"></span>
+                        </p>
+
+                        <a th:href="@{/espace-etudiant/{id}(id=${etudiant.id})}"
+                           class="btn btn-primary">
+                            Accéder à mon espace
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

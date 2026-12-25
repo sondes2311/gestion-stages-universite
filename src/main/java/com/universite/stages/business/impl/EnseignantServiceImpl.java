@@ -1,3 +1,4 @@
+
 package com.universite.stages.business.impl;
 
 import com.universite.stages.business.service.EnseignantService;
@@ -39,7 +40,7 @@ public class EnseignantServiceImpl implements EnseignantService {
 
     @Override
     public List<Etudiant> getEtudiantsAffectes(Long enseignantId) {
-        findById(enseignantId); // Verify the teacher exists
+        findById(enseignantId);
         return etudiantRepository.findByEncadrantId(enseignantId);
     }
 
@@ -64,9 +65,11 @@ public class EnseignantServiceImpl implements EnseignantService {
     @Transactional
     public Enseignant deactivate(Long id) {
         Enseignant enseignant = findById(id);
+
         if (!enseignant.isActif()) {
             throw new IllegalStateException("Ce compte est déjà désactivé.");
         }
+
         enseignant.setActif(false);
         return enseignantRepository.save(enseignant);
     }
@@ -75,9 +78,11 @@ public class EnseignantServiceImpl implements EnseignantService {
     @Transactional
     public Enseignant reactivate(Long id) {
         Enseignant enseignant = findById(id);
+
         if (enseignant.isActif()) {
             throw new IllegalStateException("Ce compte est déjà actif.");
         }
+
         enseignant.setActif(true);
         return enseignantRepository.save(enseignant);
     }
