@@ -26,7 +26,7 @@ public class EntrepriseServiceImpl implements EntrepriseService {
     @Override
     public Entreprise findById(Long id) {
         return entrepriseRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Entreprise introuvable"));
+                .orElseThrow(() -> new ResourceNotFoundException("Company not found"));
     }
 
     @Override
@@ -38,11 +38,11 @@ public class EntrepriseServiceImpl implements EntrepriseService {
     public void delete(Long id) {
         Entreprise entreprise = entrepriseRepository.findById(id)
                 .orElseThrow(() ->
-                        new ResourceNotFoundException("Entreprise introuvable"));
+                        new ResourceNotFoundException("Company not found"));
 
         if (!entreprise.getStages().isEmpty()) {
             throw new BusinessException(
-                    "Impossible de supprimer cette entreprise : elle possède des stages associés."
+                    "Cannot delete this company: it has associated internships."
             );
         }
 

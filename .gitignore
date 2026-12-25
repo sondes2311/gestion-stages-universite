@@ -31,3 +31,11 @@ build/
 
 ### VS Code ###
 .vscode/
+# JWT RSA keys
+*.pem
+*.key
+
+# Environment files
+.env
+.env.*
+!.env.example

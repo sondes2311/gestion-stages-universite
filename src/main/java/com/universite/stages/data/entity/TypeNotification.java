@@ -1,0 +1,15 @@
+package com.universite.stages.data.entity;
+
+public enum TypeNotification {
+
+    INTERNSHIP_CREATED,
+    TEACHER_ASSIGNED,
+    STUDENT_ASSIGNED,
+    PROGRESS_UPDATED,
+    DELIVERABLE_ADDED,
+    MEETING_CREATED,
+    MEETING_DELETED,
+    OBSERVATION_ADDED,
+    INTERNSHIP_VALIDATED
+
+}

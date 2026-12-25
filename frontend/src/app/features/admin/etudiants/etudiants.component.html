@@ -1,0 +1,808 @@
+<div class="etudiants-page">
+
+  <!-- Header -->
+  <div class="page-header">
+
+    <div>
+      <h1>Student Management</h1>
+
+      <p>
+        View and manage the university's students.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-primary"
+      [disabled]="saving()"
+      (click)="openCreateForm()">
+
+      <i class="bi bi-plus-lg me-2"></i>
+      Add a student
+
+    </button>
+
+  </div>
+
+
+  <!-- Content -->
+  <div class="content-card">
+
+    <!-- Search toolbar -->
+    <div class="table-toolbar">
+
+      <div class="search-box">
+
+        <i class="bi bi-search"></i>
+
+        <input
+          type="search"
+          class="form-control"
+          placeholder="Search a student..."
+          aria-label="Search a student"
+          [value]="searchTerm()"
+          (input)="search($event)">
+
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-outline-secondary"
+        [disabled]="loading() || saving()"
+        (click)="loadStudents()">
+
+        <i class="bi bi-arrow-clockwise me-2"></i>
+        Refresh
+
+      </button>
+
+    </div>
+
+
+    <!-- Loading state -->
+    @if (loading()) {
+
+      <div class="loading-container">
+
+        <div class="spinner-border text-primary"></div>
+
+        <p>Loading students...</p>
+
+      </div>
+
+    } @else {
+
+      <!-- Students table -->
+      <div class="table-responsive">
+
+        <table class="table align-middle">
+
+          <thead>
+
+            <tr>
+
+              <th>Student</th>
+
+              <th>Student ID</th>
+
+              <th>Field of study</th>
+
+              <th>Supervisor</th>
+
+              <th>Internship</th>
+
+              <th>Status</th>
+
+              <th class="text-end">Actions</th>
+
+            </tr>
+
+          </thead>
+
+
+          <tbody>
+
+            @for (
+              etudiant of paginatedEtudiants();
+              track etudiant.id
+            ) {
+
+              <tr>
+
+                <!-- Student information -->
+                <td>
+
+                  <div class="student-info">
+
+                    <div class="student-avatar">
+
+                      {{ etudiant.prenom.charAt(0) }}
+                      {{ etudiant.nom.charAt(0) }}
+
+                    </div>
+
+                    <div>
+
+                      <strong>
+                        {{ etudiant.prenom }}
+                        {{ etudiant.nom }}
+                      </strong>
+
+                      <small>
+                        {{ etudiant.email }}
+                      </small>
+
+                    </div>
+
+                  </div>
+
+                </td>
+
+
+                <!-- Student ID -->
+                <td>
+
+                  {{ etudiant.numeroEtudiant }}
+
+                </td>
+
+
+                <!-- Field of study -->
+                <td>
+
+                  {{ etudiant.filiere }}
+
+                </td>
+
+
+                <!-- Supervisor -->
+                <td>
+
+                  @if (etudiant.encadrantId !== null) {
+
+                    {{ etudiant.encadrantPrenom }}
+                    {{ etudiant.encadrantNom }}
+
+                  } @else {
+
+                    <span class="badge text-bg-warning">
+
+                      Not assigned
+
+                    </span>
+
+                  }
+
+                </td>
+
+
+                <!-- Internship -->
+                <td>
+
+                  @if (etudiant.stageId !== null) {
+
+                    <span class="badge text-bg-success">
+
+                      Assigned
+
+                    </span>
+
+                  } @else {
+
+                    <span class="badge text-bg-secondary">
+
+                      No internship
+
+                    </span>
+
+                  }
+
+                </td>
+
+
+                <!-- Account status -->
+                <td>
+
+                  @if (etudiant.actif) {
+
+                    <span class="badge text-bg-success">
+
+                      <i class="bi bi-check-circle me-1"></i>
+
+                      Active
+
+                    </span>
+
+                  } @else {
+
+                    <span class="badge text-bg-danger">
+
+                      <i class="bi bi-x-circle me-1"></i>
+
+                      Inactive
+
+                    </span>
+
+                  }
+
+                </td>
+
+
+                <!-- Actions -->
+                <td class="text-end">
+
+                  <div class="action-buttons">
+
+                    <!-- Edit -->
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-outline-primary"
+                      title="Edit student"
+                      aria-label="Edit this student"
+                      [disabled]="saving()"
+                      (click)="openEditForm(etudiant)">
+
+                      <i class="bi bi-pencil-square"></i>
+
+                    </button>
+
+
+                    <!-- Activate / Deactivate -->
+                    @if (etudiant.actif) {
+
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-outline-warning"
+                        title="Deactivate account"
+                        aria-label="Deactivate this student account"
+                        [disabled]="saving()"
+                        (click)="toggleActive(etudiant)">
+
+                        <i class="bi bi-person-slash"></i>
+
+                      </button>
+
+                    } @else {
+
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-outline-success"
+                        title="Activate account"
+                        aria-label="Activate this student account"
+                        [disabled]="saving()"
+                        (click)="toggleActive(etudiant)">
+
+                        <i class="bi bi-person-check"></i>
+
+                      </button>
+
+                    }
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+            } @empty {
+
+              <tr>
+
+                <td colspan="7">
+
+                  <div class="empty-state">
+
+                    <i class="bi bi-people"></i>
+
+                    <p>No student found.</p>
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+
+      <!-- =========================================
+           PAGINATION
+      ========================================== -->
+
+      <div class="pagination-footer">
+
+        <!-- Display information -->
+        <div class="pagination-information">
+
+          Showing
+
+          <strong>{{ startIndex() }}</strong>
+
+          to
+
+          <strong>{{ endIndex() }}</strong>
+
+          of
+
+          <strong>{{ totalItems() }}</strong>
+
+          students
+
+        </div>
+
+
+        <!-- Pagination controls -->
+        <div class="pagination-controls">
+
+          <!-- Rows per page -->
+          <div class="page-size">
+
+            <label for="page-size">
+
+              Rows per page:
+
+            </label>
+
+            <select
+              id="page-size"
+              class="form-select form-select-sm"
+              [value]="pageSize()"
+              (change)="changePageSize($event)">
+
+              @for (size of pageSizeOptions; track size) {
+
+                <option [value]="size">
+
+                  {{ size }}
+
+                </option>
+
+              }
+
+            </select>
+
+          </div>
+
+
+          <!-- Page navigation -->
+          <nav
+            class="pagination-navigation"
+            aria-label="Student pagination">
+
+            <!-- First page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="First page"
+              aria-label="First page"
+              [disabled]="activePage() === 1"
+              (click)="firstPage()">
+
+              <i class="bi bi-chevron-double-left"></i>
+
+            </button>
+
+
+            <!-- Previous page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="Previous page"
+              aria-label="Previous page"
+              [disabled]="activePage() === 1"
+              (click)="previousPage()">
+
+              <i class="bi bi-chevron-left"></i>
+
+            </button>
+
+
+            <!-- Page numbers -->
+            @for (page of visiblePages(); track page) {
+
+              <button
+                type="button"
+                class="pagination-button page-number"
+                [class.active]="activePage() === page"
+                [attr.aria-label]="'Page ' + page"
+                [attr.aria-current]="
+                  activePage() === page ? 'page' : null
+                "
+                (click)="goToPage(page)">
+
+                {{ page }}
+
+              </button>
+
+            }
+
+
+            <!-- Next page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="Next page"
+              aria-label="Next page"
+              [disabled]="activePage() === totalPages()"
+              (click)="nextPage()">
+
+              <i class="bi bi-chevron-right"></i>
+
+            </button>
+
+
+            <!-- Last page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="Last page"
+              aria-label="Last page"
+              [disabled]="activePage() === totalPages()"
+              (click)="lastPage()">
+
+              <i class="bi bi-chevron-double-right"></i>
+
+            </button>
+
+          </nav>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>
+
+
+<!-- =============================================
+     CREATE / EDIT STUDENT FORM
+============================================== -->
+
+@if (showForm()) {
+
+  <div class="form-overlay">
+
+    <section
+      class="form-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="form-title">
+
+      <!-- Dialog header -->
+      <div class="dialog-header">
+
+        <h2 id="form-title">
+
+          @if (editingId() !== null) {
+
+            Edit a student
+
+          } @else {
+
+            Add a student
+
+          }
+
+        </h2>
+
+        <button
+          type="button"
+          class="btn-close"
+          aria-label="Close"
+          [disabled]="saving()"
+          (click)="closeForm()">
+
+        </button>
+
+      </div>
+
+
+      <!-- Student form -->
+      <form
+        [formGroup]="etudiantForm"
+        (ngSubmit)="save()"
+        novalidate>
+
+        <div class="dialog-body">
+
+          <!-- Form error -->
+          @if (formError()) {
+
+            <div class="alert alert-danger">
+
+              {{ formError() }}
+
+            </div>
+
+          }
+
+
+          <div class="row g-3">
+
+            <!-- Last name -->
+            <div class="col-md-6">
+
+              <label for="nom" class="form-label">
+
+                Last name *
+
+              </label>
+
+              <input
+                id="nom"
+                type="text"
+                class="form-control"
+                formControlName="nom">
+
+              @if (
+                etudiantForm.controls.nom.invalid &&
+                etudiantForm.controls.nom.touched
+              ) {
+
+                <small class="text-danger">
+
+                  Last name is required.
+
+                </small>
+
+              }
+
+            </div>
+
+
+            <!-- First name -->
+            <div class="col-md-6">
+
+              <label for="prenom" class="form-label">
+
+                First name *
+
+              </label>
+
+              <input
+                id="prenom"
+                type="text"
+                class="form-control"
+                formControlName="prenom">
+
+              @if (
+                etudiantForm.controls.prenom.invalid &&
+                etudiantForm.controls.prenom.touched
+              ) {
+
+                <small class="text-danger">
+
+                  First name is required.
+
+                </small>
+
+              }
+
+            </div>
+
+
+            <!-- Email address -->
+            <div class="col-12">
+
+              <label for="email" class="form-label">
+
+                Email address *
+
+              </label>
+
+              <input
+                id="email"
+                type="email"
+                class="form-control"
+                formControlName="email">
+
+              @if (
+                etudiantForm.controls.email.invalid &&
+                etudiantForm.controls.email.touched
+              ) {
+
+                <small class="text-danger">
+
+                  Please enter a valid email address.
+
+                </small>
+
+              }
+
+            </div>
+
+
+            <!-- Student ID -->
+            <div class="col-md-6">
+
+              <label for="numero" class="form-label">
+
+                Student ID *
+
+              </label>
+
+              <input
+                id="numero"
+                type="text"
+                class="form-control"
+                formControlName="numeroEtudiant">
+
+              @if (
+                etudiantForm.controls.numeroEtudiant.invalid &&
+                etudiantForm.controls.numeroEtudiant.touched
+              ) {
+
+                <small class="text-danger">
+
+                  Student ID is required.
+
+                </small>
+
+              }
+
+            </div>
+
+
+            <!-- Field of study -->
+            <div class="col-md-6">
+
+              <label for="filiere" class="form-label">
+
+                Field of study *
+
+              </label>
+
+              <input
+                id="filiere"
+                type="text"
+                class="form-control"
+                formControlName="filiere">
+
+              @if (
+                etudiantForm.controls.filiere.invalid &&
+                etudiantForm.controls.filiere.touched
+              ) {
+
+                <small class="text-danger">
+
+                  Field of study is required.
+
+                </small>
+
+              }
+
+            </div>
+
+
+            <!-- Password -->
+            <div class="col-12">
+
+              <label for="motDePasse" class="form-label">
+
+                Password
+
+                @if (editingId() === null) {
+
+                  *
+
+                }
+
+              </label>
+
+              <input
+                id="motDePasse"
+                type="password"
+                class="form-control"
+                autocomplete="new-password"
+                formControlName="motDePasse">
+
+              @if (editingId() !== null) {
+
+                <small class="text-muted">
+
+                  Leave blank to keep the current password.
+
+                </small>
+
+              } @else {
+
+                <small class="text-muted">
+
+                  Minimum 8 characters.
+
+                </small>
+
+              }
+
+              @if (
+                etudiantForm.controls.motDePasse.invalid &&
+                etudiantForm.controls.motDePasse.touched
+              ) {
+
+                <div class="text-danger small mt-1">
+
+                  Password must be between 8 and 72 characters.
+
+                </div>
+
+              }
+
+            </div>
+
+          </div>
+
+
+          <!-- General validation error -->
+          @if (
+            etudiantForm.invalid &&
+            etudiantForm.touched
+          ) {
+
+            <div class="text-danger small mt-3">
+
+              Please fill in all required fields correctly.
+
+            </div>
+
+          }
+
+        </div>
+
+
+        <!-- Dialog footer -->
+        <div class="dialog-footer">
+
+          <!-- Cancel -->
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            [disabled]="saving()"
+            (click)="closeForm()">
+
+            Cancel
+
+          </button>
+
+
+          <!-- Save -->
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="saving()">
+
+            @if (saving()) {
+
+              <span
+                class="spinner-border spinner-border-sm me-2">
+              </span>
+
+              Saving...
+
+            } @else {
+
+              <i class="bi bi-check-lg me-2"></i>
+
+              Save
+
+            }
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+  </div>
+
+}

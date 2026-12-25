@@ -1,0 +1,958 @@
+<div class="enseignants-page">
+
+  <!-- Header -->
+  <div class="page-header">
+
+    <div>
+
+      <h1>Teacher Management</h1>
+
+      <p>
+        View and manage the university's teachers.
+      </p>
+
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-primary"
+      [disabled]="saving() || loading()"
+      (click)="openCreateForm()">
+
+      <i class="bi bi-plus-lg me-2"></i>
+
+      Add a teacher
+
+    </button>
+
+  </div>
+
+
+
+
+
+  <!-- Teacher table -->
+  <div class="content-card">
+
+    <div class="table-toolbar">
+
+      <!-- Search -->
+      <div class="search-box">
+
+        <i class="bi bi-search"></i>
+
+        <input
+          type="search"
+          class="form-control"
+          placeholder="Search a teacher..."
+          aria-label="Search a teacher"
+          [value]="searchTerm()"
+          (input)="search($event)">
+
+      </div>
+
+
+      <!-- Refresh -->
+      <button
+        type="button"
+        class="btn btn-outline-secondary"
+        [disabled]="loading() || saving()"
+        (click)="loadTeachers()">
+
+        <i class="bi bi-arrow-clockwise me-2"></i>
+
+        Refresh
+
+      </button>
+
+    </div>
+
+
+    @if (loading()) {
+
+      <div class="loading-container">
+
+        <div class="spinner-border text-primary"></div>
+
+        <p>Loading teachers...</p>
+
+      </div>
+
+    } @else {
+
+      <div class="table-responsive">
+
+        <table class="table align-middle">
+
+          <thead>
+
+            <tr>
+
+              <th>Teacher</th>
+
+              <th>Department</th>
+
+              <th>Role</th>
+
+              <th>Statut</th>
+
+              <th class="text-end">Actions</th>
+
+            </tr>
+
+          </thead>
+
+
+          <tbody>
+
+            @for (
+              enseignant of paginatedEnseignants();
+              track enseignant.id
+            ) {
+
+              <tr>
+
+                <!-- Teacher info -->
+                <td>
+
+                  <div class="teacher-info">
+
+                    <div class="teacher-avatar">
+
+                      {{ enseignant.prenom.charAt(0) }}
+
+                      {{ enseignant.nom.charAt(0) }}
+
+                    </div>
+
+                    <div>
+
+                      <strong>
+
+                        {{ enseignant.prenom }}
+
+                        {{ enseignant.nom }}
+
+                      </strong>
+
+                      <small>
+
+                        {{ enseignant.email }}
+
+                      </small>
+
+                    </div>
+
+                  </div>
+
+                </td>
+
+
+                <!-- Department -->
+                <td>
+
+                  @if (enseignant.departement) {
+
+                    {{ enseignant.departement }}
+
+                  } @else {
+
+                    <span class="text-muted">
+                      Not specified
+                    </span>
+
+                  }
+
+                </td>
+
+
+                <!-- Role -->
+                <td>
+
+                  <span class="badge text-bg-primary">
+
+                    Teacher
+
+                  </span>
+
+                </td>
+
+
+                <!-- Statut -->
+                <td>
+
+                  @if (enseignant.actif) {
+
+                    <span class="badge text-bg-success">
+                      <i class="bi bi-check-circle me-1"></i>Actif
+                    </span>
+
+                  } @else {
+
+                    <span class="badge text-bg-danger">
+                      <i class="bi bi-x-circle me-1"></i>Inactif
+                    </span>
+
+                  }
+
+                </td>
+
+
+                <!-- Actions -->
+                <td class="text-end">
+
+                  <div class="action-buttons">
+
+                    <!-- View students -->
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-outline-success"
+                      title="View assigned students"
+                      aria-label="View assigned students"
+                      [disabled]="loadingEtudiants() || saving()"
+                      (click)="viewStudents(enseignant)">
+
+                      <i class="bi bi-people"></i>
+
+                    </button>
+
+
+                    <!-- Edit -->
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-outline-primary"
+                      title="Edit"
+                      aria-label="Edit this teacher"
+                      [disabled]="saving()"
+                      (click)="openEditForm(enseignant)">
+
+                      <i class="bi bi-pencil-square"></i>
+
+                    </button>
+
+
+                    <!-- Désactiver / Réactiver -->
+                    @if (enseignant.actif) {
+
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-outline-warning"
+                        title="Désactiver le compte"
+                        aria-label="Désactiver le compte de cet enseignant"
+                        [disabled]="saving()"
+                        (click)="toggleActive(enseignant)">
+
+                        <i class="bi bi-person-slash"></i>
+
+                      </button>
+
+                    } @else {
+
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-outline-success"
+                        title="Réactiver le compte"
+                        aria-label="Réactiver le compte de cet enseignant"
+                        [disabled]="saving()"
+                        (click)="toggleActive(enseignant)">
+
+                        <i class="bi bi-person-check"></i>
+
+                      </button>
+
+                    }
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+            } @empty {
+
+              <tr>
+
+                <td colspan="5">
+
+                  <div class="empty-state">
+
+                    <i class="bi bi-person-video3"></i>
+
+                    <p>No teacher found.</p>
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+
+      <!-- =========================================
+           PAGINATION
+      ========================================== -->
+
+      <div class="pagination-footer">
+
+        <!-- Display information -->
+        <div class="pagination-information">
+
+          Showing
+
+          <strong>{{ startIndex() }}</strong>
+
+          to
+
+          <strong>{{ endIndex() }}</strong>
+
+          of
+
+          <strong>{{ totalItems() }}</strong>
+
+          teachers
+
+        </div>
+
+        <!-- Pagination controls -->
+        <div class="pagination-controls">
+
+          <!-- Rows per page -->
+          <div class="page-size">
+
+            <label for="page-size-enseignants">
+
+              Rows per page:
+
+            </label>
+
+            <select
+              id="page-size-enseignants"
+              class="form-select form-select-sm"
+              [value]="pageSize()"
+              (change)="changePageSize($event)">
+
+              @for (size of pageSizeOptions; track size) {
+
+                <option [value]="size">
+
+                  {{ size }}
+
+                </option>
+
+              }
+
+            </select>
+
+          </div>
+
+          <!-- Page navigation -->
+          <nav
+            class="pagination-navigation"
+            aria-label="Teacher pagination">
+
+            <!-- First page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="First page"
+              aria-label="First page"
+              [disabled]="activePage() === 1"
+              (click)="firstPage()">
+
+              <i class="bi bi-chevron-double-left"></i>
+
+            </button>
+
+            <!-- Previous page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="Previous page"
+              aria-label="Previous page"
+              [disabled]="activePage() === 1"
+              (click)="previousPage()">
+
+              <i class="bi bi-chevron-left"></i>
+
+            </button>
+
+            <!-- Page numbers -->
+            @for (page of visiblePages(); track page) {
+
+              <button
+                type="button"
+                class="pagination-button page-number"
+                [class.active]="activePage() === page"
+                [attr.aria-label]="'Page ' + page"
+                [attr.aria-current]="
+                  activePage() === page ? 'page' : null
+                "
+                (click)="goToPage(page)">
+
+                {{ page }}
+
+              </button>
+
+            }
+
+            <!-- Next page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="Next page"
+              aria-label="Next page"
+              [disabled]="activePage() === totalPages()"
+              (click)="nextPage()">
+
+              <i class="bi bi-chevron-right"></i>
+
+            </button>
+
+            <!-- Last page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="Last page"
+              aria-label="Last page"
+              [disabled]="activePage() === totalPages()"
+              (click)="lastPage()">
+
+              <i class="bi bi-chevron-double-right"></i>
+
+            </button>
+
+          </nav>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>
+
+
+<!-- ===================================== -->
+<!-- CREATE / EDIT FORM                    -->
+<!-- ===================================== -->
+
+@if (showForm()) {
+
+  <div class="form-overlay">
+
+    <section
+      class="form-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="enseignant-form-title">
+
+
+      <!-- Form header -->
+      <div class="dialog-header">
+
+        <h2 id="enseignant-form-title">
+
+          @if (editingId() !== null) {
+
+            Edit a teacher
+
+          } @else {
+
+            Add a teacher
+
+          }
+
+        </h2>
+
+        <button
+          type="button"
+          class="btn-close"
+          aria-label="Close"
+          [disabled]="saving()"
+          (click)="closeForm()">
+
+        </button>
+
+      </div>
+
+
+      <form
+        [formGroup]="enseignantForm"
+        (ngSubmit)="save()"
+        novalidate>
+
+        <div class="dialog-body">
+
+
+          <!-- Form errors -->
+          @if (formError()) {
+
+            <div class="alert alert-danger" role="alert">
+
+              <i class="bi bi-exclamation-circle me-2"></i>
+
+              {{ formError() }}
+
+            </div>
+
+          }
+
+
+          <div class="row g-3">
+
+
+            <!-- Last name -->
+            <div class="col-md-6">
+
+              <label for="nom" class="form-label">
+
+                Last name *
+
+              </label>
+
+              <input
+                id="nom"
+                type="text"
+                class="form-control"
+                formControlName="nom"
+                [class.is-invalid]="
+                  enseignantForm.controls.nom.invalid &&
+                  enseignantForm.controls.nom.touched
+                ">
+
+              @if (
+                enseignantForm.controls.nom.invalid &&
+                enseignantForm.controls.nom.touched
+              ) {
+
+                <div class="invalid-feedback">
+
+                  Last name is required.
+
+                </div>
+
+              }
+
+            </div>
+
+
+            <!-- First name -->
+            <div class="col-md-6">
+
+              <label for="prenom" class="form-label">
+
+                First name *
+
+              </label>
+
+              <input
+                id="prenom"
+                type="text"
+                class="form-control"
+                formControlName="prenom"
+                [class.is-invalid]="
+                  enseignantForm.controls.prenom.invalid &&
+                  enseignantForm.controls.prenom.touched
+                ">
+
+              @if (
+                enseignantForm.controls.prenom.invalid &&
+                enseignantForm.controls.prenom.touched
+              ) {
+
+                <div class="invalid-feedback">
+
+                  First name is required.
+
+                </div>
+
+              }
+
+            </div>
+
+
+            <!-- Email -->
+            <div class="col-12">
+
+              <label for="email" class="form-label">
+
+                Email address *
+
+              </label>
+
+              <input
+                id="email"
+                type="email"
+                class="form-control"
+                formControlName="email"
+                [class.is-invalid]="
+                  enseignantForm.controls.email.invalid &&
+                  enseignantForm.controls.email.touched
+                ">
+
+              @if (
+                enseignantForm.controls.email.invalid &&
+                enseignantForm.controls.email.touched
+              ) {
+
+                <div class="invalid-feedback">
+
+                  Please enter a valid email address.
+
+                </div>
+
+              }
+
+            </div>
+
+
+            <!-- Department -->
+            <div class="col-12">
+
+              <label for="departement" class="form-label">
+
+                Department *
+
+              </label>
+
+              <input
+                id="departement"
+                type="text"
+                class="form-control"
+                formControlName="departement"
+                [class.is-invalid]="
+                  enseignantForm.controls.departement.invalid &&
+                  enseignantForm.controls.departement.touched
+                ">
+
+              @if (
+                enseignantForm.controls.departement.invalid &&
+                enseignantForm.controls.departement.touched
+              ) {
+
+                <div class="invalid-feedback">
+
+                  Department is required.
+
+                </div>
+
+              }
+
+            </div>
+
+
+            <!-- Password -->
+            <div class="col-12">
+
+              <label for="password" class="form-label">
+
+                Password
+
+                @if (editingId() === null) {
+
+                  *
+
+                }
+
+              </label>
+
+              <input
+                id="password"
+                type="password"
+                class="form-control"
+                autocomplete="new-password"
+                formControlName="motDePasse"
+                [class.is-invalid]="
+                  enseignantForm.controls.motDePasse.invalid &&
+                  enseignantForm.controls.motDePasse.touched
+                ">
+
+
+              @if (editingId() !== null) {
+
+                <small class="text-muted">
+
+                  Leave blank to keep the current password.
+
+                </small>
+
+              } @else {
+
+                <small class="text-muted">
+
+                  Minimum 8 characters.
+
+                </small>
+
+              }
+
+
+              @if (
+                enseignantForm.controls.motDePasse.invalid &&
+                enseignantForm.controls.motDePasse.touched
+              ) {
+
+                <div class="invalid-feedback">
+
+                  Password must be between 8 and 72 characters.
+
+                </div>
+
+              }
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Form buttons -->
+        <div class="dialog-footer">
+
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            [disabled]="saving()"
+            (click)="closeForm()">
+
+            Cancel
+
+          </button>
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="saving()">
+
+            @if (saving()) {
+
+              <span
+                class="spinner-border
+                       spinner-border-sm me-2">
+              </span>
+
+              Saving...
+
+            } @else {
+
+              <i class="bi bi-check-lg me-2"></i>
+
+              Save
+
+            }
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+  </div>
+
+}
+
+
+<!-- ===================================== -->
+<!-- ASSIGNED STUDENTS LIST                -->
+<!-- ===================================== -->
+
+@if (showEtudiants()) {
+
+  <div class="form-overlay">
+
+    <section
+      class="form-dialog students-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="students-title">
+
+
+      <div class="dialog-header">
+
+        <div>
+
+          <h2 id="students-title">
+
+            Assigned students
+
+          </h2>
+
+          <small class="text-muted">
+
+            {{ selectedEnseignant()?.prenom }}
+
+            {{ selectedEnseignant()?.nom }}
+
+          </small>
+
+        </div>
+
+        <button
+          type="button"
+          class="btn-close"
+          aria-label="Close"
+          [disabled]="loadingEtudiants()"
+          (click)="closeStudents()">
+
+        </button>
+
+      </div>
+
+
+      <div class="dialog-body">
+
+        @if (loadingEtudiants()) {
+
+          <div class="loading-container">
+
+            <div class="spinner-border text-primary"></div>
+
+            <p>Loading students...</p>
+
+          </div>
+
+        } @else if (etudiantsError()) {
+
+          <div class="alert alert-danger">
+
+            {{ etudiantsError() }}
+
+          </div>
+
+        } @else {
+
+          <p class="text-muted">
+
+            {{ etudiantsAffectes().length }}
+
+            assigned student(s)
+
+          </p>
+
+
+          <div class="table-responsive">
+
+            <table class="table align-middle">
+
+              <thead>
+
+                <tr>
+
+                  <th>Student</th>
+
+                  <th>Student ID</th>
+
+                  <th>Field of study</th>
+
+                </tr>
+
+              </thead>
+
+
+              <tbody>
+
+                @for (
+                  etudiant of etudiantsAffectes();
+                  track etudiant.id
+                ) {
+
+                  <tr>
+
+                    <td>
+
+                      <strong>
+
+                        {{ etudiant.prenom }}
+
+                        {{ etudiant.nom }}
+
+                      </strong>
+
+                      <div class="small text-muted">
+
+                        {{ etudiant.email }}
+
+                      </div>
+
+                    </td>
+
+                    <td>
+
+                      {{ etudiant.numeroEtudiant }}
+
+                    </td>
+
+                    <td>
+
+                      {{ etudiant.filiere }}
+
+                    </td>
+
+                  </tr>
+
+                } @empty {
+
+                  <tr>
+
+                    <td colspan="3">
+
+                      <div class="empty-state">
+
+                        <i class="bi bi-people"></i>
+
+                        <p>
+
+                          No assigned student.
+
+                        </p>
+
+                      </div>
+
+                    </td>
+
+                  </tr>
+
+                }
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        }
+
+      </div>
+
+
+      <div class="dialog-footer">
+
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          [disabled]="loadingEtudiants()"
+          (click)="closeStudents()">
+
+          Close
+
+        </button>
+
+      </div>
+
+    </section>
+
+  </div>
+
+}

@@ -1,0 +1,404 @@
+<div class="observations-page">
+
+  <!-- Header -->
+  <div class="page-header">
+
+    <div>
+
+      <h1>Observation Management</h1>
+
+      <p>
+        Add your academic remarks and recommendations.
+      </p>
+
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-outline-primary"
+      [disabled]="loading() || loadingObservations() || saving()"
+      (click)="loadInternships()">
+
+      <i class="bi bi-arrow-clockwise me-2"></i>
+      Refresh
+
+    </button>
+
+  </div>
+
+
+
+  <!-- Internship selection -->
+  <div class="content-card selection-card mb-4">
+
+    <label for="stage" class="form-label">
+
+      <i class="bi bi-briefcase me-2"></i>
+      Select an internship
+
+    </label>
+
+    <select
+      id="stage"
+      class="form-select"
+      [value]="selectedStageId() ?? ''"
+      [disabled]="loading() || loadingObservations() || saving()"
+      (change)="selectInternship($event)">
+
+      <option value="">
+        Select an internship
+      </option>
+
+      @for (internship of internships(); track internship.id) {
+
+        <option [value]="internship.id">
+
+          {{ internship.etudiantPrenom }}
+          {{ internship.etudiantNom }}
+          — {{ internship.sujet }}
+
+        </option>
+
+      }
+
+    </select>
+
+    @if (selectedInternship(); as internship) {
+
+      <div class="student-summary">
+
+        <div class="student-avatar">
+
+          {{ internship.etudiantPrenom.charAt(0) }}
+          {{ internship.etudiantNom.charAt(0) }}
+
+        </div>
+
+        <div>
+
+          <strong>
+            {{ internship.etudiantPrenom }}
+            {{ internship.etudiantNom }}
+          </strong>
+
+          <small>{{ internship.sujet }}</small>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+  @if (loading() || loadingObservations()) {
+
+    <div class="loading-container">
+
+      <div class="spinner-border text-primary"></div>
+
+      <p>Loading observations...</p>
+
+    </div>
+
+  } @else if (selectedStageId() === null) {
+
+    <div class="content-card empty-state">
+
+      <i class="bi bi-chat-left-text"></i>
+
+      <p>No internship selected.</p>
+
+    </div>
+
+} @else {
+    <!-- Create observation -->
+    <section class="content-card observation-form-card mb-4">
+
+      <h2>
+
+        <i class="bi bi-pencil-square me-2"></i>
+
+        New observation
+
+      </h2>
+
+      <form
+        [formGroup]="observationForm"
+        (ngSubmit)="save()"
+        novalidate>
+
+        @if (formError()) {
+
+          <div class="alert alert-danger" role="alert">
+            {{ formError() }}
+          </div>
+
+        }
+
+        <label for="contenu" class="form-label">
+          Observation or recommendation *
+        </label>
+
+        <textarea
+          id="contenu"
+          class="form-control"
+          rows="5"
+          maxlength="255"
+          formControlName="contenu"
+          placeholder="Enter your remark about the internship..."
+          [class.is-invalid]="
+            observationForm.controls.contenu.invalid &&
+            observationForm.controls.contenu.touched
+          ">
+        </textarea>
+
+        <div class="observation-form-footer">
+
+          <small
+            class="character-counter"
+            [class.text-danger]="getCharacterCount() >= 255">
+
+            {{ getCharacterCount() }} / 255 characters
+
+          </small>
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="saving()">
+
+            @if (saving()) {
+
+              <span
+                class="spinner-border spinner-border-sm me-2">
+              </span>
+
+              Publishing...
+
+            } @else {
+
+              <i class="bi bi-send me-2"></i>
+
+              Publish
+
+            }
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+    <!-- Observation history -->
+    <section class="content-card">
+
+      <div class="section-header">
+
+        <h2>Observation history</h2>
+
+        <small class="text-muted">
+
+          {{ totalItems() }} observation(s)
+
+        </small>
+
+      </div>
+
+      <div class="observations-list">
+
+        @for (
+          observation of paginatedObservations();
+          track observation.id
+        ) {
+
+          <article class="observation-item">
+
+            <div class="observation-icon">
+
+              <i class="bi bi-chat-left-text"></i>
+
+            </div>
+
+            <div class="observation-card">
+
+              <div class="observation-header">
+
+                <strong>Academic observation</strong>
+
+                <small>
+
+                  <i class="bi bi-calendar3 me-1"></i>
+
+                  {{ observation.date | date:'dd/MM/yyyy' }}
+
+                </small>
+
+              </div>
+
+              <p>{{ observation.contenu }}</p>
+
+            </div>
+
+          </article>
+
+        } @empty {
+
+          <div class="empty-state">
+
+            <i class="bi bi-chat-square-dots"></i>
+
+            <p>No observation for this internship.</p>
+
+          </div>
+
+        }
+
+      </div>
+
+      <!-- =========================================
+           PAGINATION
+      ========================================== -->
+
+      <div class="pagination-footer">
+
+        <!-- Display information -->
+        <div class="pagination-information">
+
+          Showing
+
+          <strong>{{ startIndex() }}</strong>
+
+          to
+
+          <strong>{{ endIndex() }}</strong>
+
+          of
+
+          <strong>{{ totalItems() }}</strong>
+
+          observations
+
+        </div>
+
+        <!-- Pagination controls -->
+        <div class="pagination-controls">
+
+          <!-- Rows per page -->
+          <div class="page-size">
+
+            <label for="page-size-obs-teacher">
+
+              Rows per page:
+
+            </label>
+
+            <select
+              id="page-size-obs-teacher"
+              class="form-select form-select-sm"
+              [value]="pageSize()"
+              (change)="changePageSize($event)">
+
+              @for (size of pageSizeOptions; track size) {
+
+                <option [value]="size">
+
+                  {{ size }}
+
+                </option>
+
+              }
+
+            </select>
+
+          </div>
+
+          <!-- Page navigation -->
+          <nav
+            class="pagination-navigation"
+            aria-label="Observation pagination">
+
+            <!-- First page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="First page"
+              aria-label="First page"
+              [disabled]="activePage() === 1"
+              (click)="firstPage()">
+
+              <i class="bi bi-chevron-double-left"></i>
+
+            </button>
+
+            <!-- Previous page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="Previous page"
+              aria-label="Previous page"
+              [disabled]="activePage() === 1"
+              (click)="previousPage()">
+
+              <i class="bi bi-chevron-left"></i>
+
+            </button>
+
+            <!-- Page numbers -->
+            @for (page of visiblePages(); track page) {
+
+              <button
+                type="button"
+                class="pagination-button page-number"
+                [class.active]="activePage() === page"
+                [attr.aria-label]="'Page ' + page"
+                [attr.aria-current]="
+                  activePage() === page ? 'page' : null
+                "
+                (click)="goToPage(page)">
+
+                {{ page }}
+
+              </button>
+
+            }
+
+            <!-- Next page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="Next page"
+              aria-label="Next page"
+              [disabled]="activePage() === totalPages()"
+              (click)="nextPage()">
+
+              <i class="bi bi-chevron-right"></i>
+
+            </button>
+
+            <!-- Last page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="Last page"
+              aria-label="Last page"
+              [disabled]="activePage() === totalPages()"
+              (click)="lastPage()">
+
+              <i class="bi bi-chevron-double-right"></i>
+
+            </button>
+
+          </nav>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  }
+
+</div>

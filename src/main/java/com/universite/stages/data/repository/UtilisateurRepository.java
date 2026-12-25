@@ -1,4 +1,3 @@
-
 package com.universite.stages.data.repository;
 
 import com.universite.stages.data.entity.Utilisateur;

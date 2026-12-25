@@ -1,0 +1,321 @@
+<div class="teacher-dashboard">
+
+  <!-- Header -->
+  <div class="page-header">
+
+    <div>
+
+      <h1>Dashboard</h1>
+
+      <p>Your academic supervision space.</p>
+
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-outline-primary"
+      [disabled]="loading()"
+      (click)="loadInternships()">
+
+      <i class="bi bi-arrow-clockwise me-2"></i>
+
+      Refresh
+
+    </button>
+
+  </div>
+
+
+  <!-- Welcome -->
+  <div class="welcome-card">
+
+    <div>
+
+      <span class="welcome-label">
+        TEACHER SPACE
+      </span>
+
+      <h2>Welcome, {{ user()?.prenom }}!</h2>
+
+      <p>
+        Track internship progress and support
+        your students throughout their placement.
+      </p>
+
+    </div>
+
+    <i class="bi bi-mortarboard welcome-icon"></i>
+
+  </div>
+
+
+  <!-- Error -->
+  @if (errorMessage()) {
+
+    <div class="alert alert-danger mt-4" role="alert">
+
+      {{ errorMessage() }}
+
+    </div>
+
+  }
+
+
+  @if (loading()) {
+
+    <div class="loading-container">
+
+      <div class="spinner-border text-primary"></div>
+
+      <p>Loading dashboard...</p>
+
+    </div>
+
+  } @else if (!errorMessage()) {
+
+
+    <!-- Statistics -->
+    <div class="row g-4 my-2">
+
+      <div class="col-xl-3 col-md-6">
+
+        <div class="stat-card">
+
+          <div class="stat-icon blue">
+
+            <i class="bi bi-briefcase"></i>
+
+          </div>
+
+          <strong>{{ totalInternships() }}</strong>
+
+          <span>Supervised internships</span>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-xl-3 col-md-6">
+
+        <div class="stat-card">
+
+          <div class="stat-icon orange">
+
+            <i class="bi bi-clock-history"></i>
+
+          </div>
+
+          <strong>{{ activeInternships() }}</strong>
+
+          <span>Internships in progress</span>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-xl-3 col-md-6">
+
+        <div class="stat-card">
+
+          <div class="stat-icon green">
+
+            <i class="bi bi-check-circle"></i>
+
+          </div>
+
+          <strong>{{ validatedInternships() }}</strong>
+
+          <span>Validated internships</span>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-xl-3 col-md-6">
+
+        <div class="stat-card">
+
+          <div class="stat-icon purple">
+
+            <i class="bi bi-bar-chart"></i>
+
+          </div>
+
+          <strong>{{ averageProgress() }} %</strong>
+
+          <span>Average progress</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Students with internships -->
+    <section class="dashboard-card mt-4">
+
+      <div class="section-header">
+
+        <div>
+
+          <h2>My students on internship</h2>
+
+          <p>Progress tracking for supervised internships.</p>
+
+        </div>
+
+        <a
+          routerLink="/enseignant/stages"
+          class="btn btn-outline-primary btn-sm">
+
+          View internships
+
+          <i class="bi bi-arrow-right ms-2"></i>
+
+        </a>
+
+      </div>
+
+
+      @for (
+        internship of internships();
+        track internship.id
+      ) {
+
+        <div class="student-row">
+
+          <div class="student-avatar">
+
+            {{ internship.etudiantPrenom.charAt(0) }}
+
+            {{ internship.etudiantNom.charAt(0) }}
+
+          </div>
+
+
+          <div class="student-details">
+
+            <strong>
+
+              {{ internship.etudiantPrenom }}
+
+              {{ internship.etudiantNom }}
+
+            </strong>
+
+            <small>{{ internship.sujet }}</small>
+
+            <div
+              class="progress mt-2"
+              role="progressbar"
+              aria-label="Internship progress"
+              [attr.aria-valuenow]="internship.pourcentageAvancement"
+              aria-valuemin="0"
+              aria-valuemax="100">
+
+              <div
+                class="progress-bar"
+                [class.bg-success]="
+                  internship.pourcentageAvancement === 100
+                "
+                [style.width.%]="
+                  internship.pourcentageAvancement
+                ">
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="progress-value">
+
+            {{ internship.pourcentageAvancement }} %
+
+          </div>
+
+        </div>
+
+      } @empty {
+
+        <div class="empty-state">
+
+          <i class="bi bi-people"></i>
+
+          <p>No internship has been assigned to you yet.</p>
+
+        </div>
+
+      }
+
+    </section>
+
+
+    <!-- Quick access -->
+    <div class="row g-4 mt-2">
+
+      <div class="col-md-6">
+
+        <div class="quick-card">
+
+          <div class="stat-icon blue">
+
+            <i class="bi bi-calendar-event"></i>
+
+          </div>
+
+          <h3>Meetings</h3>
+
+          <p>
+            Schedule tracking meetings
+            with your students.
+          </p>
+
+          <small class="text-muted">
+
+            Available at the next stage.
+
+          </small>
+
+        </div>
+
+      </div>
+
+
+      <div class="col-md-6">
+
+        <div class="quick-card">
+
+          <div class="stat-icon purple">
+
+            <i class="bi bi-chat-left-text"></i>
+
+          </div>
+
+          <h3>Observations</h3>
+
+          <p>
+            Add your remarks and recommendations
+            on internships.
+          </p>
+
+          <small class="text-muted">
+
+            Available at the next stage.
+
+          </small>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>

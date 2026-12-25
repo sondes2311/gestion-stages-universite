@@ -1,0 +1,667 @@
+<div class="entreprises-page">
+
+  <!-- Header -->
+  <div class="page-header">
+
+    <div>
+      <h1>Company Management</h1>
+
+      <p>
+        View and manage partner companies.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-primary"
+      [disabled]="saving() || loading()"
+      (click)="openCreateForm()">
+
+      <i class="bi bi-plus-lg me-2"></i>
+
+      Add a company
+
+    </button>
+
+  </div>
+
+
+
+
+
+  <div class="content-card">
+
+    <div class="table-toolbar">
+
+      <div class="search-box">
+
+        <i class="bi bi-search"></i>
+
+        <input
+          type="search"
+          class="form-control"
+          placeholder="Search a company..."
+          aria-label="Search a company"
+          [value]="searchTerm()"
+          (input)="search($event)">
+
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-outline-secondary"
+        [disabled]="loading() || saving()"
+        (click)="loadCompanies()">
+
+        <i class="bi bi-arrow-clockwise me-2"></i>
+
+        Refresh
+
+      </button>
+
+    </div>
+
+
+    @if (loading()) {
+
+      <div class="loading-container">
+
+        <div class="spinner-border text-primary"></div>
+
+        <p>Loading companies...</p>
+
+      </div>
+
+    } @else {
+
+      <div class="table-responsive">
+
+        <table class="table align-middle">
+
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Address</th>
+              <th>Sector</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @for (
+              entreprise of paginatedEntreprises();
+              track entreprise.id
+            ) {
+
+              <tr>
+
+                <td>
+
+                  <div class="entreprise-info">
+
+                    <!-- Company logo -->
+                    <div class="entreprise-avatar">
+
+                      @if (entreprise.image) {
+
+                        <img
+                          [src]="entreprise.image"
+                          [alt]="'Logo of ' + entreprise.nom">
+
+                      } @else {
+
+                        <i class="bi bi-buildings"></i>
+
+                      }
+
+                    </div>
+
+                    <div>
+
+                      <strong>
+                        {{ entreprise.nom }}
+                      </strong>
+
+                      <small>
+                        Partner company
+                      </small>
+
+                    </div>
+
+                  </div>
+
+                </td>
+
+
+                <td>
+
+                  <i class="bi bi-geo-alt me-1"></i>
+
+                  {{ entreprise.adresse }}
+
+                </td>
+
+
+                <td>
+
+                  <span class="secteur-badge">
+
+                    {{ entreprise.secteur }}
+
+                  </span>
+
+                </td>
+
+
+                <td class="text-end">
+
+                  <div class="action-buttons">
+
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-outline-primary"
+                      title="Edit"
+                      aria-label="Edit this company"
+                      [disabled]="saving()"
+                      (click)="openEditForm(entreprise)">
+
+                      <i class="bi bi-pencil-square"></i>
+
+                    </button>
+
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-outline-danger"
+                      title="Delete"
+                      aria-label="Delete this company"
+                      [disabled]="saving()"
+                      (click)="delete(entreprise)">
+
+                      <i class="bi bi-trash"></i>
+
+                    </button>
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+            } @empty {
+
+              <tr>
+
+                <td colspan="4">
+
+                  <div class="empty-state">
+
+                    <i class="bi bi-buildings"></i>
+
+                    <p>No company found.</p>
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <!-- =========================================
+           PAGINATION
+      ========================================== -->
+
+      <div class="pagination-footer">
+
+        <!-- Display information -->
+        <div class="pagination-information">
+
+          Showing
+
+          <strong>{{ startIndex() }}</strong>
+
+          to
+
+          <strong>{{ endIndex() }}</strong>
+
+          of
+
+          <strong>{{ totalItems() }}</strong>
+
+          companies
+
+        </div>
+
+        <!-- Pagination controls -->
+        <div class="pagination-controls">
+
+          <!-- Rows per page -->
+          <div class="page-size">
+
+            <label for="page-size-entreprises">
+
+              Rows per page:
+
+            </label>
+
+            <select
+              id="page-size-entreprises"
+              class="form-select form-select-sm"
+              [value]="pageSize()"
+              (change)="changePageSize($event)">
+
+              @for (size of pageSizeOptions; track size) {
+
+                <option [value]="size">
+
+                  {{ size }}
+
+                </option>
+
+              }
+
+            </select>
+
+          </div>
+
+          <!-- Page navigation -->
+          <nav
+            class="pagination-navigation"
+            aria-label="Company pagination">
+
+            <!-- First page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="First page"
+              aria-label="First page"
+              [disabled]="activePage() === 1"
+              (click)="firstPage()">
+
+              <i class="bi bi-chevron-double-left"></i>
+
+            </button>
+
+            <!-- Previous page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="Previous page"
+              aria-label="Previous page"
+              [disabled]="activePage() === 1"
+              (click)="previousPage()">
+
+              <i class="bi bi-chevron-left"></i>
+
+            </button>
+
+            <!-- Page numbers -->
+            @for (page of visiblePages(); track page) {
+
+              <button
+                type="button"
+                class="pagination-button page-number"
+                [class.active]="activePage() === page"
+                [attr.aria-label]="'Page ' + page"
+                [attr.aria-current]="
+                  activePage() === page ? 'page' : null
+                "
+                (click)="goToPage(page)">
+
+                {{ page }}
+
+              </button>
+
+            }
+
+            <!-- Next page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="Next page"
+              aria-label="Next page"
+              [disabled]="activePage() === totalPages()"
+              (click)="nextPage()">
+
+              <i class="bi bi-chevron-right"></i>
+
+            </button>
+
+            <!-- Last page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="Last page"
+              aria-label="Last page"
+              [disabled]="activePage() === totalPages()"
+              (click)="lastPage()">
+
+              <i class="bi bi-chevron-double-right"></i>
+
+            </button>
+
+          </nav>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>
+
+
+<!-- Create / Edit form -->
+@if (showForm()) {
+
+  <div class="form-overlay">
+
+    <section
+      class="form-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="entreprise-form-title">
+
+      <div class="dialog-header">
+
+        <h2 id="entreprise-form-title">
+
+          {{ editingId() !== null
+              ? 'Edit a company'
+              : 'Add a company' }}
+
+        </h2>
+
+        <button
+          type="button"
+          class="btn-close"
+          aria-label="Close"
+          [disabled]="saving()"
+          (click)="closeForm()">
+
+        </button>
+
+      </div>
+
+
+      <form
+        [formGroup]="entrepriseForm"
+        (ngSubmit)="save()"
+        novalidate>
+
+        <div class="dialog-body">
+
+          @if (formError()) {
+
+            <div class="alert alert-danger">
+
+              {{ formError() }}
+
+            </div>
+
+          }
+
+
+          <!-- Image upload -->
+          <div class="image-upload-section">
+
+            <div class="logo-preview">
+
+              @if (imagePreview(); as image) {
+
+                <img
+                  [src]="image"
+                  alt="Company logo">
+
+              } @else {
+
+                <div class="logo-placeholder">
+
+                  <i class="bi bi-image"></i>
+
+                  <span>Logo</span>
+
+                </div>
+
+              }
+
+            </div>
+
+
+            <input
+              #fileInput
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              hidden
+              [disabled]="saving()"
+              (change)="onImageSelected($event)">
+
+
+            <button
+              type="button"
+              class="btn btn-outline-primary"
+              [disabled]="saving() || loadingImage()"
+              (click)="fileInput.click()">
+
+              <i class="bi bi-cloud-arrow-up me-2"></i>
+
+              {{ imagePreview()
+                  ? 'Change image'
+                  : 'Choose an image' }}
+
+            </button>
+
+
+            <small class="text-muted">
+
+              PNG, JPG or WEBP — Maximum 1 MB
+
+            </small>
+
+
+            @if (editingId() !== null && imagePreview()) {
+
+              <small class="text-muted">
+
+                The current logo will be kept if you
+                do not choose a new image.
+
+              </small>
+
+            }
+
+
+            @if (loadingImage()) {
+
+              <div class="spinner-border
+                          spinner-border-sm
+                          text-primary">
+              </div>
+
+            }
+
+
+            @if (imageError()) {
+
+              <div class="text-danger small">
+
+                {{ imageError() }}
+
+              </div>
+
+            }
+
+          </div>
+
+
+          <div class="row g-3">
+
+            <!-- Company name -->
+            <div class="col-12">
+
+              <label for="nom" class="form-label">
+                Company name *
+              </label>
+
+              <input
+                id="nom"
+                type="text"
+                class="form-control"
+                maxlength="255"
+                formControlName="nom"
+                [class.is-invalid]="
+                  entrepriseForm.controls.nom.invalid &&
+                  entrepriseForm.controls.nom.touched
+                ">
+
+              @if (
+                entrepriseForm.controls.nom.invalid &&
+                entrepriseForm.controls.nom.touched
+              ) {
+
+                <div class="invalid-feedback">
+
+                  Please enter a valid name.
+
+                </div>
+
+              }
+
+            </div>
+
+
+            <!-- Address -->
+            <div class="col-12">
+
+              <label for="adresse" class="form-label">
+                Address *
+              </label>
+
+              <textarea
+                id="adresse"
+                class="form-control"
+                rows="3"
+                maxlength="255"
+                formControlName="adresse"
+                [class.is-invalid]="
+                  entrepriseForm.controls.adresse.invalid &&
+                  entrepriseForm.controls.adresse.touched
+                ">
+
+              </textarea>
+
+              @if (
+                entrepriseForm.controls.adresse.invalid &&
+                entrepriseForm.controls.adresse.touched
+              ) {
+
+                <div class="invalid-feedback">
+
+                  Please enter a valid address.
+
+                </div>
+
+              }
+
+            </div>
+
+
+            <!-- Sector -->
+            <div class="col-12">
+
+              <label for="secteur" class="form-label">
+
+                Activity sector *
+
+              </label>
+
+              <input
+                id="secteur"
+                type="text"
+                class="form-control"
+                maxlength="255"
+                formControlName="secteur"
+                [class.is-invalid]="
+                  entrepriseForm.controls.secteur.invalid &&
+                  entrepriseForm.controls.secteur.touched
+                ">
+
+              @if (
+                entrepriseForm.controls.secteur.invalid &&
+                entrepriseForm.controls.secteur.touched
+              ) {
+
+                <div class="invalid-feedback">
+
+                  Please enter a valid sector.
+
+                </div>
+
+              }
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="dialog-footer">
+
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            [disabled]="saving()"
+            (click)="closeForm()">
+
+            Cancel
+
+          </button>
+
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="
+              saving() ||
+              loadingImage() ||
+              !!imageError()
+            ">
+
+            @if (saving()) {
+
+              <span
+                class="spinner-border
+                       spinner-border-sm me-2">
+              </span>
+
+              Saving...
+
+            } @else {
+
+              <i class="bi bi-check-lg me-2"></i>
+
+              Save
+
+            }
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+  </div>
+
+}

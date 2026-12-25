@@ -1,0 +1,229 @@
+/* ============================================================
+   GLOBAL DESIGN TOKENS — IIT Color Palette
+   ============================================================ */
+
+:root {
+  /* ---- IIT Brand Colors ---- */
+  --color-primary:        #1a3c7e;   /* IIT deep blue */
+  --color-primary-dark:   #122d60;   /* darker blue */
+  --color-primary-mid:    #1e4799;   /* mid blue */
+  --color-primary-light:  #d0daf5;   /* light blue tint */
+  --color-primary-xlight: #eef1fb;   /* very light blue */
+
+  --color-accent:         #e8a020;   /* IIT gold */
+  --color-accent-dark:    #c5841a;   /* darker gold */
+  --color-accent-light:   #fdf0d5;   /* light gold tint */
+
+  /* ---- Neutrals ---- */
+  --color-bg:             #f1f5f9;
+  --color-surface:        #ffffff;
+  --color-border:         #e2e8f0;
+  --color-border-light:   #f1f5f9;
+
+  /* ---- Text ---- */
+  --color-text-dark:      #0f172a;
+  --color-text-mid:       #334155;
+  --color-text-muted:     #64748b;
+  --color-text-faint:     #94a3b8;
+
+  /* ---- Status ---- */
+  --color-green:          #16a34a;
+  --color-green-bg:       #dcfce7;
+  --color-orange:         #ea580c;
+  --color-orange-bg:      #ffedd5;
+  --color-purple:         #7c3aed;
+  --color-purple-bg:      #ede9fe;
+  --color-red:            #dc2626;
+  --color-red-bg:         #fee2e2;
+
+  /* ---- Shadows ---- */
+  --shadow-xs:   0 1px 3px rgba(26, 60, 126, 0.07);
+  --shadow-sm:   0 2px 8px rgba(26, 60, 126, 0.08);
+  --shadow-md:   0 4px 16px rgba(26, 60, 126, 0.10);
+  --shadow-lg:   0 8px 30px rgba(26, 60, 126, 0.13);
+  --shadow-xl:   0 20px 60px rgba(26, 60, 126, 0.18);
+
+  /* ---- Radii ---- */
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   20px;
+
+  /* ---- Transitions ---- */
+  --transition-fast:   0.15s ease;
+  --transition-base:   0.22s ease;
+  --transition-slow:   0.35s ease;
+
+  /* ---- Typography ---- */
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ---- Google Font ---- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ---- Reset & Base ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text-mid);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+  &:hover { background: #94a3b8; }
+}
+
+/* ---- Bootstrap Button Overrides ---- */
+.btn {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border-radius: var(--radius-sm) !important;
+  transition: all var(--transition-base) !important;
+}
+
+/* Primary = IIT Blue */
+.btn-primary {
+  background: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(26, 60, 126, 0.3);
+
+  &:hover:not(:disabled) {
+    background: var(--color-primary-dark) !important;
+    border-color: var(--color-primary-dark) !important;
+    box-shadow: 0 4px 14px rgba(26, 60, 126, 0.4) !important;
+    transform: translateY(-1px);
+  }
+  &:active:not(:disabled) { transform: translateY(0); }
+  &:disabled { opacity: 0.6; box-shadow: none; }
+}
+
+/* Outline primary */
+.btn-outline-primary {
+  color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+
+  &:hover:not(:disabled) {
+    background: var(--color-primary-xlight) !important;
+    color: var(--color-primary-dark) !important;
+    transform: translateY(-1px);
+  }
+}
+
+/* Success = IIT Gold accent */
+.btn-success {
+  background: var(--color-accent) !important;
+  border-color: var(--color-accent) !important;
+  color: #ffffff !important;
+
+  &:hover:not(:disabled) {
+    background: var(--color-accent-dark) !important;
+    border-color: var(--color-accent-dark) !important;
+    transform: translateY(-1px);
+  }
+  &:disabled { opacity: 0.5; }
+}
+
+.btn-outline-secondary,
+.btn-outline-danger {
+  &:hover:not(:disabled) { transform: translateY(-1px); }
+}
+
+.btn-sm {
+  font-size: 12px !important;
+  padding: 6px 12px !important;
+}
+
+/* ---- Form controls ---- */
+.form-control,
+.form-select {
+  border-radius: var(--radius-sm) !important;
+  border-color: #cbd5e1 !important;
+  font-size: 14px;
+  transition: border-color var(--transition-fast),
+              box-shadow var(--transition-fast) !important;
+
+  &:focus {
+    border-color: var(--color-primary) !important;
+    box-shadow: 0 0 0 3px rgba(26, 60, 126, 0.12) !important;
+  }
+}
+
+/* ---- Alerts ---- */
+.alert {
+  border-radius: var(--radius-md) !important;
+  border: none !important;
+  font-size: 14px;
+}
+
+.alert-success {
+  background: #f0fdf4 !important;
+  color: #15803d !important;
+  border-left: 4px solid #16a34a !important;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0 !important;
+}
+
+.alert-danger {
+  background: #fef2f2 !important;
+  color: #b91c1c !important;
+  border-left: 4px solid #dc2626 !important;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0 !important;
+}
+
+.alert-info {
+  background: var(--color-primary-xlight) !important;
+  color: var(--color-primary) !important;
+  border-left: 4px solid var(--color-primary) !important;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0 !important;
+}
+
+.alert-warning {
+  background: var(--color-accent-light) !important;
+  color: #92400e !important;
+  border-left: 4px solid var(--color-accent) !important;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0 !important;
+}
+
+/* ---- Badges ---- */
+.badge {
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+  font-size: 11px !important;
+  padding: 5px 10px !important;
+}
+
+/* ---- Spinner ---- */
+.spinner-border { border-width: 2.5px; }
+
+/* ---- Animations ---- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.animate-fadein-up {
+  animation: fadeInUp 0.4s ease both;
+}

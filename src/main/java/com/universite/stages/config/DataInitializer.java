@@ -1,4 +1,3 @@
-
 package com.universite.stages.config;
 
 import com.universite.stages.data.entity.*;
@@ -6,6 +5,7 @@ import com.universite.stages.data.repository.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
+import org.springframework.core.annotation.Order;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
@@ -13,6 +13,7 @@ import java.time.LocalDate;
 
 @Component
 @Profile("dev")
+@Order(1)
 @RequiredArgsConstructor
 public class DataInitializer implements CommandLineRunner {
 

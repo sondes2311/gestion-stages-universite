@@ -1,0 +1,683 @@
+<div class="stages-page">
+
+  <!-- Header -->
+  <div class="page-header">
+
+    <div>
+      <h1>Internship Management</h1>
+      <p>View and manage university internships.</p>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-primary"
+      [disabled]="loading() || saving()"
+      (click)="openCreateForm()">
+
+      <i class="bi bi-plus-lg me-2"></i>
+      New internship
+
+    </button>
+
+  </div>
+
+
+
+
+
+  <!-- Statistics -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-xl col-md-4 col-6">
+      <div class="stage-stat">
+        <div class="stat-icon blue"><i class="bi bi-briefcase"></i></div>
+        <strong>{{ totalStages() }}</strong>
+        <span>Total internships</span>
+      </div>
+    </div>
+
+    <div class="col-xl col-md-4 col-6">
+      <div class="stage-stat">
+        <div class="stat-icon orange"><i class="bi bi-clock-history"></i></div>
+        <strong>{{ stagesEnCours() }}</strong>
+        <span>In progress</span>
+      </div>
+    </div>
+
+    <div class="col-xl col-md-4 col-6">
+      <div class="stage-stat">
+        <div class="stat-icon green"><i class="bi bi-check-circle"></i></div>
+        <strong>{{ stagesValides() }}</strong>
+        <span>Validated</span>
+      </div>
+    </div>
+
+    <div class="col-xl col-md-4 col-6">
+      <div class="stage-stat">
+        <div class="stat-icon purple"><i class="bi bi-flag"></i></div>
+        <strong>{{ stagesTermines() }}</strong>
+        <span>Completed</span>
+      </div>
+    </div>
+
+    <div class="col-xl col-md-4 col-6">
+      <div class="stage-stat">
+        <div class="stat-icon red"><i class="bi bi-x-circle"></i></div>
+        <strong>{{ stagesAbandonnes() }}</strong>
+        <span>Abandoned</span>
+      </div>
+    </div>
+
+  </div>
+
+
+  <!-- Internship list -->
+  <div class="content-card">
+
+    <div class="table-toolbar">
+
+      <div class="search-box">
+        <i class="bi bi-search"></i>
+        <input
+          type="search"
+          class="form-control"
+          placeholder="Search an internship..."
+          aria-label="Search an internship"
+          [value]="searchTerm()"
+          (input)="search($event)">
+      </div>
+
+      <div class="filter-actions">
+
+        <select
+          class="form-select"
+          aria-label="Filter by status"
+          [value]="selectedStatut()"
+          (change)="filterByStatus($event)">
+
+          <option value="TOUS">All statuses</option>
+          <option value="EN_COURS">In progress</option>
+          <option value="TERMINE">Completed</option>
+          <option value="VALIDE">Validated</option>
+          <option value="ABANDONNE">Abandoned</option>
+
+        </select>
+
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          [disabled]="loading() || saving()"
+          (click)="loadData()">
+          <i class="bi bi-arrow-clockwise"></i>
+        </button>
+
+      </div>
+
+    </div>
+
+
+    @if (loading()) {
+
+      <div class="loading-container">
+        <div class="spinner-border text-primary"></div>
+        <p>Loading internships...</p>
+      </div>
+
+    } @else {
+
+      <div class="stage-list">
+
+        @for (stage of paginatedStages(); track stage.id) {
+
+          <article class="stage-card">
+
+            <div class="stage-header">
+
+              <div class="stage-icon">
+                <i class="bi bi-briefcase"></i>
+              </div>
+
+              <div class="stage-title">
+                <h2>{{ stage.sujet }}</h2>
+                <small>Internship #{{ stage.id }}</small>
+              </div>
+
+              <span class="stage-badge" [class]="'stage-badge ' + getStatutClass(stage.statut)">
+                {{ getStatutLabel(stage.statut) }}
+              </span>
+
+            </div>
+
+
+            <div class="stage-information">
+
+              <!-- Student -->
+              <div class="info-item">
+                <i class="bi bi-person"></i>
+                <div>
+                  <small>Student</small>
+                  <strong>{{ stage.etudiantPrenom }} {{ stage.etudiantNom }}</strong>
+                </div>
+              </div>
+
+              <!-- Company -->
+              <div class="info-item">
+                <div class="company-logo">
+                  @if (getEntrepriseImage(stage.entrepriseId); as image) {
+                    <img [src]="image" alt="Company logo">
+                  } @else {
+                    <i class="bi bi-buildings"></i>
+                  }
+                </div>
+                <div>
+                  <small>Company</small>
+                  <strong>{{ stage.entrepriseNom ?? 'Not specified' }}</strong>
+                </div>
+              </div>
+
+              <!-- Supervisor -->
+              <div class="info-item">
+                <i class="bi bi-person-video3"></i>
+                <div>
+                  <small>Supervisor</small>
+                  @if (stage.encadrantId != null) {
+                    <strong>{{ stage.encadrantPrenom }} {{ stage.encadrantNom }}</strong>
+                  } @else {
+                    <span class="text-warning">Not assigned</span>
+                  }
+                </div>
+              </div>
+
+              <!-- Dates -->
+              <div class="info-item">
+                <i class="bi bi-calendar-range"></i>
+                <div>
+                  <small>Period</small>
+                  <strong>
+                    {{ stage.dateDebut | date:'dd/MM/yyyy' }}
+                    –
+                    {{ stage.dateFin | date:'dd/MM/yyyy' }}
+                  </strong>
+                </div>
+              </div>
+
+            </div>
+
+
+            <!-- Progress -->
+            <div class="stage-progress">
+
+              <div class="progress-label">
+                <span>Progress</span>
+                <strong>{{ stage.pourcentageAvancement }} %</strong>
+              </div>
+
+              <div
+                class="progress"
+                role="progressbar"
+                aria-label="Internship progress"
+                [attr.aria-valuenow]="stage.pourcentageAvancement"
+                aria-valuemin="0"
+                aria-valuemax="100">
+                <div
+                  class="progress-bar"
+                  [class.bg-success]="stage.pourcentageAvancement === 100"
+                  [style.width.%]="stage.pourcentageAvancement">
+                </div>
+              </div>
+
+            </div>
+
+
+            <!-- Actions -->
+            <div class="stage-actions">
+
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-secondary"
+                (click)="viewDetails(stage)">
+                <i class="bi bi-eye me-2"></i>
+                Details
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-primary"
+                [disabled]="saving()"
+                (click)="openEditForm(stage)">
+                <i class="bi bi-pencil-square me-2"></i>
+                Edit
+              </button>
+
+            </div>
+
+          </article>
+
+        } @empty {
+
+          <div class="empty-state">
+            <i class="bi bi-briefcase"></i>
+            <p>No internship found.</p>
+          </div>
+
+        }
+
+      </div>
+
+      <!-- =========================================
+           PAGINATION
+      ========================================== -->
+
+      <div class="pagination-footer">
+
+        <!-- Display information -->
+        <div class="pagination-information">
+
+          Showing
+
+          <strong>{{ startIndex() }}</strong>
+
+          to
+
+          <strong>{{ endIndex() }}</strong>
+
+          of
+
+          <strong>{{ totalItems() }}</strong>
+
+          internships
+
+        </div>
+
+        <!-- Pagination controls -->
+        <div class="pagination-controls">
+
+          <!-- Rows per page -->
+          <div class="page-size">
+
+            <label for="page-size-stages">
+
+              Rows per page:
+
+            </label>
+
+            <select
+              id="page-size-stages"
+              class="form-select form-select-sm"
+              [value]="pageSize()"
+              (change)="changePageSize($event)">
+
+              @for (size of pageSizeOptions; track size) {
+
+                <option [value]="size">
+
+                  {{ size }}
+
+                </option>
+
+              }
+
+            </select>
+
+          </div>
+
+          <!-- Page navigation -->
+          <nav
+            class="pagination-navigation"
+            aria-label="Internship pagination">
+
+            <!-- First page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="First page"
+              aria-label="First page"
+              [disabled]="activePage() === 1"
+              (click)="firstPage()">
+
+              <i class="bi bi-chevron-double-left"></i>
+
+            </button>
+
+            <!-- Previous page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="Previous page"
+              aria-label="Previous page"
+              [disabled]="activePage() === 1"
+              (click)="previousPage()">
+
+              <i class="bi bi-chevron-left"></i>
+
+            </button>
+
+            <!-- Page numbers -->
+            @for (page of visiblePages(); track page) {
+
+              <button
+                type="button"
+                class="pagination-button page-number"
+                [class.active]="activePage() === page"
+                [attr.aria-label]="'Page ' + page"
+                [attr.aria-current]="
+                  activePage() === page ? 'page' : null
+                "
+                (click)="goToPage(page)">
+
+                {{ page }}
+
+              </button>
+
+            }
+
+            <!-- Next page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="Next page"
+              aria-label="Next page"
+              [disabled]="activePage() === totalPages()"
+              (click)="nextPage()">
+
+              <i class="bi bi-chevron-right"></i>
+
+            </button>
+
+            <!-- Last page -->
+            <button
+              type="button"
+              class="pagination-button"
+              title="Last page"
+              aria-label="Last page"
+              [disabled]="activePage() === totalPages()"
+              (click)="lastPage()">
+
+              <i class="bi bi-chevron-double-right"></i>
+
+            </button>
+
+          </nav>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>
+
+
+<!-- Create / Edit form -->
+@if (showForm()) {
+
+  <div class="form-overlay">
+
+    <section
+      class="form-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="stage-form-title">
+
+      <div class="dialog-header">
+
+        <h2 id="stage-form-title">
+          {{ editingId() !== null ? 'Edit an internship' : 'Create an internship' }}
+        </h2>
+
+        <button
+          type="button"
+          class="btn-close"
+          aria-label="Close"
+          [disabled]="saving()"
+          (click)="closeForm()">
+        </button>
+
+      </div>
+
+
+      <form [formGroup]="stageForm" (ngSubmit)="save()" novalidate>
+
+        <div class="dialog-body">
+
+          @if (formError()) {
+            <div class="alert alert-danger" role="alert">
+              {{ formError() }}
+            </div>
+          }
+
+          <div class="row g-3">
+
+            <!-- Subject -->
+            <div class="col-12">
+              <label for="sujet" class="form-label">Internship subject *</label>
+              <textarea
+                id="sujet"
+                class="form-control"
+                rows="3"
+                maxlength="255"
+                formControlName="sujet"
+                [class.is-invalid]="stageForm.controls.sujet.invalid && stageForm.controls.sujet.touched">
+              </textarea>
+            </div>
+
+            <!-- Student -->
+            <div class="col-12">
+              <label for="etudiant" class="form-label">Student *</label>
+              <select
+                id="etudiant"
+                class="form-select"
+                formControlName="etudiantId"
+                [class.is-invalid]="stageForm.controls.etudiantId.invalid && stageForm.controls.etudiantId.touched">
+                <option [ngValue]="null">Select a student</option>
+                @for (etudiant of etudiantsDisponibles(); track etudiant.id) {
+                  <option [ngValue]="etudiant.id">
+                    {{ etudiant.prenom }} {{ etudiant.nom }} — {{ etudiant.numeroEtudiant }}
+                  </option>
+                }
+              </select>
+              @if (etudiantsDisponibles().length === 0) {
+                <small class="text-warning">No student available.</small>
+              } @else {
+                <small class="text-muted">A student can only have one internship.</small>
+              }
+            </div>
+
+            <!-- Company -->
+            <div class="col-12">
+              <label for="entreprise" class="form-label">Company *</label>
+              <select
+                id="entreprise"
+                class="form-select"
+                formControlName="entrepriseId"
+                [class.is-invalid]="stageForm.controls.entrepriseId.invalid && stageForm.controls.entrepriseId.touched">
+                <option [ngValue]="null">Select a company</option>
+                @for (entreprise of entreprises(); track entreprise.id) {
+                  <option [ngValue]="entreprise.id">{{ entreprise.nom }}</option>
+                }
+              </select>
+            </div>
+
+            <!-- Start date -->
+            <div class="col-md-6">
+              <label for="dateDebut" class="form-label">Start date *</label>
+              <input
+                id="dateDebut"
+                type="date"
+                class="form-control"
+                formControlName="dateDebut"
+                [class.is-invalid]="stageForm.controls.dateDebut.invalid && stageForm.controls.dateDebut.touched">
+            </div>
+
+            <!-- End date -->
+            <div class="col-md-6">
+              <label for="dateFin" class="form-label">End date *</label>
+              <input
+                id="dateFin"
+                type="date"
+                class="form-control"
+                formControlName="dateFin"
+                [class.is-invalid]="stageForm.controls.dateFin.invalid && stageForm.controls.dateFin.touched">
+            </div>
+
+          </div>
+
+          @if (editingId() === null) {
+            <div class="alert alert-info mt-4 mb-0">
+              <i class="bi bi-info-circle me-2"></i>
+              The internship will be initialized with status "In progress" and 0% progress.
+            </div>
+          }
+
+        </div>
+
+
+        <div class="dialog-footer">
+
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            [disabled]="saving()"
+            (click)="closeForm()">
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="saving()">
+            @if (saving()) {
+              <span class="spinner-border spinner-border-sm me-2"></span>
+              Saving...
+            } @else {
+              <i class="bi bi-check-lg me-2"></i>
+              Save
+            }
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+  </div>
+
+}
+
+
+<!-- Internship details -->
+@if (showDetails()) {
+
+  @if (selectedStage(); as stage) {
+
+    <div class="form-overlay">
+
+      <section
+        class="form-dialog details-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="stage-details-title">
+
+        <div class="dialog-header">
+
+          <h2 id="stage-details-title">Internship details</h2>
+
+          <button
+            type="button"
+            class="btn-close"
+            aria-label="Close"
+            (click)="closeDetails()">
+          </button>
+
+        </div>
+
+
+        <div class="dialog-body">
+
+          <h3 class="details-subject">{{ stage.sujet }}</h3>
+
+          <span [class]="'stage-badge ' + getStatutClass(stage.statut)">
+            {{ getStatutLabel(stage.statut) }}
+          </span>
+
+          <div class="details-row">
+            <span>Student</span>
+            <strong>{{ stage.etudiantPrenom }} {{ stage.etudiantNom }}</strong>
+          </div>
+
+          <div class="details-row">
+            <span>Company</span>
+            <strong>{{ stage.entrepriseNom ?? 'Not specified' }}</strong>
+          </div>
+
+          <div class="details-row">
+            <span>Supervisor</span>
+            <strong>
+              @if (stage.encadrantId != null) {
+                {{ stage.encadrantPrenom }} {{ stage.encadrantNom }}
+              } @else {
+                Not assigned
+              }
+            </strong>
+          </div>
+
+          <div class="details-row">
+            <span>Start date</span>
+            <strong>{{ stage.dateDebut | date:'dd/MM/yyyy' }}</strong>
+          </div>
+
+          <div class="details-row">
+            <span>End date</span>
+            <strong>{{ stage.dateFin | date:'dd/MM/yyyy' }}</strong>
+          </div>
+
+          <div class="stage-progress mt-4">
+
+            <div class="progress-label">
+              <span>Internship progress</span>
+              <strong>{{ stage.pourcentageAvancement }} %</strong>
+            </div>
+
+            <div class="progress">
+              <div
+                class="progress-bar"
+                [class.bg-success]="stage.pourcentageAvancement === 100"
+                [style.width.%]="stage.pourcentageAvancement">
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="dialog-footer">
+
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            (click)="closeDetails()">
+            Close
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-primary"
+            [disabled]="saving() || loading()"
+            (click)="openEditForm(stage)">
+            <i class="bi bi-pencil-square me-2"></i>
+            Edit
+          </button>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  }
+
+}
