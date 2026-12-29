@@ -1,6 +1,6 @@
 package com.universite.stages.business.service;
 
-import com.universite.stages.dto.DashboardDTO;
+import com.universite.stages.presentation.dto.DashboardDTO;
 
 public interface DashboardService {
 

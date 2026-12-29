@@ -1,8 +1,8 @@
 package com.universite.stages.mapper;
 
 import com.universite.stages.data.entity.Observation;
-import com.universite.stages.dto.ObservationDTO;
-import com.universite.stages.dto.ObservationRequestDTO;
+import com.universite.stages.presentation.dto.ObservationDTO;
+import com.universite.stages.presentation.dto.ObservationRequestDTO;
 
 import org.springframework.stereotype.Component;
 

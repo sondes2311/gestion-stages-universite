@@ -1,7 +1,7 @@
 package com.universite.stages.mapper;
 
 import com.universite.stages.data.entity.Notification;
-import com.universite.stages.dto.NotificationDTO;
+import com.universite.stages.presentation.dto.NotificationDTO;
 
 import org.springframework.stereotype.Component;
 

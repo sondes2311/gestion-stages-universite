@@ -6,8 +6,8 @@ import com.universite.stages.data.entity.Entreprise;
 import com.universite.stages.data.entity.Enseignant;
 import com.universite.stages.data.entity.StatutStage;
 
-import com.universite.stages.dto.StageDTO;
-import com.universite.stages.dto.StageRequestDTO;
+import com.universite.stages.presentation.dto.StageDTO;
+import com.universite.stages.presentation.dto.StageRequestDTO;
 
 import org.springframework.stereotype.Component;
 

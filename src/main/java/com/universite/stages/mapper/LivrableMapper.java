@@ -3,8 +3,8 @@ package com.universite.stages.mapper;
 import org.springframework.stereotype.Component;
 
 import com.universite.stages.data.entity.Livrable;
-import com.universite.stages.dto.LivrableDTO;
-import com.universite.stages.dto.LivrableRequestDTO;
+import com.universite.stages.presentation.dto.LivrableDTO;
+import com.universite.stages.presentation.dto.LivrableRequestDTO;
 
 @Component
 public class LivrableMapper {

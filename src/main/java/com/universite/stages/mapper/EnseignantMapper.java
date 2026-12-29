@@ -2,8 +2,8 @@ package com.universite.stages.mapper;
 
 import com.universite.stages.data.entity.Enseignant;
 import com.universite.stages.data.entity.Role;
-import com.universite.stages.dto.EnseignantDTO;
-import com.universite.stages.dto.EnseignantRequestDTO;
+import com.universite.stages.presentation.dto.EnseignantDTO;
+import com.universite.stages.presentation.dto.EnseignantRequestDTO;
 import org.springframework.stereotype.Component;
 
 @Component

@@ -21,7 +21,7 @@ import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @RestControllerAdvice(
-    basePackages = "com.universite.stages.controller.rest"
+    basePackages = "com.universite.stages.presentation.rest"
 )
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class RestExceptionHandler {
