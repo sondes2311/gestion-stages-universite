@@ -1,0 +1,188 @@
+@startuml Diagramme_Deploiement
+title Diagramme de Déploiement — Système de Gestion de Stages
+
+skinparam backgroundColor #FEFEFE
+skinparam node {
+  BackgroundColor #E3F2FD
+  BorderColor #1565C0
+  FontColor #0D2D6B
+  FontStyle bold
+  FontSize 13
+}
+skinparam component {
+  BackgroundColor #EEF2FF
+  BorderColor #5B6EAE
+  FontColor #1A1A2E
+  FontSize 11
+}
+skinparam database {
+  BackgroundColor #FFF9E6
+  BorderColor #F9A825
+  FontColor #4A3800
+  FontSize 11
+}
+skinparam artifact {
+  BackgroundColor #E8F5E9
+  BorderColor #388E3C
+  FontColor #1B4B1E
+  FontSize 11
+}
+skinparam arrow {
+  Color #374785
+  Thickness 1.5
+}
+skinparam note {
+  BackgroundColor #FFFDE7
+  BorderColor #F9A825
+  FontSize 10
+}
+
+' ═══════════════════════════════════════════════════════
+'  POSTE DÉVELOPPEUR (environnement local)
+' ═══════════════════════════════════════════════════════
+
+node "Poste Développeur / Utilisateur\n<<Machine locale : Windows>>" as devMachine {
+
+  node "Navigateur Web\n<<Chrome / Firefox / Edge>>" as browser {
+    component "Application Angular SPA" as angularApp {
+      component "LoginComponent"             as login
+      component "MainLayoutComponent"        as layout
+      component "Features (Admin / Enseignant / Étudiant)" as features
+      component "AuthService + JwtInterceptor" as authSvc
+      component "Guards (authGuard, roleGuard)"  as guards
+    }
+  }
+
+  node "Angular Dev Server\n<<ng serve : port 4200>>" as ngServer {
+    artifact "dist/frontend (SPA bundle)\n[HTML + JS + CSS]" as spaBundle
+    component "Proxy /api/** → :8091" as proxy
+  }
+}
+
+' ═══════════════════════════════════════════════════════
+'  SERVEUR DOCKER  (même machine ou serveur distant)
+' ═══════════════════════════════════════════════════════
+
+node "Hôte Docker\n<<docker-compose>>" as dockerHost {
+
+  node "Container : stages-app\n<<eclipse-temurin:21-jre>>\nport hôte 8090 → 8080" as appContainer {
+
+    component "Spring Boot Application\n[stages-0.0.1-SNAPSHOT.jar]" as springApp {
+
+      component "RestSecurityConfig\n(JWT / Stateless)" as secConfig
+      component "SecurityConfig\n(MVC / Session)" as mvcSecConfig
+
+      component "REST Controllers\n[/api/**]" as restControllers {
+        component "AuthRestController\n[POST /api/auth/login\nGET  /api/auth/me]" as authCtrl
+        component "StageRestController\n[/api/stages/**]"         as stageCtrl
+        component "EtudiantRestController\n[/api/etudiants/**]"   as etuCtrl
+        component "EnseignantRestController\n[/api/enseignants/**]" as ensCtrl
+        component "EntrepriseRestController\n[/api/entreprises/**]" as entCtrl
+        component "ObservationRestController\n[/api/stages/{id}/observations]" as obsCtrl
+        component "ReunionRestController\n[/api/stages/{id}/reunions]" as reunCtrl
+        component "LivrableRestController\n[/api/stages/{id}/livrables]" as livCtrl
+        component "NotificationRestController\n[/api/notifications/**]" as notifCtrl
+        component "DashboardRestController\n[/api/dashboard/**]"  as dashCtrl
+      }
+
+      component "MVC Controllers\n[Thymeleaf / Session]" as mvcControllers
+
+      component "Business Layer\n[Services + Impl]" as businessLayer
+
+      component "Data Layer\n[Repositories JPA]" as dataLayer
+
+      component "Security\n[JwtService · StageAccessService\nCustomUserDetailsService]" as secLayer
+
+      component "Mappers + DTOs" as mapperLayer
+    }
+  }
+
+  node "Container : stages-db\n<<postgres:16>>\nport hôte 5433 → 5432" as dbContainer {
+    database "PostgreSQL 16\nstages_db\n[utilisateur · postgres]" as postgres {
+      component "Tables JPA\n[utilisateur, enseignant,\netudiant, stage, entreprise,\nobservation, reunion,\nlivrable, notification,\nrefresh_token]" as tables
+    }
+  }
+
+  node "Volume Docker\n<<postgres_data>>" as pgVolume {
+    artifact "Données persistantes\n[/var/lib/postgresql/data]" as pgData
+  }
+}
+
+' ═══════════════════════════════════════════════════════
+'  IMAGE DOCKER (CI/CD — build)
+' ═══════════════════════════════════════════════════════
+
+node "Build Docker\n<<eclipse-temurin:21-jdk>>" as buildStage {
+  artifact "stages-0.0.1-SNAPSHOT.jar\n[Maven package -DskipTests]" as jar
+}
+
+' ═══════════════════════════════════════════════════════
+'  FLUX DE COMMUNICATION
+' ═══════════════════════════════════════════════════════
+
+' Navigateur → Angular Dev Server
+browser      --> ngServer     : charge SPA\n(HTTP :4200)
+
+' Proxy → Backend (dev local)
+proxy        --> appContainer : HTTP REST\n/api/** → :8091
+
+' Navigateur → Backend (production via Docker)
+browser      ..> appContainer : HTTP REST\n/api/** → :8090\n(production)
+
+' Angular interne
+angularApp   --> proxy        : XHR /api/**
+
+' Backend → Base de données
+dataLayer    --> postgres     : JDBC\njdbc:postgresql://db:5432/stages_db
+
+' Persistence volume
+dbContainer  --> pgVolume     : monte volume\npostgres_data
+
+' Build → Runtime
+buildStage   --> appContainer : COPY app.jar\n(image multi-stage)
+
+' Dépendances internes Spring Boot
+restControllers --> secConfig     : filtre JWT
+restControllers --> businessLayer : délègue
+mvcControllers  --> mvcSecConfig  : filtre session
+businessLayer   --> dataLayer     : accède données
+businessLayer   --> secLayer      : vérifie accès
+dataLayer       --> mapperLayer   : transforme
+
+' ═══════════════════════════════════════════════════════
+'  NOTES
+' ═══════════════════════════════════════════════════════
+
+note right of secConfig
+  Stateless — JWT RS256
+  Toutes les routes /api/**
+  sauf POST /api/auth/login
+end note
+
+note right of mvcSecConfig
+  Session-based (Thymeleaf)
+  Formulaire de connexion /login
+  Utilisé pour l'interface web MVC
+end note
+
+note bottom of proxy
+  proxy.conf.json :
+  /api/** → http://127.0.0.1:8091
+  (dev uniquement)
+end note
+
+note bottom of dbContainer
+  Healthcheck :
+  pg_isready -U postgres -d stages_db
+  interval: 5s / retries: 10
+  Spring Boot attend db healthy
+end note
+
+note top of buildStage
+  Dockerfile multi-stage :
+  Stage 1 — JDK 21 : mvn package
+  Stage 2 — JRE 21 : java -jar
+  EXPOSE 8080
+end note
+
+@enduml

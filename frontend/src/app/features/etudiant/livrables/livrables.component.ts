@@ -36,6 +36,8 @@ export class StudentDeliverablesComponent implements OnInit {
 
   readonly deliverableForm = this.fb.nonNullable.group({
     nom:     ['', [Validators.required, Validators.maxLength(255)]],
+      type: ['PDF', Validators.required],
+
     lienUrl: ['', [Validators.required, Validators.maxLength(255), Validators.pattern(/^https?:\/\/\S+$/i)]]
   });
 
@@ -167,6 +169,23 @@ export class StudentDeliverablesComponent implements OnInit {
     try { const u = new URL(link); return u.protocol === 'https:' || u.protocol === 'http:'; }
     catch { return false; }
   }
+
+getTypeClass(type: string): string {
+
+  switch (type) {
+    case 'PDF':
+      return 'text-bg-danger';
+
+    case 'GIT':
+      return 'text-bg-dark';
+
+    case 'PREUVE':
+      return 'text-bg-success';
+
+    default:
+      return 'text-bg-secondary';
+  }
+}
 
   openCreateForm(): void {
     if (!this.internship() || this.loading() || this.saving()) return;

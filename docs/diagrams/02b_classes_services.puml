@@ -1,0 +1,195 @@
+@startuml Couche_Services
+title Diagramme de Classes — Couche Services (business.service + business.impl)
+
+skinparam classAttributeIconSize 0
+skinparam backgroundColor #FEFEFE
+skinparam class {
+  BackgroundColor #E8F5E9
+  BorderColor #388E3C
+  HeaderBackgroundColor #388E3C
+  HeaderFontColor #FFFFFF
+  FontColor #1A1A2E
+  FontSize 11
+}
+skinparam interface {
+  BackgroundColor #C8E6C9
+  BorderColor #2E7D32
+  HeaderBackgroundColor #2E7D32
+  HeaderFontColor #FFFFFF
+}
+skinparam arrow {
+  Color #2E7D32
+  Thickness 1.5
+}
+
+' ─────────────────────────────────────────
+'  INTERFACES DE SERVICE
+' ─────────────────────────────────────────
+
+interface StageService <<interface>> {
+  + findAll() : List<Stage>
+  + findById(id : Long) : Stage
+  + save(stage : Stage) : Stage
+  + declarerAvancement(stageId : Long, pourcentage : int) : void
+  + validerEtape(stageId : Long) : void
+  + ajouterObservation(stageId : Long, obs : Observation) : void
+  + getObservations(stageId : Long) : List<Observation>
+}
+
+interface EtudiantService <<interface>> {
+  + findAll() : List<Etudiant>
+  + findById(id : Long) : Etudiant
+  + findByEmail(email : String) : Etudiant
+  + save(etudiant : Etudiant) : Etudiant
+  + delete(id : Long) : void
+}
+
+interface EnseignantService <<interface>> {
+  + findAll() : List<Enseignant>
+  + findById(id : Long) : Enseignant
+  + save(enseignant : Enseignant) : Enseignant
+  + delete(id : Long) : void
+  + affecter(etudiantId : Long, enseignantId : Long) : void
+}
+
+interface EntrepriseService <<interface>> {
+  + findAll() : List<Entreprise>
+  + findById(id : Long) : Entreprise
+  + save(entreprise : Entreprise) : Entreprise
+  + delete(id : Long) : void
+}
+
+interface LivrableService <<interface>> {
+  + findByStageId(stageId : Long) : List<Livrable>
+  + findById(id : Long) : Livrable
+  + save(stageId : Long, livrable : Livrable) : Livrable
+  + delete(id : Long) : void
+}
+
+interface ReunionService <<interface>> {
+  + findByStageId(stageId : Long) : List<Reunion>
+  + create(stageId : Long, reunion : Reunion) : Reunion
+  + delete(id : Long) : void
+}
+
+interface NotificationService <<interface>> {
+  + findByDestinataire(userId : Long) : List<Notification>
+  + countUnread(userId : Long) : long
+  + markAsRead(id : Long) : void
+  + markAllAsRead(userId : Long) : void
+  + create(destinataireId : Long, titre : String,\n  message : String, type : TypeNotification,\n  lien : String) : void
+}
+
+interface DashboardService <<interface>> {
+  + getDashboardStats() : DashboardDTO
+}
+
+' ─────────────────────────────────────────
+'  IMPLÉMENTATIONS
+' ─────────────────────────────────────────
+
+class StageServiceImpl <<Service>> {
+  - stageRepository : StageRepository
+  - observationRepository : ObservationRepository
+  + findAll() : List<Stage>
+  + findById(id : Long) : Stage
+  + save(stage : Stage) : Stage
+  + declarerAvancement(stageId : Long, pourcentage : int) : void
+  + validerEtape(stageId : Long) : void
+  + ajouterObservation(stageId : Long, obs : Observation) : void
+  + getObservations(stageId : Long) : List<Observation>
+}
+
+class EtudiantServiceImpl <<Service>> {
+  - etudiantRepository : EtudiantRepository
+  + findAll() : List<Etudiant>
+  + findById(id : Long) : Etudiant
+  + findByEmail(email : String) : Etudiant
+  + save(etudiant : Etudiant) : Etudiant
+  + delete(id : Long) : void
+}
+
+class EnseignantServiceImpl <<Service>> {
+  - enseignantRepository : EnseignantRepository
+  - etudiantRepository : EtudiantRepository
+  + findAll() : List<Enseignant>
+  + findById(id : Long) : Enseignant
+  + save(enseignant : Enseignant) : Enseignant
+  + delete(id : Long) : void
+  + affecter(etudiantId : Long, enseignantId : Long) : void
+}
+
+class EntrepriseServiceImpl <<Service>> {
+  - entrepriseRepository : EntrepriseRepository
+  + findAll() : List<Entreprise>
+  + findById(id : Long) : Entreprise
+  + save(entreprise : Entreprise) : Entreprise
+  + delete(id : Long) : void
+}
+
+class LivrableServiceImpl <<Service>> {
+  - livrableRepository : LivrableRepository
+  - stageRepository : StageRepository
+  + findByStageId(stageId : Long) : List<Livrable>
+  + findById(id : Long) : Livrable
+  + save(stageId : Long, livrable : Livrable) : Livrable
+  + delete(id : Long) : void
+}
+
+class ReunionServiceImpl <<Service>> {
+  - reunionRepository : ReunionRepository
+  - stageRepository : StageRepository
+  + findByStageId(stageId : Long) : List<Reunion>
+  + create(stageId : Long, reunion : Reunion) : Reunion
+  + delete(id : Long) : void
+}
+
+class NotificationServiceImpl <<Service>> {
+  - notificationRepository : NotificationRepository
+  - utilisateurRepository : UtilisateurRepository
+  + findByDestinataire(userId : Long) : List<Notification>
+  + countUnread(userId : Long) : long
+  + markAsRead(id : Long) : void
+  + markAllAsRead(userId : Long) : void
+  + create(destinataireId : Long, titre : String,\n  message : String, type : TypeNotification,\n  lien : String) : void
+}
+
+class DashboardServiceImpl <<Service>> {
+  - stageRepository : StageRepository
+  - etudiantRepository : EtudiantRepository
+  - enseignantRepository : EnseignantRepository
+  - entrepriseRepository : EntrepriseRepository
+  + getDashboardStats() : DashboardDTO
+}
+
+' ─────────────────────────────────────────
+'  RÉALISATIONS (interface → impl)
+' ─────────────────────────────────────────
+
+StageService        <|.. StageServiceImpl
+EtudiantService     <|.. EtudiantServiceImpl
+EnseignantService   <|.. EnseignantServiceImpl
+EntrepriseService   <|.. EntrepriseServiceImpl
+LivrableService     <|.. LivrableServiceImpl
+ReunionService      <|.. ReunionServiceImpl
+NotificationService <|.. NotificationServiceImpl
+DashboardService    <|.. DashboardServiceImpl
+
+' ─────────────────────────────────────────
+'  DÉPENDANCES INTER-SERVICES
+' ─────────────────────────────────────────
+
+note bottom of StageServiceImpl
+  Lève BusinessException si
+  avancement < 100 lors de
+  la validation.
+end note
+
+note bottom of NotificationServiceImpl
+  Appelé par StageRestController,
+  LivrableRestController,
+  ReunionRestController après
+  chaque événement métier.
+end note
+
+@enduml

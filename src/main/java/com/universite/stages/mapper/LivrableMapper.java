@@ -1,10 +1,10 @@
 package com.universite.stages.mapper;
 
+import org.springframework.stereotype.Component;
+
 import com.universite.stages.data.entity.Livrable;
 import com.universite.stages.dto.LivrableDTO;
 import com.universite.stages.dto.LivrableRequestDTO;
-
-import org.springframework.stereotype.Component;
 
 @Component
 public class LivrableMapper {
@@ -24,6 +24,7 @@ public class LivrableMapper {
                 .stageId(livrable.getStage() != null
                         ? livrable.getStage().getId()
                         : null)
+                        .type(livrable.getType())
                 .build();
     }
 
@@ -38,6 +39,7 @@ public class LivrableMapper {
 
         livrable.setNom(dto.getNom());
         livrable.setLienUrl(dto.getLienUrl());
+        livrable.setType(dto.getType());
 
         return livrable;
     }

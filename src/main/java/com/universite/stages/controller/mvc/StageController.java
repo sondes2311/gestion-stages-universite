@@ -6,6 +6,7 @@ import com.universite.stages.business.service.EntrepriseService;
 import com.universite.stages.business.service.EtudiantService;
 import com.universite.stages.business.service.StageService;
 import com.universite.stages.data.entity.Stage;
+import com.universite.stages.data.entity.StatutStage;
 import com.universite.stages.exception.BusinessException;
 
 import org.springframework.data.domain.Page;
@@ -18,6 +19,7 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 import java.util.Locale;
+import java.time.LocalDate;
 
 @Controller
 @RequestMapping("/stages")
@@ -132,6 +134,70 @@ public class StageController {
         model.addAttribute("pageActuelle", page);
 
         return "stages/liste";
+    }
+
+    @GetMapping("/nouveau")
+    public String nouveau(Model model) {
+        model.addAttribute("stage", new Stage());
+        model.addAttribute("etudiants", etudiantService.findAll());
+        model.addAttribute("entreprises", entrepriseService.findAll());
+        model.addAttribute("statuts", StatutStage.values());
+        return "stages/formulaire";
+    }
+
+    @PostMapping("/enregistrer")
+    public String enregistrer(
+            @RequestParam String sujet,
+            @RequestParam Long etudiantId,
+            @RequestParam(required = false) Long entrepriseId,
+            @RequestParam LocalDate dateDebut,
+            @RequestParam LocalDate dateFin,
+            @RequestParam(defaultValue = "EN_COURS") StatutStage statut,
+            @RequestParam(defaultValue = "0") int pourcentageAvancement,
+            RedirectAttributes redirectAttributes) {
+
+        try {
+            if (dateFin.isBefore(dateDebut)) {
+                throw new IllegalArgumentException(
+                        "La date de fin doit être postérieure à la date de début.");
+            }
+
+            if (pourcentageAvancement < 0 || pourcentageAvancement > 100) {
+                throw new IllegalArgumentException(
+                        "L'avancement doit être compris entre 0 et 100.");
+            }
+
+            var etudiant = etudiantService.findById(etudiantId);
+            if (etudiant.getStage() != null) {
+                throw new IllegalArgumentException(
+                        "Cet étudiant possède déjà un stage.");
+            }
+
+            Stage stage = new Stage();
+            stage.setSujet(sujet);
+            stage.setEtudiant(etudiant);
+            stage.setDateDebut(dateDebut);
+            stage.setDateFin(dateFin);
+            stage.setStatut(statut);
+            stage.setPourcentageAvancement(pourcentageAvancement);
+
+            if (entrepriseId != null) {
+                stage.setEntreprise(entrepriseService.findById(entrepriseId));
+            }
+
+            etudiant.setStage(stage);
+            stageService.save(stage);
+
+            redirectAttributes.addFlashAttribute(
+                    "success",
+                    "Stage ajouté avec succès."
+            );
+            return "redirect:/stages";
+
+        } catch (IllegalArgumentException | com.universite.stages.exception.ResourceNotFoundException e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+            return "redirect:/stages/nouveau";
+        }
     }
 
     // Détail d'un stage

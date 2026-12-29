@@ -1,0 +1,279 @@
+@startuml Diagramme_Paquetages
+title Diagramme de Paquetages — Système de Gestion de Stages
+
+skinparam packageStyle rectangle
+skinparam backgroundColor #FEFEFE
+skinparam package {
+  BackgroundColor #EEF2FF
+  BorderColor #5B6EAE
+  FontColor #2D3A6E
+  FontStyle bold
+  FontSize 13
+}
+skinparam arrow {
+  Color #5B6EAE
+  Thickness 1.5
+}
+skinparam note {
+  BackgroundColor #FFFDE7
+  BorderColor #F9A825
+}
+
+' ============================================================
+'  BACKEND  (Spring Boot — com.universite.stages)
+' ============================================================
+
+package "com.universite.stages" as root #D6E4FF {
+
+  package "controller" as ctrl #C3D5F5 {
+    package "controller.rest" as restCtrl {
+      [AuthRestController]
+      [StageRestController]
+      [EtudiantRestController]
+      [EnseignantRestController]
+      [EntrepriseRestController]
+      [ObservationRestController]
+      [ReunionRestController]
+      [LivrableRestController]
+      [NotificationRestController]
+      [DashboardRestController]
+    }
+    package "controller.mvc" as mvcCtrl {
+      [LoginController]
+      [StageController]
+      [EtudiantController]
+      [EnseignantController]
+      [EntrepriseController]
+      [AffectationController]
+      [EspaceEnseignantController]
+      [EspaceEtudiantController]
+    }
+  }
+
+  package "business" as biz #C3F5D5 {
+    package "business.service" as svc {
+      [StageService]
+      [EtudiantService]
+      [EnseignantService]
+      [EntrepriseService]
+      [LivrableService]
+      [ReunionService]
+      [NotificationService]
+      [DashboardService]
+    }
+    package "business.impl" as impl {
+      [StageServiceImpl]
+      [EtudiantServiceImpl]
+      [EnseignantServiceImpl]
+      [EntrepriseServiceImpl]
+      [LivrableServiceImpl]
+      [ReunionServiceImpl]
+      [NotificationServiceImpl]
+      [DashboardServiceImpl]
+    }
+  }
+
+  package "data" as data #F5E6C3 {
+    package "data.entity" as entity {
+      [Utilisateur]
+      [Enseignant]
+      [Etudiant]
+      [Entreprise]
+      [Stage]
+      [Observation]
+      [Reunion]
+      [Livrable]
+      [Notification]
+      [RefreshToken]
+      [Role <<enum>>]
+      [StatutStage <<enum>>]
+      [TypeNotification <<enum>>]
+    }
+    package "data.repository" as repo {
+      [UtilisateurRepository]
+      [EtudiantRepository]
+      [EnseignantRepository]
+      [EntrepriseRepository]
+      [StageRepository]
+      [ObservationRepository]
+      [ReunionRepository]
+      [LivrableRepository]
+      [NotificationRepository]
+      [RefreshTokenRepository]
+    }
+  }
+
+  package "dto" as dto #F5D0D0 {
+    [StageDTO / StageRequestDTO]
+    [EtudiantDTO / EtudiantRequestDTO]
+    [EnseignantDTO / EnseignantRequestDTO]
+    [EntrepriseDTO / EntrepriseRequestDTO]
+    [ObservationDTO / ObservationRequestDTO]
+    [ReunionDTO / ReunionRequestDTO]
+    [LivrableDTO / LivrableRequestDTO]
+    [NotificationDTO]
+    [DashboardDTO]
+    [LoginRequestDTO]
+    [JwtResponseDTO]
+    [UtilisateurConnecteDTO]
+    [AvancementRequestDTO]
+    [AffectationRequestDTO]
+  }
+
+  package "mapper" as mapper #EAD5F5 {
+    [StageMapper]
+    [EtudiantMapper]
+    [EnseignantMapper]
+    [EntrepriseMapper]
+    [ObservationMapper]
+    [ReunionMapper]
+    [LivrableMapper]
+    [NotificationMapper]
+  }
+
+  package "security" as sec #FFE5CC {
+    [JwtService]
+    [CustomUserDetailsService]
+    [StageAccessService]
+    [GlobalModelAdvice]
+  }
+
+  package "config" as cfg #E0E0E0 {
+    [RestSecurityConfig]
+    [SecurityConfig]
+    [JwtConfig]
+    [PasswordEncoderConfig]
+    [DataInitializer]
+    [SecurityDataInitializer]
+  }
+
+  package "exception" as exc #FFD5D5 {
+    [BusinessException]
+    [ResourceNotFoundException]
+    [GlobalExceptionHandler]
+    [RestExceptionHandler]
+  }
+}
+
+' ============================================================
+'  FRONTEND  (Angular — src/app)
+' ============================================================
+
+package "frontend (Angular)" as fe #FFF9E6 {
+
+  package "core" as feCore #FFF3CD {
+    package "core.services" as feSvc {
+      [AuthService]
+      [StageService_FE]
+      [EtudiantService_FE]
+      [EnseignantService_FE]
+      [EntrepriseService_FE]
+      [ObservationService]
+      [ReunionService_FE]
+      [LivrableService_FE]
+      [NotificationService_FE]
+      [DashboardService_FE]
+      [ConfirmService]
+      [ToastService]
+    }
+    package "core.models" as feModel {
+      [AuthModel]
+      [StageModel]
+      [EtudiantModel]
+      [EnseignantModel]
+      [EntrepriseModel]
+      [ObservationModel]
+      [ReunionModel]
+      [LivrableModel]
+      [NotificationModel]
+      [DashboardModel]
+      [RoleModel]
+      [StatutStageModel]
+    }
+    package "core.guards" as feGuard {
+      [authGuard]
+      [roleGuard]
+    }
+    package "core.interceptors" as feInt {
+      [JwtInterceptor]
+      [ErrorInterceptor]
+    }
+  }
+
+  package "features" as feFeatures #E8F5E9 {
+    package "features.auth" as feAuth {
+      [LoginComponent]
+    }
+    package "features.admin" as feAdmin {
+      [DashboardComponent]
+      [EtudiantsComponent]
+      [EnseignantsComponent]
+      [EntreprisesComponent]
+      [StagesComponent]
+      [AffectationsComponent]
+    }
+    package "features.enseignant" as feEns {
+      [TeacherDashboardComponent]
+      [TeacherStagesComponent]
+      [TeacherMeetingsComponent]
+      [TeacherObservationsComponent]
+    }
+    package "features.etudiant" as feEtu {
+      [StudentDashboardComponent]
+      [StudentInternshipComponent]
+      [StudentProgressComponent]
+      [StudentDeliverablesComponent]
+      [StudentMeetingsComponent]
+      [StudentObservationsComponent]
+    }
+  }
+
+  package "layouts" as feLayout #E3F2FD {
+    [MainLayoutComponent]
+    [SidebarComponent]
+    [NavbarComponent]
+  }
+
+  package "shared" as feShared #F3E5F5 {
+    [NotificationBellComponent]
+    [ConfirmDialogComponent]
+    [ToastComponent]
+  }
+}
+
+' ============================================================
+'  DÉPENDANCES INTER-PAQUETAGES  (backend)
+' ============================================================
+
+restCtrl --> svc        : utilise
+mvcCtrl  --> svc        : utilise
+restCtrl --> dto        : retourne / reçoit
+restCtrl --> mapper     : transforme
+restCtrl --> sec        : contrôle d'accès
+impl     --> repo       : accède aux données
+impl     --> entity     : manipule
+svc      <|.. impl      : implémente
+mapper   --> entity     : convertit
+mapper   --> dto        : convertit
+sec      --> repo       : vérifie l'identité
+cfg      --> sec        : configure
+exc      <.. restCtrl   : lève / gère
+
+' ============================================================
+'  DÉPENDANCES INTER-PAQUETAGES  (frontend)
+' ============================================================
+
+feFeatures --> feSvc    : injecte
+feFeatures --> feModel  : typage
+feFeatures --> feGuard  : protection routes
+feLayout   --> feSvc    : notification / auth
+feShared   --> feSvc    : toast / confirm
+feInt      --> feSvc    : token JWT
+
+' ============================================================
+'  COMMUNICATION FRONTEND → BACKEND
+' ============================================================
+
+feSvc ..> restCtrl : HTTP REST /api/**\n(proxy :8091 → :8080)
+
+@enduml

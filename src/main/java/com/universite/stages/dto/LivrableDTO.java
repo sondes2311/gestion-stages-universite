@@ -1,8 +1,12 @@
 package com.universite.stages.dto;
 
-import lombok.*;
-
 import java.time.LocalDate;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Getter
 @Setter
@@ -16,7 +20,7 @@ public class LivrableDTO {
     private String nom;
 
     private String lienUrl;
-
+private String type;
     private LocalDate dateDepot;
 
     private Long stageId;

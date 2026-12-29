@@ -1,10 +1,12 @@
 package com.universite.stages.dto;
 
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
 import jakarta.validation.constraints.Pattern;
-
-import lombok.*;
+import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Getter
 @Setter
@@ -22,5 +24,10 @@ public class LivrableRequestDTO {
         regexp = "^https?://[^\\s/]+[^\\s]*$",
         message = "Link must start with http:// or https://"
     )
+    @Pattern(
+    regexp = "PDF|GIT|PREUVE|AUTRE",
+    message = "Type de livrable invalide"
+)
+private String type = "AUTRE";
     private String lienUrl;
 }

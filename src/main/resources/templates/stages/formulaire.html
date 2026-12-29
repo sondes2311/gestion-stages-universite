@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter un stage</title>
+</head>
+
+<body>
+<div layout:fragment="content">
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Ajouter un stage</h2>
+            <a th:href="@{/stages}" class="btn btn-secondary">Retour</a>
+        </div>
+
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+        <form th:action="@{/stages/enregistrer}" method="post" class="card p-4">
+            <input type="hidden" th:if="${_csrf != null}"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <div class="mb-3">
+                <label for="sujet" class="form-label">Sujet</label>
+                <input id="sujet" name="sujet" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="etudiantId" class="form-label">Étudiant</label>
+                <select id="etudiantId" name="etudiantId" class="form-select" required>
+                    <option value="">Sélectionner un étudiant</option>
+                    <option th:each="etudiant : ${etudiants}"
+                            th:value="${etudiant.id}"
+                            th:text="${etudiant.prenom + ' ' + etudiant.nom}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="entrepriseId" class="form-label">Entreprise</label>
+                <select id="entrepriseId" name="entrepriseId" class="form-select">
+                    <option value="">Aucune entreprise</option>
+                    <option th:each="entreprise : ${entreprises}"
+                            th:value="${entreprise.id}"
+                            th:text="${entreprise.nom}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="dateDebut" class="form-label">Date de début</label>
+                    <input id="dateDebut" name="dateDebut" type="date"
+                           class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="dateFin" class="form-label">Date de fin</label>
+                    <input id="dateFin" name="dateFin" type="date"
+                           class="form-control" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="statut" class="form-label">Statut</label>
+                    <select id="statut" name="statut" class="form-select">
+                        <option th:each="statut : ${statuts}"
+                                th:value="${statut}"
+                                th:text="${statut}">
+                        </option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="pourcentageAvancement" class="form-label">
+                        Avancement (%)
+                    </label>
+                    <input id="pourcentageAvancement"
+                           name="pourcentageAvancement"
+                           type="number" min="0" max="100" value="0"
+                           class="form-control" required>
+                </div>
+            </div>
+
+            <div>
+                <button type="submit" class="btn btn-primary">Ajouter le stage</button>
+                <a th:href="@{/stages}" class="btn btn-secondary">Annuler</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

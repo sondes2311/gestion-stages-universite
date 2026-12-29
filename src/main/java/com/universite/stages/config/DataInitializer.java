@@ -1,15 +1,27 @@
 package com.universite.stages.config;
 
-import com.universite.stages.data.entity.*;
-import com.universite.stages.data.repository.*;
-import lombok.RequiredArgsConstructor;
+import java.time.LocalDate;
+
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.core.annotation.Order;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
-import java.time.LocalDate;
+import com.universite.stages.data.entity.Enseignant;
+import com.universite.stages.data.entity.Entreprise;
+import com.universite.stages.data.entity.Etudiant;
+import com.universite.stages.data.entity.Role;
+import com.universite.stages.data.entity.Stage;
+import com.universite.stages.data.entity.StatutStage;
+import com.universite.stages.data.entity.Utilisateur;
+import com.universite.stages.data.repository.EnseignantRepository;
+import com.universite.stages.data.repository.EntrepriseRepository;
+import com.universite.stages.data.repository.EtudiantRepository;
+import com.universite.stages.data.repository.StageRepository;
+import com.universite.stages.data.repository.UtilisateurRepository;
+
+import lombok.RequiredArgsConstructor;
 
 @Component
 @Profile("dev")

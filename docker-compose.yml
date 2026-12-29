@@ -27,6 +27,16 @@ services:
       DB_URL: jdbc:postgresql://db:5432/stages_db
       DB_USERNAME: postgres
       DB_PASSWORD: postgres
+      JWT_PRIVATE_KEY: file:/app/private.pem
+      JWT_PUBLIC_KEY: file:/app/public.pem
+      DEV_ADMIN_PASSWORD: ${DEV_ADMIN_PASSWORD}
+      DEV_DEMO_PASSWORD: ${DEV_DEMO_PASSWORD}
+
+    volumes:
+      - ../stages-secrets/private.pem:/app/private.pem:ro
+      - ../stages-secrets/public.pem:/app/public.pem:ro
+
+
     depends_on:
       db:
         condition: service_healthy
