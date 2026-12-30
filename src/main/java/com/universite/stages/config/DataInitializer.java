@@ -5,7 +5,6 @@ import java.time.LocalDate;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.core.annotation.Order;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import com.universite.stages.data.entity.Enseignant;
@@ -34,7 +33,6 @@ public class DataInitializer implements CommandLineRunner {
     private final EnseignantRepository enseignantRepo;
     private final EntrepriseRepository entrepriseRepo;
     private final StageRepository stageRepo;
-    private final PasswordEncoder passwordEncoder;
 
     @Override
     public void run(String... args) {
@@ -51,10 +49,6 @@ public class DataInitializer implements CommandLineRunner {
                 });
 
         admin.setRole(Role.ADMIN);
-        if (admin.getMotDePasse() == null
-                || admin.getMotDePasse().isBlank()) {
-            admin.setMotDePasse(passwordEncoder.encode("Admin123!"));
-        }
         utilisateurRepo.save(admin);
 
         // 2. Enseignant
@@ -72,10 +66,6 @@ public class DataInitializer implements CommandLineRunner {
                 });
 
         ens.setRole(Role.ENSEIGNANT);
-        if (ens.getMotDePasse() == null
-                || ens.getMotDePasse().isBlank()) {
-            ens.setMotDePasse(passwordEncoder.encode("Enseignant123!"));
-        }
         enseignantRepo.save(ens);
 
         // 3. Etudiant
@@ -95,10 +85,6 @@ public class DataInitializer implements CommandLineRunner {
                 });
 
         etu.setRole(Role.ETUDIANT);
-        if (etu.getMotDePasse() == null
-                || etu.getMotDePasse().isBlank()) {
-            etu.setMotDePasse(passwordEncoder.encode("Etudiant123!"));
-        }
         if (etu.getEncadrant() == null) {
             etu.setEncadrant(ens);
         }

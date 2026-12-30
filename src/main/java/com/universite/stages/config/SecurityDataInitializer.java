@@ -1,3 +1,4 @@
+
 package com.universite.stages.config;
 
 import com.universite.stages.data.entity.Role;
@@ -21,7 +22,6 @@ import org.springframework.transaction.annotation.Transactional;
 public class SecurityDataInitializer implements CommandLineRunner {
 
     private final UtilisateurRepository utilisateurRepository;
-
     private final PasswordEncoder passwordEncoder;
 
     @Value("${DEV_ADMIN_PASSWORD:}")
@@ -34,83 +34,58 @@ public class SecurityDataInitializer implements CommandLineRunner {
     @Transactional
     public void run(String... args) {
 
-        // Check environment variables
         if (adminPassword.isBlank() || demoPassword.isBlank()) {
-
             System.out.println(
                 "Account initialization skipped: "
-                + "DEV_ADMIN_PASSWORD or "
-                + "DEV_DEMO_PASSWORD variables are missing."
+                + "DEV_ADMIN_PASSWORD or DEV_DEMO_PASSWORD missing."
             );
-
             return;
         }
 
-        // Create the administrator account
         initializeAdministrator();
 
-        // Initialize demo passwords
-        initializePassword(
-                "jean.dupont@univ.fr",
-                Role.ENSEIGNANT
-        );
+        initializePassword("jean.dupont@univ.fr", Role.ENSEIGNANT);
+        initializePassword("alice.martin@etu.fr", Role.ETUDIANT);
 
-        initializePassword(
-                "alice.martin@etu.fr",
-                Role.ETUDIANT
-        );
-
-        System.out.println(
-                "Security initialization complete."
-        );
+        System.out.println("Security initialization complete.");
     }
 
-    // Create the administrator account if it does not exist
     private void initializeAdministrator() {
 
-        if (!utilisateurRepository.existsByEmail(
-                "admin@univ.fr")) {
+        Utilisateur admin = utilisateurRepository
+                .findByEmail("admin@univ.fr")
+                .orElseGet(() -> {
+                    Utilisateur user = new Utilisateur();
+                    user.setNom("Administrateur");
+                    user.setPrenom("Systeme");
+                    user.setEmail("admin@univ.fr");
+                    user.setRole(Role.ADMIN);
+                    return user;
+                });
 
-            Utilisateur admin = new Utilisateur();
+        admin.setRole(Role.ADMIN);
+        admin.setMotDePasse(passwordEncoder.encode(adminPassword));
 
-            admin.setNom("Administrateur");
-            admin.setPrenom("Systeme");
-            admin.setEmail("admin@univ.fr");
-            admin.setRole(Role.ADMIN);
+        utilisateurRepository.save(admin);
 
-            admin.setMotDePasse(
-                    passwordEncoder.encode(adminPassword)
-            );
-
-            utilisateurRepository.save(admin);
-
-            System.out.println(
-                    "Administrator account created."
-            );
-        }
+        System.out.println("Administrator password initialized.");
     }
 
-    // Initialize the password only if it is missing
-    private void initializePassword(
-            String email,
-            Role expectedRole) {
+    private void initializePassword(String email, Role expectedRole) {
 
         utilisateurRepository.findByEmail(email)
-                .ifPresent(utilisateur -> {
+                .ifPresent(user -> {
 
-                    if (utilisateur.getRole() == expectedRole
-                            && (utilisateur.getMotDePasse() == null
-                            || utilisateur.getMotDePasse().isBlank())) {
+                    if (user.getRole() == expectedRole) {
 
-                        utilisateur.setMotDePasse(
+                        user.setMotDePasse(
                                 passwordEncoder.encode(demoPassword)
                         );
 
-                        utilisateurRepository.save(utilisateur);
+                        utilisateurRepository.save(user);
 
                         System.out.println(
-                            "Password initialized for: "
-                            + email
+                                "Password initialized for: " + email
                         );
                     }
                 });
