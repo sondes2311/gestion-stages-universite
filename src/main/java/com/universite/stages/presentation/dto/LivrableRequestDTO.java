@@ -18,16 +18,18 @@ public class LivrableRequestDTO {
     @Size(max = 255, message = "Deliverable name is too long")
     private String nom;
 
+    @NotBlank(message = "Deliverable type is required")
+    @Pattern(
+        regexp = "PDF|GIT|PREUVE|AUTRE",
+        message = "Invalid deliverable type"
+    )
+    private String type = "AUTRE";
+
     @NotBlank(message = "Deliverable link is required")
     @Size(max = 255, message = "Deliverable link is too long")
     @Pattern(
         regexp = "^https?://[^\\s/]+[^\\s]*$",
         message = "Link must start with http:// or https://"
     )
-    @Pattern(
-    regexp = "PDF|GIT|PREUVE|AUTRE",
-    message = "Type de livrable invalide"
-)
-private String type = "AUTRE";
     private String lienUrl;
 }

@@ -33,13 +33,23 @@ export class StudentDeliverablesComponent implements OnInit {
   readonly showForm = signal(false);
   readonly formError = signal('');
   readonly searchTerm = signal('');
+readonly deliverableForm = this.fb.nonNullable.group({
+  nom: ['', [
+    Validators.required,
+    Validators.maxLength(255)
+  ]],
 
-  readonly deliverableForm = this.fb.nonNullable.group({
-    nom:     ['', [Validators.required, Validators.maxLength(255)]],
-      type: ['PDF', Validators.required],
+  type: ['PDF', [
+    Validators.required,
+    Validators.pattern(/^(PDF|GIT|PREUVE|AUTRE)$/)
+  ]],
 
-    lienUrl: ['', [Validators.required, Validators.maxLength(255), Validators.pattern(/^https?:\/\/\S+$/i)]]
-  });
+  lienUrl: ['', [
+    Validators.required,
+    Validators.maxLength(255),
+    Validators.pattern(/^https?:\/\/\S+$/i)
+  ]]
+});
 
   readonly filteredDeliverables = computed(() => {
     const term = this.searchTerm().trim().toLowerCase();
@@ -190,8 +200,11 @@ getTypeClass(type: string): string {
   openCreateForm(): void {
     if (!this.internship() || this.loading() || this.saving()) return;
     this.formError.set('');
-    this.deliverableForm.reset({ nom: '', lienUrl: '' });
-    this.showForm.set(true);
+this.deliverableForm.reset({
+  nom: '',
+  type: 'PDF',
+  lienUrl: ''
+});    this.showForm.set(true);
   }
 
   closeForm(): void {
@@ -201,34 +214,67 @@ getTypeClass(type: string): string {
     this.deliverableForm.reset();
   }
 
-  save(): void {
-    const stage = this.internship();
-    if (!stage || this.saving()) return;
-    this.formError.set('');
-    const c = this.deliverableForm.controls;
-    c.nom.setValue(c.nom.value.trim());
-    c.lienUrl.setValue(c.lienUrl.value.trim());
-    if (this.deliverableForm.invalid) {
-      this.deliverableForm.markAllAsTouched();
-      this.formError.set('Please enter a name and a valid HTTP or HTTPS link.');
-      return;
-    }
-    const data: LivrableRequest = this.deliverableForm.getRawValue();
-    if (!this.isSafeLink(data.lienUrl)) { this.formError.set('The provided link is invalid.'); return; }
-    this.saving.set(true);
-    this.deliverableService.create(stage.id, data)
-      .pipe(finalize(() => this.saving.set(false)))
-      .subscribe({
-        next: () => {
-          this.toast.success('Deliverable added successfully.');
-          this.showForm.set(false);
-          this.deliverableForm.reset();
-          this.loadDeliverables();
-        },
-        error: (err: HttpErrorResponse) =>
-          this.formError.set(err.error?.message || 'Unable to add the deliverable.')
-      });
+save(): void {
+  const stage = this.internship();
+
+  if (!stage || this.saving()) return;
+
+  this.formError.set('');
+
+  const c = this.deliverableForm.controls;
+
+  c.nom.setValue(c.nom.value.trim());
+  c.lienUrl.setValue(c.lienUrl.value.trim());
+
+  if (this.deliverableForm.invalid) {
+    this.deliverableForm.markAllAsTouched();
+
+    this.formError.set(
+      'Please enter a name, a valid type and a valid HTTP or HTTPS link.'
+    );
+
+    return;
   }
+
+  const data: LivrableRequest = this.deliverableForm.getRawValue();
+
+  if (!this.isSafeLink(data.lienUrl)) {
+    this.formError.set('The provided link is invalid.');
+    return;
+  }
+
+  this.saving.set(true);
+
+  this.deliverableService.create(stage.id, data)
+    .pipe(
+      finalize(() => this.saving.set(false))
+    )
+    .subscribe({
+
+      next: () => {
+        this.toast.success('Deliverable added successfully.');
+
+        this.showForm.set(false);
+
+        this.deliverableForm.reset({
+          nom: '',
+          type: 'PDF',
+          lienUrl: ''
+        });
+
+        this.loadDeliverables();
+      },
+
+      error: (err: HttpErrorResponse) => {
+        console.error('Validation error:', err.error);
+
+        this.formError.set(
+          err.error?.message || 'Unable to add the deliverable.'
+        );
+      }
+
+    });
+}
 
   async deleteDeliverable(deliverable: Livrable): Promise<void> {
     if (this.saving() || this.loading()) return;
