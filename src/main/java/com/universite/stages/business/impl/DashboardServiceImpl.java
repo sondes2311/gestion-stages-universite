@@ -10,7 +10,7 @@ import com.universite.stages.data.entity.Etudiant;
 import com.universite.stages.data.entity.Stage;
 import com.universite.stages.data.entity.StatutStage;
 
-import com.universite.stages.dto.DashboardDTO;
+import com.universite.stages.presentation.dto.DashboardDTO;
 
 import lombok.RequiredArgsConstructor;
 

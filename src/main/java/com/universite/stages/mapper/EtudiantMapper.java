@@ -4,8 +4,8 @@ import org.springframework.stereotype.Component;
 
 import com.universite.stages.data.entity.Etudiant;
 import com.universite.stages.data.entity.Role;
-import com.universite.stages.dto.EtudiantDTO;
-import com.universite.stages.dto.EtudiantRequestDTO;
+import com.universite.stages.presentation.dto.EtudiantDTO;
+import com.universite.stages.presentation.dto.EtudiantRequestDTO;
 
 @Component
 public class EtudiantMapper {

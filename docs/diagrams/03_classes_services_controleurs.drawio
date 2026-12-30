@@ -1,0 +1,327 @@
+<mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1200" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <!-- TITLE -->
+    <mxCell id="title" value="Diagramme de Classes — Services &amp; Contrôleurs REST" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontStyle=1;fontColor=#1A1A2E;" vertex="1" parent="1">
+      <mxGeometry x="300" y="15" width="1300" height="40" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!--  SECTION LABEL — SERVICES                          -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <mxCell id="lbl_svc" value="&lt;b&gt;business.service  (interfaces)&lt;/b&gt;" style="text;html=1;strokeColor=#388E3C;fillColor=#E8F5E9;align=left;verticalAlign=middle;fontSize=13;rounded=1;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="40" y="65" width="320" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="lbl_impl" value="&lt;b&gt;business.impl  (implémentations)&lt;/b&gt;" style="text;html=1;strokeColor=#1B5E20;fillColor=#C8E6C9;align=left;verticalAlign=middle;fontSize=13;rounded=1;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="400" y="65" width="320" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="lbl_ctrl" value="&lt;b&gt;controller.rest  (contrôleurs REST)&lt;/b&gt;" style="text;html=1;strokeColor=#1565C0;fillColor=#E3F2FD;align=left;verticalAlign=middle;fontSize=13;rounded=1;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="800" y="65" width="340" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="lbl_sec" value="&lt;b&gt;security&lt;/b&gt;" style="text;html=1;strokeColor=#E65100;fillColor=#FFF3E0;align=left;verticalAlign=middle;fontSize=13;rounded=1;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="1200" y="65" width="200" height="30" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!--  STAGE SERVICE                                      -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <mxCell id="svc_stage_hdr" value="«interface»&#xa;StageService" style="text;html=1;strokeColor=#388E3C;fillColor=#388E3C;align=center;verticalAlign=middle;fontStyle=3;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="40" y="110" width="320" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="svc_stage_body" value="+ findAll() : List&lt;Stage&gt;&#xa;+ findById(id : Long) : Stage&#xa;+ save(stage : Stage) : Stage&#xa;+ declarerAvancement(stageId : Long, pct : int) : void&#xa;+ validerEtape(stageId : Long) : void&#xa;+ ajouterObservation(stageId : Long, obs : Observation) : void&#xa;+ getObservations(stageId : Long) : List&lt;Observation&gt;" style="text;html=1;strokeColor=#388E3C;fillColor=#E8F5E9;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="40" y="148" width="320" height="120" as="geometry" />
+    </mxCell>
+
+    <!-- STAGE SERVICE IMPL -->
+    <mxCell id="impl_stage_hdr" value="«Service»&#xa;StageServiceImpl" style="text;html=1;strokeColor=#1B5E20;fillColor=#1B5E20;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="400" y="110" width="320" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="impl_stage_attrs" value="- stageRepository : StageRepository&#xa;- observationRepository : ObservationRepository" style="text;html=1;strokeColor=#1B5E20;fillColor=#C8E6C9;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="400" y="148" width="320" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="impl_stage_sep" value="" style="line;strokeColor=#1B5E20;" vertex="1" parent="1">
+      <mxGeometry x="400" y="188" width="320" height="8" as="geometry" />
+    </mxCell>
+    <mxCell id="impl_stage_body" value="+ findAll() : List&lt;Stage&gt;&#xa;+ findById(id : Long) : Stage&#xa;+ save(stage : Stage) : Stage&#xa;+ declarerAvancement(stageId : Long, pct : int) : void&#xa;  ⚠ lève IllegalArgumentException si pct ∉ [0,100]&#xa;+ validerEtape(stageId : Long) : void&#xa;  ⚠ lève BusinessException si avancement &lt; 100&#xa;+ ajouterObservation(...) : void&#xa;+ getObservations(...) : List&lt;Observation&gt;" style="text;html=1;strokeColor=#1B5E20;fillColor=#C8E6C9;align=left;verticalAlign=top;fontSize=10;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="400" y="196" width="320" height="135" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!--  ETUDIANT SERVICE                                   -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <mxCell id="svc_etu_hdr" value="«interface»&#xa;EtudiantService" style="text;html=1;strokeColor=#388E3C;fillColor=#388E3C;align=center;verticalAlign=middle;fontStyle=3;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="40" y="285" width="320" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="svc_etu_body" value="+ findAll() : List&lt;Etudiant&gt;&#xa;+ findById(id : Long) : Etudiant&#xa;+ findByEmail(email : String) : Etudiant&#xa;+ save(etudiant : Etudiant) : Etudiant&#xa;+ delete(id : Long) : void" style="text;html=1;strokeColor=#388E3C;fillColor=#E8F5E9;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="40" y="323" width="320" height="85" as="geometry" />
+    </mxCell>
+
+    <mxCell id="impl_etu_hdr" value="«Service»&#xa;EtudiantServiceImpl" style="text;html=1;strokeColor=#1B5E20;fillColor=#1B5E20;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="400" y="285" width="320" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="impl_etu_attrs" value="- etudiantRepository : EtudiantRepository" style="text;html=1;strokeColor=#1B5E20;fillColor=#C8E6C9;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="400" y="323" width="320" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="impl_etu_sep" value="" style="line;strokeColor=#1B5E20;" vertex="1" parent="1">
+      <mxGeometry x="400" y="348" width="320" height="8" as="geometry" />
+    </mxCell>
+    <mxCell id="impl_etu_body" value="+ findAll() / findById() / findByEmail()&#xa;+ save() / delete()" style="text;html=1;strokeColor=#1B5E20;fillColor=#C8E6C9;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="400" y="356" width="320" height="40" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!--  ENSEIGNANT SERVICE                                 -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <mxCell id="svc_ens_hdr" value="«interface»&#xa;EnseignantService" style="text;html=1;strokeColor=#388E3C;fillColor=#388E3C;align=center;verticalAlign=middle;fontStyle=3;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="40" y="425" width="320" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="svc_ens_body" value="+ findAll() : List&lt;Enseignant&gt;&#xa;+ findById(id : Long) : Enseignant&#xa;+ save(enseignant : Enseignant) : Enseignant&#xa;+ delete(id : Long) : void&#xa;+ affecter(etudiantId : Long, enseignantId : Long) : void" style="text;html=1;strokeColor=#388E3C;fillColor=#E8F5E9;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="40" y="463" width="320" height="85" as="geometry" />
+    </mxCell>
+
+    <mxCell id="impl_ens_hdr" value="«Service»&#xa;EnseignantServiceImpl" style="text;html=1;strokeColor=#1B5E20;fillColor=#1B5E20;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="400" y="425" width="320" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="impl_ens_attrs" value="- enseignantRepository : EnseignantRepository&#xa;- etudiantRepository : EtudiantRepository" style="text;html=1;strokeColor=#1B5E20;fillColor=#C8E6C9;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="400" y="463" width="320" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="impl_ens_sep" value="" style="line;strokeColor=#1B5E20;" vertex="1" parent="1">
+      <mxGeometry x="400" y="501" width="320" height="8" as="geometry" />
+    </mxCell>
+    <mxCell id="impl_ens_body" value="+ findAll() / findById() / save() / delete()&#xa;+ affecter(etudiantId, enseignantId)" style="text;html=1;strokeColor=#1B5E20;fillColor=#C8E6C9;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="400" y="509" width="320" height="38" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!--  ENTREPRISE / LIVRABLE / REUNION SERVICES           -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <mxCell id="svc_entr_hdr" value="«interface» EntrepriseService" style="text;html=1;strokeColor=#388E3C;fillColor=#388E3C;align=center;verticalAlign=middle;fontStyle=3;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="40" y="565" width="320" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="svc_entr_body" value="+ findAll() / findById() / save() / delete()" style="text;html=1;strokeColor=#388E3C;fillColor=#E8F5E9;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="40" y="595" width="320" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="impl_entr_hdr" value="«Service» EntrepriseServiceImpl" style="text;html=1;strokeColor=#1B5E20;fillColor=#1B5E20;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="400" y="565" width="320" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="impl_entr_body" value="- entrepriseRepository : EntrepriseRepository&#xa;+ findAll() / findById() / save() / delete()" style="text;html=1;strokeColor=#1B5E20;fillColor=#C8E6C9;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="400" y="595" width="320" height="38" as="geometry" />
+    </mxCell>
+
+    <mxCell id="svc_liv_hdr" value="«interface» LivrableService" style="text;html=1;strokeColor=#388E3C;fillColor=#388E3C;align=center;verticalAlign=middle;fontStyle=3;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="40" y="650" width="320" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="svc_liv_body" value="+ findByStageId(stageId) / findById(id)&#xa;+ save(stageId, livrable) / delete(id)" style="text;html=1;strokeColor=#388E3C;fillColor=#E8F5E9;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="40" y="680" width="320" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="impl_liv_hdr" value="«Service» LivrableServiceImpl" style="text;html=1;strokeColor=#1B5E20;fillColor=#1B5E20;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="400" y="650" width="320" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="impl_liv_body" value="- livrableRepository / stageRepository&#xa;+ findByStageId() / findById() / save() / delete()" style="text;html=1;strokeColor=#1B5E20;fillColor=#C8E6C9;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="400" y="680" width="320" height="38" as="geometry" />
+    </mxCell>
+
+    <mxCell id="svc_reu_hdr" value="«interface» ReunionService" style="text;html=1;strokeColor=#388E3C;fillColor=#388E3C;align=center;verticalAlign=middle;fontStyle=3;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="40" y="735" width="320" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="svc_reu_body" value="+ findByStageId(stageId) / create(stageId, reunion)&#xa;+ delete(id)" style="text;html=1;strokeColor=#388E3C;fillColor=#E8F5E9;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="40" y="765" width="320" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="impl_reu_hdr" value="«Service» ReunionServiceImpl" style="text;html=1;strokeColor=#1B5E20;fillColor=#1B5E20;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="400" y="735" width="320" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="impl_reu_body" value="- reunionRepository / stageRepository&#xa;+ findByStageId() / create() / delete()" style="text;html=1;strokeColor=#1B5E20;fillColor=#C8E6C9;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="400" y="765" width="320" height="38" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!--  NOTIFICATION SERVICE                               -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <mxCell id="svc_notif_hdr" value="«interface»&#xa;NotificationService" style="text;html=1;strokeColor=#388E3C;fillColor=#388E3C;align=center;verticalAlign=middle;fontStyle=3;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="40" y="820" width="320" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="svc_notif_body" value="+ findByDestinataire(userId : Long) : List&lt;Notification&gt;&#xa;+ countUnread(userId : Long) : long&#xa;+ markAsRead(id : Long) : void&#xa;+ markAllAsRead(userId : Long) : void&#xa;+ create(destinataireId, titre, message, type, lien) : void" style="text;html=1;strokeColor=#388E3C;fillColor=#E8F5E9;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="40" y="858" width="320" height="85" as="geometry" />
+    </mxCell>
+
+    <mxCell id="impl_notif_hdr" value="«Service»&#xa;NotificationServiceImpl" style="text;html=1;strokeColor=#1B5E20;fillColor=#1B5E20;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="400" y="820" width="320" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="impl_notif_attrs" value="- notificationRepository : NotificationRepository&#xa;- utilisateurRepository : UtilisateurRepository" style="text;html=1;strokeColor=#1B5E20;fillColor=#C8E6C9;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="400" y="858" width="320" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="impl_notif_sep" value="" style="line;strokeColor=#1B5E20;" vertex="1" parent="1">
+      <mxGeometry x="400" y="896" width="320" height="8" as="geometry" />
+    </mxCell>
+    <mxCell id="impl_notif_body" value="+ findByDestinataire() / countUnread()&#xa;+ markAsRead() / markAllAsRead() / create()" style="text;html=1;strokeColor=#1B5E20;fillColor=#C8E6C9;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="400" y="904" width="320" height="38" as="geometry" />
+    </mxCell>
+
+    <!-- DashboardService -->
+    <mxCell id="svc_dash_hdr" value="«interface» DashboardService" style="text;html=1;strokeColor=#388E3C;fillColor=#388E3C;align=center;verticalAlign=middle;fontStyle=3;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="40" y="960" width="320" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="svc_dash_body" value="+ getDashboardStats() : DashboardDTO" style="text;html=1;strokeColor=#388E3C;fillColor=#E8F5E9;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="40" y="990" width="320" height="25" as="geometry" />
+    </mxCell>
+    <mxCell id="impl_dash_hdr" value="«Service» DashboardServiceImpl" style="text;html=1;strokeColor=#1B5E20;fillColor=#1B5E20;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="400" y="960" width="320" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="impl_dash_body" value="- stageRepo / etudiantRepo / enseignantRepo / entrepriseRepo&#xa;+ getDashboardStats() : DashboardDTO" style="text;html=1;strokeColor=#1B5E20;fillColor=#C8E6C9;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="400" y="990" width="320" height="38" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!--  REST CONTROLLERS                                   -->
+    <!-- ═══════════════════════════════════════════════════ -->
+
+    <!-- AuthRestController -->
+    <mxCell id="ctrl_auth_hdr" value="«RestController»&#xa;AuthRestController&#xa;/api/auth" style="text;html=1;strokeColor=#1565C0;fillColor=#1565C0;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="800" y="110" width="330" height="45" as="geometry" />
+    </mxCell>
+    <mxCell id="ctrl_auth_attrs" value="- authenticationManager : AuthenticationManager&#xa;- utilisateurRepository : UtilisateurRepository&#xa;- jwtService : JwtService" style="text;html=1;strokeColor=#1565C0;fillColor=#BBDEFB;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="800" y="155" width="330" height="52" as="geometry" />
+    </mxCell>
+    <mxCell id="ctrl_auth_sep" value="" style="line;strokeColor=#1565C0;" vertex="1" parent="1">
+      <mxGeometry x="800" y="207" width="330" height="8" as="geometry" />
+    </mxCell>
+    <mxCell id="ctrl_auth_body" value="+ login(req : LoginRequestDTO) : ResponseEntity&lt;JwtResponseDTO&gt;&#xa;  [POST /api/auth/login]  @PermitAll&#xa;+ getCurrentUser(auth) : ResponseEntity&lt;UtilisateurConnecteDTO&gt;&#xa;  [GET  /api/auth/me]  @hasAnyRole(ADMIN,ENSEIGNANT,ETUDIANT)" style="text;html=1;strokeColor=#1565C0;fillColor=#E3F2FD;align=left;verticalAlign=top;fontSize=10;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="800" y="215" width="330" height="68" as="geometry" />
+    </mxCell>
+
+    <!-- StageRestController -->
+    <mxCell id="ctrl_stage_hdr" value="«RestController»&#xa;StageRestController&#xa;/api/stages" style="text;html=1;strokeColor=#1565C0;fillColor=#1565C0;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="800" y="305" width="330" height="45" as="geometry" />
+    </mxCell>
+    <mxCell id="ctrl_stage_attrs" value="- stageService / etudiantService / entrepriseService&#xa;- stageMapper / stageAccessService / notificationService" style="text;html=1;strokeColor=#1565C0;fillColor=#BBDEFB;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="800" y="350" width="330" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="ctrl_stage_sep" value="" style="line;strokeColor=#1565C0;" vertex="1" parent="1">
+      <mxGeometry x="800" y="388" width="330" height="8" as="geometry" />
+    </mxCell>
+    <mxCell id="ctrl_stage_body" value="+ findAll(auth) : List&lt;StageDTO&gt;  [GET]  @ALL_ROLES&#xa;+ findById(id) : StageDTO  [GET /{id}]  @canAccessStage&#xa;+ create(req) : StageDTO  [POST]  @ADMIN&#xa;+ update(id, req) : StageDTO  [PUT /{id}]  @ADMIN&#xa;+ declarerAvancement(id, req)  [PUT /{id}/avancement]  @ETUDIANT&#xa;+ validerEtape(id)  [PUT /{id}/validation]  @ENSEIGNANT" style="text;html=1;strokeColor=#1565C0;fillColor=#E3F2FD;align=left;verticalAlign=top;fontSize=10;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="800" y="396" width="330" height="97" as="geometry" />
+    </mxCell>
+
+    <!-- EtudiantRestController -->
+    <mxCell id="ctrl_etu_hdr" value="«RestController»&#xa;EtudiantRestController&#xa;/api/etudiants" style="text;html=1;strokeColor=#1565C0;fillColor=#1565C0;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="800" y="515" width="330" height="45" as="geometry" />
+    </mxCell>
+    <mxCell id="ctrl_etu_attrs" value="- etudiantService / etudiantMapper" style="text;html=1;strokeColor=#1565C0;fillColor=#BBDEFB;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="800" y="560" width="330" height="22" as="geometry" />
+    </mxCell>
+    <mxCell id="ctrl_etu_sep" value="" style="line;strokeColor=#1565C0;" vertex="1" parent="1">
+      <mxGeometry x="800" y="582" width="330" height="8" as="geometry" />
+    </mxCell>
+    <mxCell id="ctrl_etu_body" value="+ findAll() [GET]  + findById(id) [GET /{id}]  @ADMIN&#xa;+ create(req) [POST]  + update(id, req) [PUT /{id}]  @ADMIN&#xa;+ delete(id) [DELETE /{id}]  @ADMIN" style="text;html=1;strokeColor=#1565C0;fillColor=#E3F2FD;align=left;verticalAlign=top;fontSize=10;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="800" y="590" width="330" height="52" as="geometry" />
+    </mxCell>
+
+    <!-- EnseignantRestController -->
+    <mxCell id="ctrl_ens_hdr" value="«RestController»&#xa;EnseignantRestController&#xa;/api/enseignants" style="text;html=1;strokeColor=#1565C0;fillColor=#1565C0;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="800" y="660" width="330" height="45" as="geometry" />
+    </mxCell>
+    <mxCell id="ctrl_ens_attrs" value="- enseignantService / enseignantMapper" style="text;html=1;strokeColor=#1565C0;fillColor=#BBDEFB;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="800" y="705" width="330" height="22" as="geometry" />
+    </mxCell>
+    <mxCell id="ctrl_ens_sep" value="" style="line;strokeColor=#1565C0;" vertex="1" parent="1">
+      <mxGeometry x="800" y="727" width="330" height="8" as="geometry" />
+    </mxCell>
+    <mxCell id="ctrl_ens_body" value="+ findAll() / findById() / create() / update() / delete()&#xa;+ affecter(req : AffectationRequestDTO)  [POST /affecter]  @ADMIN" style="text;html=1;strokeColor=#1565C0;fillColor=#E3F2FD;align=left;verticalAlign=top;fontSize=10;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="800" y="735" width="330" height="38" as="geometry" />
+    </mxCell>
+
+    <!-- Observation / Reunion / Livrable / Notification / Dashboard -->
+    <mxCell id="ctrl_obs_hdr" value="«RestController» ObservationRestController&#xa;/api/stages/{stageId}/observations" style="text;html=1;strokeColor=#1565C0;fillColor=#1565C0;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="800" y="790" width="330" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="ctrl_obs_body" value="+ findByStage(stageId)  [GET]  @ALL_ROLES&#xa;+ create(stageId, req)  [POST]  @ENSEIGNANT" style="text;html=1;strokeColor=#1565C0;fillColor=#E3F2FD;align=left;verticalAlign=top;fontSize=10;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="800" y="828" width="330" height="38" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ctrl_reu_hdr" value="«RestController» ReunionRestController&#xa;/api/stages/{stageId}/reunions" style="text;html=1;strokeColor=#1565C0;fillColor=#1565C0;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="800" y="878" width="330" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="ctrl_reu_body" value="+ findByStage(stageId)  [GET]  @ALL_ROLES&#xa;+ create(stageId, req)  [POST]  @ENSEIGNANT&#xa;+ delete(id)  [DELETE /api/reunions/{id}]  @ENSEIGNANT" style="text;html=1;strokeColor=#1565C0;fillColor=#E3F2FD;align=left;verticalAlign=top;fontSize=10;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="800" y="916" width="330" height="52" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ctrl_liv_hdr" value="«RestController» LivrableRestController" style="text;html=1;strokeColor=#1565C0;fillColor=#1565C0;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="800" y="980" width="330" height="30" as="geometry" />
+    </mxCell>
+    <mxCell id="ctrl_liv_body" value="+ findByStage() / findById() [GET] @ALL_ROLES&#xa;+ create(stageId, req) [POST] @ETUDIANT&#xa;+ delete(id) [DELETE] @ETUDIANT" style="text;html=1;strokeColor=#1565C0;fillColor=#E3F2FD;align=left;verticalAlign=top;fontSize=10;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="800" y="1010" width="330" height="52" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ctrl_notif_hdr" value="«RestController» NotificationRestController&#xa;/api/notifications" style="text;html=1;strokeColor=#1565C0;fillColor=#1565C0;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="1160" y="110" width="320" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="ctrl_notif_body" value="+ findAll(auth) [GET] @ALL_ROLES&#xa;+ countUnread(auth) [GET /unread-count] @ALL_ROLES&#xa;+ markAsRead(id) [PUT /{id}/read] @ALL_ROLES&#xa;+ markAllAsRead(auth) [PUT /read-all] @ALL_ROLES" style="text;html=1;strokeColor=#1565C0;fillColor=#E3F2FD;align=left;verticalAlign=top;fontSize=10;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="1160" y="148" width="320" height="68" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ctrl_dash_hdr" value="«RestController» DashboardRestController&#xa;/api/dashboard" style="text;html=1;strokeColor=#1565C0;fillColor=#1565C0;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="1160" y="235" width="320" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="ctrl_dash_body" value="+ getStats() : DashboardDTO  [GET /api/dashboard]  @ADMIN" style="text;html=1;strokeColor=#1565C0;fillColor=#E3F2FD;align=left;verticalAlign=top;fontSize=10;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="1160" y="273" width="320" height="25" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!--  SECURITY COMPONENTS                               -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <mxCell id="sec_jwt_hdr" value="«Component»&#xa;JwtService" style="text;html=1;strokeColor=#E65100;fillColor=#E65100;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="1200" y="340" width="280" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="sec_jwt_body" value="+ generateAccessToken(user : Utilisateur) : String&#xa;+ getAccessTokenDuration() : long" style="text;html=1;strokeColor=#E65100;fillColor=#FFF3E0;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="1200" y="378" width="280" height="38" as="geometry" />
+    </mxCell>
+
+    <mxCell id="sec_access_hdr" value="«Component»&#xa;StageAccessService" style="text;html=1;strokeColor=#E65100;fillColor=#E65100;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="1200" y="440" width="280" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="sec_access_body" value="- etudiantRepository : EtudiantRepository&#xa;- enseignantRepository : EnseignantRepository&#xa;───────────────────────────────&#xa;+ canAccessStage(stageId, auth) : boolean&#xa;+ isStudentOwner(stageId, auth) : boolean&#xa;+ isAssignedTeacher(stageId, auth) : boolean" style="text;html=1;strokeColor=#E65100;fillColor=#FFF3E0;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="1200" y="478" width="280" height="100" as="geometry" />
+    </mxCell>
+
+    <mxCell id="sec_exc_hdr" value="«RestControllerAdvice»&#xa;RestExceptionHandler" style="text;html=1;strokeColor=#c62828;fillColor=#c62828;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="1200" y="610" width="280" height="38" as="geometry" />
+    </mxCell>
+    <mxCell id="sec_exc_body" value="+ handleResourceNotFound(ex) : 404&#xa;+ handleBusinessException(ex) : 400&#xa;+ handleValidation(ex) : 422&#xa;+ handleAccessDenied(ex) : 403" style="text;html=1;strokeColor=#c62828;fillColor=#FFEBEE;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="1200" y="648" width="280" height="68" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!--  ARROWS: interface ⇐ impl                          -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <mxCell id="a_stage"  style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;strokeColor=#1B5E20;strokeWidth=2;dashed=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="impl_stage_hdr" target="svc_stage_hdr" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="a_stage_lbl" value="implémente" style="edgeLabel;html=1;fontSize=10;fontStyle=2;" vertex="1" connectable="0" parent="a_stage"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+    <mxCell id="a_etu"    style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;strokeColor=#1B5E20;strokeWidth=2;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="impl_etu_hdr"   target="svc_etu_hdr"   parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="a_ens"    style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;strokeColor=#1B5E20;strokeWidth=2;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="impl_ens_hdr"   target="svc_ens_hdr"   parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="a_entr"   style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;strokeColor=#1B5E20;strokeWidth=1.5;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="impl_entr_hdr"  target="svc_entr_hdr"  parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="a_liv"    style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;strokeColor=#1B5E20;strokeWidth=1.5;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="impl_liv_hdr"   target="svc_liv_hdr"   parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="a_reu"    style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;strokeColor=#1B5E20;strokeWidth=1.5;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="impl_reu_hdr"   target="svc_reu_hdr"   parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="a_notif"  style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;strokeColor=#1B5E20;strokeWidth=2;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="impl_notif_hdr" target="svc_notif_hdr" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="a_dash"   style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;strokeColor=#1B5E20;strokeWidth=1.5;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="impl_dash_hdr"  target="svc_dash_hdr"  parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+    <!-- ═══════════════════════════════════════════════════ -->
+    <!--  ARROWS: controllers → services (uses)             -->
+    <!-- ═══════════════════════════════════════════════════ -->
+    <mxCell id="a_ctrl_stage_svc" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#1565C0;strokeWidth=1.5;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="ctrl_stage_hdr" target="svc_stage_hdr" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="a_ctrl_stage_lbl" value="uses" style="edgeLabel;html=1;fontSize=10;fontColor=#1565C0;fontStyle=2;" vertex="1" connectable="0" parent="a_ctrl_stage_svc"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+    <mxCell id="a_ctrl_etu_svc"   style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#1565C0;strokeWidth=1.5;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="ctrl_etu_hdr"   target="svc_etu_hdr"   parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="a_ctrl_ens_svc"   style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#1565C0;strokeWidth=1.5;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="ctrl_ens_hdr"   target="svc_ens_hdr"   parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="a_ctrl_obs_svc"   style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#1565C0;strokeWidth=1.5;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="ctrl_obs_hdr"   target="svc_stage_hdr"  parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="a_ctrl_reu_svc"   style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#1565C0;strokeWidth=1.5;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="ctrl_reu_hdr"   target="svc_reu_hdr"   parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="a_ctrl_liv_svc"   style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#1565C0;strokeWidth=1.5;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="ctrl_liv_hdr"   target="svc_liv_hdr"   parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="a_ctrl_notif_svc" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#1565C0;strokeWidth=1.5;dashed=1;" edge="1" source="ctrl_notif_hdr" target="svc_notif_hdr" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="a_ctrl_dash_svc"  style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#1565C0;strokeWidth=1.5;dashed=1;" edge="1" source="ctrl_dash_hdr"  target="svc_dash_hdr"  parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="a_ctrl_auth_jwt"  style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#E65100;strokeWidth=1.5;dashed=1;" edge="1" source="ctrl_auth_hdr"  target="sec_jwt_hdr"   parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="a_ctrl_stage_acc" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#E65100;strokeWidth=1.5;dashed=1;" edge="1" source="ctrl_stage_hdr" target="sec_access_hdr" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+  </root>
+</mxGraphModel>

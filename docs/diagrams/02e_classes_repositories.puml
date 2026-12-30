@@ -1,0 +1,119 @@
+@startuml Couche_Repositories
+title Diagramme de Classes — Couche Repositories (data.repository)
+
+skinparam classAttributeIconSize 0
+skinparam backgroundColor #FEFEFE
+skinparam class {
+  BackgroundColor #FFF9E6
+  BorderColor #F57F17
+  HeaderBackgroundColor #F57F17
+  HeaderFontColor #FFFFFF
+  FontColor #1A1A2E
+  FontSize 11
+}
+skinparam interface {
+  BackgroundColor #FFF3CD
+  BorderColor #E65100
+  HeaderBackgroundColor #E65100
+  HeaderFontColor #FFFFFF
+}
+skinparam arrow {
+  Color #E65100
+  Thickness 1.5
+}
+
+' ─────────────────────────────────────────
+'  SPRING DATA JPA (référence externe)
+' ─────────────────────────────────────────
+
+interface "JpaRepository<T, ID>" as JpaRepository <<Spring Data>> {
+  + findAll() : List<T>
+  + findById(id : ID) : Optional<T>
+  + save(entity : T) : T
+  + deleteById(id : ID) : void
+  + count() : long
+  + existsById(id : ID) : boolean
+}
+
+' ─────────────────────────────────────────
+'  REPOSITORIES MÉTIER
+' ─────────────────────────────────────────
+
+interface UtilisateurRepository <<Repository>> {
+  + findByEmail(email : String) : Optional<Utilisateur>
+}
+
+interface EtudiantRepository <<Repository>> {
+  + findByEmail(email : String) : Optional<Etudiant>
+  + findByEncadrant(enseignant : Enseignant) : List<Etudiant>
+  + countByEncadrantIsNotNull() : long
+}
+
+interface EnseignantRepository <<Repository>> {
+  + findByEmail(email : String) : Optional<Enseignant>
+}
+
+interface EntrepriseRepository <<Repository>> {
+  + findByNomContainingIgnoreCase(nom : String) : List<Entreprise>
+}
+
+interface StageRepository <<Repository>> {
+  + findByEtudiant(etudiant : Etudiant) : Optional<Stage>
+  + findByEtudiantEncadrant(encadrant : Enseignant) : List<Stage>
+  + countByStatut(statut : StatutStage) : long
+}
+
+interface ObservationRepository <<Repository>> {
+  + findByStageId(stageId : Long) : List<Observation>
+}
+
+interface ReunionRepository <<Repository>> {
+  + findByStageId(stageId : Long) : List<Reunion>
+  + findByStageIdOrderByDateHeureAsc(stageId : Long) : List<Reunion>
+}
+
+interface LivrableRepository <<Repository>> {
+  + findByStageId(stageId : Long) : List<Livrable>
+}
+
+interface NotificationRepository <<Repository>> {
+  + findByDestinataireIdOrderByDateCreationDesc(id : Long) : List<Notification>
+  + countByDestinataireIdAndLueFalse(id : Long) : long
+}
+
+interface RefreshTokenRepository <<Repository>> {
+  + findByToken(token : String) : Optional<RefreshToken>
+  + deleteByUtilisateur(utilisateur : Utilisateur) : void
+}
+
+' ─────────────────────────────────────────
+'  HÉRITAGE DE JpaRepository
+' ─────────────────────────────────────────
+
+JpaRepository <|-- UtilisateurRepository
+JpaRepository <|-- EtudiantRepository
+JpaRepository <|-- EnseignantRepository
+JpaRepository <|-- EntrepriseRepository
+JpaRepository <|-- StageRepository
+JpaRepository <|-- ObservationRepository
+JpaRepository <|-- ReunionRepository
+JpaRepository <|-- LivrableRepository
+JpaRepository <|-- NotificationRepository
+JpaRepository <|-- RefreshTokenRepository
+
+' ─────────────────────────────────────────
+'  ENTITÉS GÉRÉES (indication des types)
+' ─────────────────────────────────────────
+
+note right of UtilisateurRepository   : JpaRepository<Utilisateur, Long>
+note right of EtudiantRepository      : JpaRepository<Etudiant, Long>
+note right of EnseignantRepository    : JpaRepository<Enseignant, Long>
+note right of EntrepriseRepository    : JpaRepository<Entreprise, Long>
+note right of StageRepository         : JpaRepository<Stage, Long>
+note right of ObservationRepository   : JpaRepository<Observation, Long>
+note right of ReunionRepository       : JpaRepository<Reunion, Long>
+note right of LivrableRepository      : JpaRepository<Livrable, Long>
+note right of NotificationRepository  : JpaRepository<Notification, Long>
+note right of RefreshTokenRepository  : JpaRepository<RefreshToken, Long>
+
+@enduml

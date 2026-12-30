@@ -3,8 +3,8 @@ package com.universite.stages.mapper;
 import com.universite.stages.data.entity.Reunion;
 import com.universite.stages.data.entity.Stage;
 
-import com.universite.stages.dto.ReunionDTO;
-import com.universite.stages.dto.ReunionRequestDTO;
+import com.universite.stages.presentation.dto.ReunionDTO;
+import com.universite.stages.presentation.dto.ReunionRequestDTO;
 
 import org.springframework.stereotype.Component;
 

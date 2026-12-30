@@ -1,0 +1,193 @@
+@startuml Couche_Entites
+title Diagramme de Classes — Couche Entités (data.entity)
+
+skinparam classAttributeIconSize 0
+skinparam backgroundColor #FEFEFE
+skinparam class {
+  BackgroundColor #EEF2FF
+  BorderColor #5B6EAE
+  HeaderBackgroundColor #5B6EAE
+  HeaderFontColor #FFFFFF
+  FontColor #1A1A2E
+  FontSize 12
+}
+skinparam enum {
+  BackgroundColor #FFF9E6
+  BorderColor #F9A825
+  HeaderBackgroundColor #F9A825
+  HeaderFontColor #1A1A2E
+}
+skinparam arrow {
+  Color #374785
+  Thickness 1.5
+}
+skinparam stereotypeCBackgroundColor #D6E4FF
+skinparam stereotypeABackgroundColor #FFF9E6
+
+' ─────────────────────────────────────────
+'  ENUMS
+' ─────────────────────────────────────────
+
+enum Role {
+  ADMIN
+  ENSEIGNANT
+  ETUDIANT
+}
+
+enum StatutStage {
+  EN_COURS
+  TERMINE
+  VALIDE
+  ABANDONNE
+}
+
+enum TypeNotification {
+  INTERNSHIP_CREATED
+  TEACHER_ASSIGNED
+  STUDENT_ASSIGNED
+  PROGRESS_UPDATED
+  DELIVERABLE_ADDED
+  MEETING_CREATED
+  MEETING_DELETED
+  OBSERVATION_ADDED
+  INTERNSHIP_VALIDATED
+}
+
+' ─────────────────────────────────────────
+'  HIÉRARCHIE UTILISATEUR
+' ─────────────────────────────────────────
+
+abstract class Utilisateur <<Entity>> {
+  - id : Long
+  - nom : String
+  - prenom : String
+  - email : String  <<unique>>
+  - motDePasse : String
+  - role : Role
+  - actif : boolean
+}
+
+class Enseignant <<Entity>> {
+  - departement : String
+  - etudiantsSuivis : List<Etudiant>
+}
+
+class Etudiant <<Entity>> {
+  - numeroEtudiant : String
+  - filiere : String
+  - stage : Stage
+  - encadrant : Enseignant
+}
+
+Utilisateur <|-- Enseignant : <<JOINED>>
+Utilisateur <|-- Enseignant
+Utilisateur <|-- Etudiant
+
+Utilisateur "1" --> "1" Role : role
+
+' ─────────────────────────────────────────
+'  ENTREPRISE
+' ─────────────────────────────────────────
+
+class Entreprise <<Entity>> {
+  - id : Long
+  - nom : String
+  - adresse : String
+  - secteur : String
+  - image : String
+  - stages : List<Stage>
+}
+
+' ─────────────────────────────────────────
+'  STAGE  (entité centrale)
+' ─────────────────────────────────────────
+
+class Stage <<Entity>> {
+  - id : Long
+  - sujet : String
+  - dateDebut : LocalDate
+  - dateFin : LocalDate
+  - statut : StatutStage
+  - pourcentageAvancement : int
+  - etudiant : Etudiant
+  - entreprise : Entreprise
+  - observations : List<Observation>
+  - reunions : List<Reunion>
+  - livrables : List<Livrable>
+}
+
+Stage "1" --> "1" StatutStage : statut
+
+' ─────────────────────────────────────────
+'  ENTITÉS LIÉES AU STAGE
+' ─────────────────────────────────────────
+
+class Observation <<Entity>> {
+  - id : Long
+  - contenu : String
+  - date : LocalDate
+  - stage : Stage
+}
+
+class Reunion <<Entity>> {
+  - id : Long
+  - titre : String
+  - dateHeure : LocalDateTime
+  - stage : Stage
+}
+
+class Livrable <<Entity>> {
+  - id : Long
+  - nom : String
+  - type : String
+  - lienUrl : String
+  - dateDepot : LocalDate
+  - stage : Stage
+}
+
+' ─────────────────────────────────────────
+'  NOTIFICATION
+' ─────────────────────────────────────────
+
+class Notification <<Entity>> {
+  - id : Long
+  - titre : String
+  - message : String
+  - type : TypeNotification
+  - dateCreation : LocalDateTime
+  - lue : boolean
+  - lien : String
+  - destinataire : Utilisateur
+  + initializeCreationDate() : void
+}
+
+Notification "1" --> "1" TypeNotification : type
+
+' ─────────────────────────────────────────
+'  REFRESH TOKEN
+' ─────────────────────────────────────────
+
+class RefreshToken <<Entity>> {
+  - id : Long
+  - token : String
+  - utilisateur : Utilisateur
+  - expiresAt : LocalDateTime
+}
+
+' ─────────────────────────────────────────
+'  ASSOCIATIONS
+' ─────────────────────────────────────────
+
+Stage "1" --o "1"    Etudiant     : etudiant\n<<OneToOne>>
+Stage "1" --o "0..*" Observation  : observations\n<<OneToMany, cascade>>
+Stage "1" --o "0..*" Reunion      : reunions\n<<OneToMany, cascade>>
+Stage "1" --o "0..*" Livrable     : livrables\n<<OneToMany, cascade>>
+Stage "*" }--o "1"   Entreprise   : entreprise\n<<ManyToOne>>
+
+Etudiant  "*" }--o "0..1" Enseignant : encadrant\n<<ManyToOne>>
+Enseignant "1" --o "*"    Etudiant   : etudiantsSuivis\n<<OneToMany>>
+
+Notification "*" }--o "1" Utilisateur : destinataire\n<<ManyToOne>>
+RefreshToken "*" }--o "1" Utilisateur : utilisateur\n<<ManyToOne>>
+
+@enduml

@@ -1,0 +1,186 @@
+@startuml Couche_Controleurs
+title Diagramme de Classes — Couche Contrôleurs REST (controller.rest)
+
+skinparam classAttributeIconSize 0
+skinparam backgroundColor #FEFEFE
+skinparam class {
+  BackgroundColor #E3F2FD
+  BorderColor #1565C0
+  HeaderBackgroundColor #1565C0
+  HeaderFontColor #FFFFFF
+  FontColor #1A1A2E
+  FontSize 11
+}
+skinparam interface {
+  BackgroundColor #BBDEFB
+  BorderColor #0D47A1
+}
+skinparam arrow {
+  Color #1565C0
+  Thickness 1.5
+}
+
+' ─────────────────────────────────────────
+'  CONTRÔLEURS REST
+' ─────────────────────────────────────────
+
+class AuthRestController <<RestController>> {
+  - authenticationManager : AuthenticationManager
+  - utilisateurRepository : UtilisateurRepository
+  - jwtService : JwtService
+  --
+  + login(request : LoginRequestDTO) : ResponseEntity<JwtResponseDTO>  [POST /api/auth/login]
+  + getCurrentUser(auth : Authentication) : ResponseEntity<UtilisateurConnecteDTO>  [GET /api/auth/me]
+  - toDTO(utilisateur : Utilisateur) : UtilisateurConnecteDTO
+}
+
+class StageRestController <<RestController>> {
+  - stageService : StageService
+  - etudiantService : EtudiantService
+  - entrepriseService : EntrepriseService
+  - stageMapper : StageMapper
+  - stageAccessService : StageAccessService
+  - notificationService : NotificationService
+  --
+  + findAll(auth : Authentication) : ResponseEntity<List<StageDTO>>   [GET /api/stages]
+  + findById(id : Long) : ResponseEntity<StageDTO>                    [GET /api/stages/{id}]
+  + create(request : StageRequestDTO) : ResponseEntity<StageDTO>      [POST /api/stages]
+  + update(id : Long, request : StageRequestDTO) : ResponseEntity<StageDTO>  [PUT /api/stages/{id}]
+  + declarerAvancement(id : Long, req : AvancementRequestDTO) : ResponseEntity<StageDTO>  [PUT /api/stages/{id}/avancement]
+  + validerEtape(id : Long) : ResponseEntity<StageDTO>                [PUT /api/stages/{id}/validation]
+}
+
+class EtudiantRestController <<RestController>> {
+  - etudiantService : EtudiantService
+  - etudiantMapper : EtudiantMapper
+  --
+  + findAll() : ResponseEntity<List<EtudiantDTO>>             [GET /api/etudiants]
+  + findById(id : Long) : ResponseEntity<EtudiantDTO>         [GET /api/etudiants/{id}]
+  + create(request : EtudiantRequestDTO) : ResponseEntity<EtudiantDTO>  [POST /api/etudiants]
+  + update(id : Long, req : EtudiantRequestDTO) : ResponseEntity<EtudiantDTO>  [PUT /api/etudiants/{id}]
+  + delete(id : Long) : ResponseEntity<Void>                  [DELETE /api/etudiants/{id}]
+}
+
+class EnseignantRestController <<RestController>> {
+  - enseignantService : EnseignantService
+  - enseignantMapper : EnseignantMapper
+  --
+  + findAll() : ResponseEntity<List<EnseignantDTO>>               [GET /api/enseignants]
+  + findById(id : Long) : ResponseEntity<EnseignantDTO>           [GET /api/enseignants/{id}]
+  + create(request : EnseignantRequestDTO) : ResponseEntity<EnseignantDTO>  [POST /api/enseignants]
+  + update(id : Long, req : EnseignantRequestDTO) : ResponseEntity<EnseignantDTO>  [PUT /api/enseignants/{id}]
+  + delete(id : Long) : ResponseEntity<Void>                      [DELETE /api/enseignants/{id}]
+  + affecter(req : AffectationRequestDTO) : ResponseEntity<Void>  [POST /api/enseignants/affecter]
+}
+
+class EntrepriseRestController <<RestController>> {
+  - entrepriseService : EntrepriseService
+  - entrepriseMapper : EntrepriseMapper
+  --
+  + findAll() : ResponseEntity<List<EntrepriseDTO>>               [GET /api/entreprises]
+  + findById(id : Long) : ResponseEntity<EntrepriseDTO>           [GET /api/entreprises/{id}]
+  + create(request : EntrepriseRequestDTO) : ResponseEntity<EntrepriseDTO>  [POST /api/entreprises]
+  + update(id : Long, req : EntrepriseRequestDTO) : ResponseEntity<EntrepriseDTO>  [PUT /api/entreprises/{id}]
+  + delete(id : Long) : ResponseEntity<Void>                      [DELETE /api/entreprises/{id}]
+}
+
+class ObservationRestController <<RestController>> {
+  - stageService : StageService
+  - notificationService : NotificationService
+  - observationMapper : ObservationMapper
+  --
+  + findByStage(stageId : Long) : ResponseEntity<List<ObservationDTO>>       [GET /api/stages/{stageId}/observations]
+  + create(stageId : Long, req : ObservationRequestDTO) : ResponseEntity<ObservationDTO>  [POST /api/stages/{stageId}/observations]
+}
+
+class ReunionRestController <<RestController>> {
+  - reunionService : ReunionService
+  - stageService : StageService
+  - notificationService : NotificationService
+  - reunionMapper : ReunionMapper
+  --
+  + findByStage(stageId : Long) : ResponseEntity<List<ReunionDTO>>             [GET /api/stages/{stageId}/reunions]
+  + create(stageId : Long, req : ReunionRequestDTO) : ResponseEntity<ReunionDTO>  [POST /api/stages/{stageId}/reunions]
+  + delete(id : Long) : ResponseEntity<Void>                                   [DELETE /api/reunions/{id}]
+}
+
+class LivrableRestController <<RestController>> {
+  - livrableService : LivrableService
+  - notificationService : NotificationService
+  - livrableMapper : LivrableMapper
+  --
+  + findByStage(stageId : Long) : ResponseEntity<List<LivrableDTO>>             [GET /api/stages/{stageId}/livrables]
+  + findById(id : Long) : ResponseEntity<LivrableDTO>                           [GET /api/livrables/{id}]
+  + create(stageId : Long, req : LivrableRequestDTO) : ResponseEntity<LivrableDTO>  [POST /api/stages/{stageId}/livrables]
+  + delete(id : Long) : ResponseEntity<Void>                                    [DELETE /api/livrables/{id}]
+}
+
+class NotificationRestController <<RestController>> {
+  - notificationService : NotificationService
+  - notificationMapper : NotificationMapper
+  --
+  + findAll(auth : Authentication) : ResponseEntity<List<NotificationDTO>>  [GET /api/notifications]
+  + countUnread(auth : Authentication) : ResponseEntity<Long>               [GET /api/notifications/unread-count]
+  + markAsRead(id : Long) : ResponseEntity<Void>                            [PUT /api/notifications/{id}/read]
+  + markAllAsRead(auth : Authentication) : ResponseEntity<Void>             [PUT /api/notifications/read-all]
+}
+
+class DashboardRestController <<RestController>> {
+  - dashboardService : DashboardService
+  --
+  + getStats() : ResponseEntity<DashboardDTO>  [GET /api/dashboard]
+}
+
+' ─────────────────────────────────────────
+'  SÉCURITÉ — CONTRÔLE D'ACCÈS
+' ─────────────────────────────────────────
+
+class StageAccessService <<Component>> {
+  - etudiantRepository : EtudiantRepository
+  - enseignantRepository : EnseignantRepository
+  --
+  + canAccessStage(stageId : Long, auth : Authentication) : boolean
+  + isStudentOwner(stageId : Long, auth : Authentication) : boolean
+  + isAssignedTeacher(stageId : Long, auth : Authentication) : boolean
+}
+
+class RestExceptionHandler <<RestControllerAdvice>> {
+  + handleResourceNotFound(ex) : ResponseEntity<ApiError>
+  + handleBusinessException(ex) : ResponseEntity<ApiError>
+  + handleValidation(ex) : ResponseEntity<ApiError>
+  + handleAccessDenied(ex) : ResponseEntity<ApiError>
+}
+
+' ─────────────────────────────────────────
+'  DÉPENDANCES
+' ─────────────────────────────────────────
+
+StageRestController        --> StageAccessService      : @PreAuthorize SpEL
+StageRestController        ..> StageService            : uses
+StageRestController        ..> EtudiantService         : uses
+StageRestController        ..> EntrepriseService       : uses
+StageRestController        ..> NotificationService     : uses
+
+EtudiantRestController     ..> EtudiantService         : uses
+EnseignantRestController   ..> EnseignantService       : uses
+EntrepriseRestController   ..> EntrepriseService       : uses
+ObservationRestController  ..> StageService            : uses
+ObservationRestController  ..> NotificationService     : uses
+ReunionRestController      ..> ReunionService          : uses
+ReunionRestController      ..> NotificationService     : uses
+LivrableRestController     ..> LivrableService         : uses
+LivrableRestController     ..> NotificationService     : uses
+NotificationRestController ..> NotificationService     : uses
+DashboardRestController    ..> DashboardService        : uses
+AuthRestController         ..> JwtService              : uses
+
+RestExceptionHandler <.. StageRestController       : lève / intercepte
+RestExceptionHandler <.. EtudiantRestController    : lève / intercepte
+RestExceptionHandler <.. EnseignantRestController  : lève / intercepte
+
+class JwtService <<Component>> {
+  + generateAccessToken(user : Utilisateur) : String
+  + getAccessTokenDuration() : long
+}
+
+@enduml

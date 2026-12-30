@@ -1,26 +1,36 @@
-
 package com.universite.stages.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
+import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 public class SecurityConfig {
 
     @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
-    }
-
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http)
+    @Order(2)
+    public SecurityFilterChain securityFilterChain(
+            HttpSecurity http,
+            AuthenticationManager authenticationManager)
             throws Exception {
 
         http
+
+            // Partager le même AuthenticationManager
+            .authenticationManager(authenticationManager)
+
+            // Authentification SSR avec session
+            .sessionManagement(session -> session
+                .sessionCreationPolicy(
+                    SessionCreationPolicy.IF_REQUIRED
+                )
+            )
+
+            // Autorisations SSR
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(
                     "/",
@@ -38,6 +48,11 @@ public class SecurityConfig {
                     "/affectations/**"
                 ).hasRole("ADMIN")
 
+                .requestMatchers(
+                    "/stages/nouveau",
+                    "/stages/enregistrer"
+                ).hasRole("ADMIN")
+
                 .requestMatchers("/espace-enseignant/**")
                     .hasRole("ENSEIGNANT")
 
@@ -50,8 +65,14 @@ public class SecurityConfig {
                 .anyRequest().authenticated()
             )
 
+            // Connexion SSR
             .formLogin(form -> form
                 .loginPage("/login")
+                .loginProcessingUrl("/login")
+                .usernameParameter("username")
+                .passwordParameter("password")
+                .failureUrl("/login?error")
+
                 .successHandler((request, response, authentication) -> {
 
                     var roles = authentication.getAuthorities();
@@ -72,12 +93,14 @@ public class SecurityConfig {
                         response.sendRedirect("/espace-etudiant");
 
                     } else {
+
                         response.sendRedirect("/login?error");
                     }
                 })
                 .permitAll()
             )
 
+            // Déconnexion SSR
             .logout(logout -> logout
                 .logoutUrl("/logout")
                 .logoutSuccessUrl("/login?logout")

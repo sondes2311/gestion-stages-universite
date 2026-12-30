@@ -1,6 +1,24 @@
+
+# Build Maven
 target/
+
+# Git
 .git/
+
+# IDE
 .idea/
 .vscode/
 *.iml
+.classpath
+.project
+.settings/
+
+# Logs
 *.log
+
+# Frontend : inutile pour construire le backend
+frontend/
+
+# Fichiers locaux
+.env
+.DS_Store

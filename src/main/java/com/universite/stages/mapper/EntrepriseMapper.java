@@ -3,8 +3,8 @@ package com.universite.stages.mapper;
 import org.springframework.stereotype.Component;
 
 import com.universite.stages.data.entity.Entreprise;
-import com.universite.stages.dto.EntrepriseDTO;
-import com.universite.stages.dto.EntrepriseRequestDTO;
+import com.universite.stages.presentation.dto.EntrepriseDTO;
+import com.universite.stages.presentation.dto.EntrepriseRequestDTO;
 
 @Component
 public class EntrepriseMapper {

@@ -1,0 +1,165 @@
+<mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1200" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <!-- TITLE -->
+    <mxCell id="title" value="Diagramme de Classes — DTOs, Mappers &amp; Repositories" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontStyle=1;fontColor=#1A1A2E;" vertex="1" parent="1">
+      <mxGeometry x="300" y="15" width="1300" height="40" as="geometry" />
+    </mxCell>
+
+    <!-- SECTION LABELS -->
+    <mxCell id="lbl_dto"    value="&lt;b&gt;dto  (Data Transfer Objects)&lt;/b&gt;" style="text;html=1;strokeColor=#c62828;fillColor=#FFEBEE;align=left;verticalAlign=middle;fontSize=13;rounded=1;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="40"   y="65" width="560" height="30" as="geometry" /></mxCell>
+    <mxCell id="lbl_mapper" value="&lt;b&gt;mapper&lt;/b&gt;" style="text;html=1;strokeColor=#7B1FA2;fillColor=#F3E5F5;align=left;verticalAlign=middle;fontSize=13;rounded=1;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="620"  y="65" width="200" height="30" as="geometry" /></mxCell>
+    <mxCell id="lbl_repo"   value="&lt;b&gt;data.repository  (Spring Data JPA)&lt;/b&gt;" style="text;html=1;strokeColor=#F57F17;fillColor=#FFF8E1;align=left;verticalAlign=middle;fontSize=13;rounded=1;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="840"  y="65" width="460" height="30" as="geometry" /></mxCell>
+
+    <!-- ══════════════════════════════════════ -->
+    <!--  AUTH DTOs                             -->
+    <!-- ══════════════════════════════════════ -->
+    <mxCell id="dto_login_hdr"  value="«DTO» LoginRequestDTO"      style="text;html=1;strokeColor=#c62828;fillColor=#c62828;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="40"  y="110" width="260" height="32" as="geometry" /></mxCell>
+    <mxCell id="dto_login_body" value="- email : String  «@NotBlank @Email»&#xa;- password : String  «@NotBlank»"    style="text;html=1;strokeColor=#c62828;fillColor=#FFEBEE;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="40"  y="142" width="260" height="38" as="geometry" /></mxCell>
+
+    <mxCell id="dto_jwt_hdr"    value="«DTO» JwtResponseDTO"       style="text;html=1;strokeColor=#c62828;fillColor=#c62828;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="320" y="110" width="260" height="32" as="geometry" /></mxCell>
+    <mxCell id="dto_jwt_body"   value="- accessToken : String&#xa;- tokenType : String&#xa;- expiresIn : long&#xa;- utilisateur : UtilisateurConnecteDTO" style="text;html=1;strokeColor=#c62828;fillColor=#FFEBEE;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="320" y="142" width="260" height="68" as="geometry" /></mxCell>
+
+    <mxCell id="dto_user_hdr"   value="«DTO» UtilisateurConnecteDTO" style="text;html=1;strokeColor=#c62828;fillColor=#c62828;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="40"  y="200" width="260" height="32" as="geometry" /></mxCell>
+    <mxCell id="dto_user_body"  value="- id : Long&#xa;- nom / prenom / email : String&#xa;- role : Role" style="text;html=1;strokeColor=#c62828;fillColor=#FFEBEE;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="40"  y="232" width="260" height="52" as="geometry" /></mxCell>
+
+    <!-- ══════════════════════════════════════ -->
+    <!--  STAGE DTOs                            -->
+    <!-- ══════════════════════════════════════ -->
+    <mxCell id="dto_stage_hdr"   value="«DTO» StageDTO"           style="text;html=1;strokeColor=#c62828;fillColor=#c62828;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="40"  y="305" width="260" height="32" as="geometry" /></mxCell>
+    <mxCell id="dto_stage_body"  value="- id : Long&#xa;- sujet : String&#xa;- dateDebut / dateFin : LocalDate&#xa;- statut : StatutStage&#xa;- pourcentageAvancement : int&#xa;- etudiant : EtudiantDTO&#xa;- entreprise : EntrepriseDTO" style="text;html=1;strokeColor=#c62828;fillColor=#FFEBEE;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="40"  y="337" width="260" height="118" as="geometry" /></mxCell>
+
+    <mxCell id="dto_stagereq_hdr"  value="«DTO» StageRequestDTO"  style="text;html=1;strokeColor=#c62828;fillColor=#c62828;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="320" y="305" width="260" height="32" as="geometry" /></mxCell>
+    <mxCell id="dto_stagereq_body" value="- sujet : String «@NotBlank»&#xa;- dateDebut : LocalDate «@NotNull»&#xa;- dateFin   : LocalDate «@NotNull»&#xa;- etudiantId  : Long «@NotNull»&#xa;- entrepriseId : Long «@NotNull»" style="text;html=1;strokeColor=#c62828;fillColor=#FFEBEE;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="320" y="337" width="260" height="85" as="geometry" /></mxCell>
+
+    <mxCell id="dto_avance_hdr"  value="«DTO» AvancementRequestDTO" style="text;html=1;strokeColor=#c62828;fillColor=#c62828;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="40"  y="470" width="260" height="32" as="geometry" /></mxCell>
+    <mxCell id="dto_avance_body" value="- pourcentage : int «@Min(0) @Max(100)»" style="text;html=1;strokeColor=#c62828;fillColor=#FFEBEE;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="40"  y="502" width="260" height="25" as="geometry" /></mxCell>
+
+    <!-- ══════════════════════════════════════ -->
+    <!--  USER DTOs                             -->
+    <!-- ══════════════════════════════════════ -->
+    <mxCell id="dto_etu_hdr"      value="«DTO» EtudiantDTO"          style="text;html=1;strokeColor=#c62828;fillColor=#c62828;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="40"  y="550" width="260" height="32" as="geometry" /></mxCell>
+    <mxCell id="dto_etu_body"     value="- id / nom / prenom / email&#xa;- numeroEtudiant / filiere&#xa;- encadrant : EnseignantDTO" style="text;html=1;strokeColor=#c62828;fillColor=#FFEBEE;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="40"  y="582" width="260" height="52" as="geometry" /></mxCell>
+    <mxCell id="dto_etureq_hdr"   value="«DTO» EtudiantRequestDTO"   style="text;html=1;strokeColor=#c62828;fillColor=#c62828;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="320" y="550" width="260" height="32" as="geometry" /></mxCell>
+    <mxCell id="dto_etureq_body"  value="- nom / prenom : String «@NotBlank»&#xa;- email : String «@Email»&#xa;- motDePasse «@NotBlank»&#xa;- numeroEtudiant / filiere" style="text;html=1;strokeColor=#c62828;fillColor=#FFEBEE;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="320" y="582" width="260" height="68" as="geometry" /></mxCell>
+
+    <mxCell id="dto_ens_hdr"      value="«DTO» EnseignantDTO"         style="text;html=1;strokeColor=#c62828;fillColor=#c62828;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="40"  y="655" width="260" height="32" as="geometry" /></mxCell>
+    <mxCell id="dto_ens_body"     value="- id / nom / prenom / email&#xa;- departement : String" style="text;html=1;strokeColor=#c62828;fillColor=#FFEBEE;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="40"  y="687" width="260" height="38" as="geometry" /></mxCell>
+    <mxCell id="dto_ensreq_hdr"   value="«DTO» EnseignantRequestDTO"  style="text;html=1;strokeColor=#c62828;fillColor=#c62828;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="320" y="655" width="260" height="32" as="geometry" /></mxCell>
+    <mxCell id="dto_ensreq_body"  value="- nom / prenom «@NotBlank»&#xa;- email «@Email»  - motDePasse «@NotBlank»&#xa;- departement : String" style="text;html=1;strokeColor=#c62828;fillColor=#FFEBEE;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="320" y="687" width="260" height="52" as="geometry" /></mxCell>
+
+    <mxCell id="dto_affectation_hdr"  value="«DTO» AffectationRequestDTO" style="text;html=1;strokeColor=#c62828;fillColor=#c62828;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="40"  y="745" width="260" height="32" as="geometry" /></mxCell>
+    <mxCell id="dto_affectation_body" value="- etudiantId : Long  «@NotNull»&#xa;- enseignantId : Long  «@NotNull»" style="text;html=1;strokeColor=#c62828;fillColor=#FFEBEE;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="40"  y="777" width="260" height="38" as="geometry" /></mxCell>
+
+    <!-- ══════════════════════════════════════ -->
+    <!--  OTHER DTOs                            -->
+    <!-- ══════════════════════════════════════ -->
+    <mxCell id="dto_entr_hdr"    value="«DTO» EntrepriseDTO / EntrepriseRequestDTO" style="text;html=1;strokeColor=#c62828;fillColor=#c62828;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="320" y="745" width="260" height="32" as="geometry" /></mxCell>
+    <mxCell id="dto_entr_body"   value="- id / nom / adresse / secteur / image" style="text;html=1;strokeColor=#c62828;fillColor=#FFEBEE;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="320" y="777" width="260" height="25" as="geometry" /></mxCell>
+
+    <mxCell id="dto_obs_hdr"     value="«DTO» ObservationDTO / ObservationRequestDTO" style="text;html=1;strokeColor=#c62828;fillColor=#c62828;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="40"  y="830" width="260" height="32" as="geometry" /></mxCell>
+    <mxCell id="dto_obs_body"    value="DTO: id / contenu / date&#xa;RequestDTO: contenu «@NotBlank»" style="text;html=1;strokeColor=#c62828;fillColor=#FFEBEE;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="40"  y="862" width="260" height="38" as="geometry" /></mxCell>
+
+    <mxCell id="dto_reu_hdr"     value="«DTO» ReunionDTO / ReunionRequestDTO" style="text;html=1;strokeColor=#c62828;fillColor=#c62828;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="320" y="830" width="260" height="32" as="geometry" /></mxCell>
+    <mxCell id="dto_reu_body"    value="DTO: id / titre / dateHeure&#xa;RequestDTO: titre «@NotBlank» / dateHeure «@NotNull»" style="text;html=1;strokeColor=#c62828;fillColor=#FFEBEE;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="320" y="862" width="260" height="38" as="geometry" /></mxCell>
+
+    <mxCell id="dto_liv_hdr"     value="«DTO» LivrableDTO / LivrableRequestDTO" style="text;html=1;strokeColor=#c62828;fillColor=#c62828;align=center;verticalAlign=middle;fontStyle=1;fontSize=11;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="40"  y="915" width="260" height="32" as="geometry" /></mxCell>
+    <mxCell id="dto_liv_body"    value="DTO: id / nom / type / lienUrl / dateDepot&#xa;RequestDTO: nom «@NotBlank» / type / lienUrl «@NotBlank»" style="text;html=1;strokeColor=#c62828;fillColor=#FFEBEE;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="40"  y="947" width="260" height="38" as="geometry" /></mxCell>
+
+    <mxCell id="dto_notif_hdr"   value="«DTO» NotificationDTO" style="text;html=1;strokeColor=#c62828;fillColor=#c62828;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="320" y="915" width="260" height="32" as="geometry" /></mxCell>
+    <mxCell id="dto_notif_body"  value="- id / titre / message&#xa;- type : TypeNotification&#xa;- dateCreation : LocalDateTime&#xa;- lue : boolean  - lien : String" style="text;html=1;strokeColor=#c62828;fillColor=#FFEBEE;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="320" y="947" width="260" height="68" as="geometry" /></mxCell>
+
+    <mxCell id="dto_dash_hdr"    value="«DTO» DashboardDTO" style="text;html=1;strokeColor=#c62828;fillColor=#c62828;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="40"  y="1000" width="260" height="32" as="geometry" /></mxCell>
+    <mxCell id="dto_dash_body"   value="- totalEtudiants / totalEnseignants&#xa;- totalEntreprises / totalStages&#xa;- stagesEnCours / stagesValides / stagesAbandonnes" style="text;html=1;strokeColor=#c62828;fillColor=#FFEBEE;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="40"  y="1032" width="260" height="52" as="geometry" /></mxCell>
+
+    <!-- ══════════════════════════════════════ -->
+    <!--  MAPPERS                               -->
+    <!-- ══════════════════════════════════════ -->
+    <mxCell id="map_stage_hdr"   value="«Component» StageMapper"        style="text;html=1;strokeColor=#7B1FA2;fillColor=#7B1FA2;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="620" y="110" width="200" height="32" as="geometry" /></mxCell>
+    <mxCell id="map_stage_body"  value="+ toDTO(stage) : StageDTO&#xa;+ toEntity(req, etu, entr) : Stage&#xa;+ updateEntity(stage, req, ...) : void" style="text;html=1;strokeColor=#7B1FA2;fillColor=#F3E5F5;align=left;verticalAlign=top;fontSize=10;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="620" y="142" width="200" height="52" as="geometry" /></mxCell>
+
+    <mxCell id="map_etu_hdr"     value="«Component» EtudiantMapper"     style="text;html=1;strokeColor=#7B1FA2;fillColor=#7B1FA2;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="620" y="210" width="200" height="32" as="geometry" /></mxCell>
+    <mxCell id="map_etu_body"    value="+ toDTO(e) : EtudiantDTO&#xa;+ toEntity(req) : Etudiant&#xa;+ updateEntity(e, req) : void" style="text;html=1;strokeColor=#7B1FA2;fillColor=#F3E5F5;align=left;verticalAlign=top;fontSize=10;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="620" y="242" width="200" height="45" as="geometry" /></mxCell>
+
+    <mxCell id="map_ens_hdr"     value="«Component» EnseignantMapper"   style="text;html=1;strokeColor=#7B1FA2;fillColor=#7B1FA2;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="620" y="305" width="200" height="32" as="geometry" /></mxCell>
+    <mxCell id="map_ens_body"    value="+ toDTO(e) : EnseignantDTO&#xa;+ toEntity(req) : Enseignant&#xa;+ updateEntity(e, req) : void" style="text;html=1;strokeColor=#7B1FA2;fillColor=#F3E5F5;align=left;verticalAlign=top;fontSize=10;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="620" y="337" width="200" height="45" as="geometry" /></mxCell>
+
+    <mxCell id="map_entr_hdr"    value="«Component» EntrepriseMapper"   style="text;html=1;strokeColor=#7B1FA2;fillColor=#7B1FA2;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="620" y="400" width="200" height="32" as="geometry" /></mxCell>
+    <mxCell id="map_entr_body"   value="+ toDTO(e) : EntrepriseDTO&#xa;+ toEntity(req) : Entreprise&#xa;+ updateEntity(e, req) : void" style="text;html=1;strokeColor=#7B1FA2;fillColor=#F3E5F5;align=left;verticalAlign=top;fontSize=10;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="620" y="432" width="200" height="45" as="geometry" /></mxCell>
+
+    <mxCell id="map_obs_hdr"     value="«Component» ObservationMapper"  style="text;html=1;strokeColor=#7B1FA2;fillColor=#7B1FA2;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="620" y="495" width="200" height="32" as="geometry" /></mxCell>
+    <mxCell id="map_obs_body"    value="+ toDTO(o) : ObservationDTO&#xa;+ toEntity(req) : Observation" style="text;html=1;strokeColor=#7B1FA2;fillColor=#F3E5F5;align=left;verticalAlign=top;fontSize=10;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="620" y="527" width="200" height="38" as="geometry" /></mxCell>
+
+    <mxCell id="map_reu_hdr"     value="«Component» ReunionMapper"      style="text;html=1;strokeColor=#7B1FA2;fillColor=#7B1FA2;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="620" y="580" width="200" height="32" as="geometry" /></mxCell>
+    <mxCell id="map_reu_body"    value="+ toDTO(r) : ReunionDTO&#xa;+ toEntity(req) : Reunion" style="text;html=1;strokeColor=#7B1FA2;fillColor=#F3E5F5;align=left;verticalAlign=top;fontSize=10;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="620" y="612" width="200" height="38" as="geometry" /></mxCell>
+
+    <mxCell id="map_liv_hdr"     value="«Component» LivrableMapper"     style="text;html=1;strokeColor=#7B1FA2;fillColor=#7B1FA2;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="620" y="665" width="200" height="32" as="geometry" /></mxCell>
+    <mxCell id="map_liv_body"    value="+ toDTO(l) : LivrableDTO&#xa;+ toEntity(req) : Livrable" style="text;html=1;strokeColor=#7B1FA2;fillColor=#F3E5F5;align=left;verticalAlign=top;fontSize=10;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="620" y="697" width="200" height="38" as="geometry" /></mxCell>
+
+    <mxCell id="map_notif_hdr"   value="«Component» NotificationMapper" style="text;html=1;strokeColor=#7B1FA2;fillColor=#7B1FA2;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="620" y="750" width="200" height="32" as="geometry" /></mxCell>
+    <mxCell id="map_notif_body"  value="+ toDTO(n) : NotificationDTO" style="text;html=1;strokeColor=#7B1FA2;fillColor=#F3E5F5;align=left;verticalAlign=top;fontSize=10;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="620" y="782" width="200" height="25" as="geometry" /></mxCell>
+
+    <!-- ══════════════════════════════════════ -->
+    <!--  JPAREPOSITORY (spring external ref)   -->
+    <!-- ══════════════════════════════════════ -->
+    <mxCell id="jpa_hdr"  value="«interface» JpaRepository&lt;T, ID&gt;&#xa;(Spring Data JPA)" style="text;html=1;strokeColor=#F57F17;fillColor=#F57F17;align=center;verticalAlign=middle;fontStyle=3;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="840" y="110" width="300" height="45" as="geometry" /></mxCell>
+    <mxCell id="jpa_body" value="+ findAll() : List&lt;T&gt;&#xa;+ findById(id : ID) : Optional&lt;T&gt;&#xa;+ save(entity : T) : T&#xa;+ deleteById(id : ID) : void&#xa;+ count() : long" style="text;html=1;strokeColor=#F57F17;fillColor=#FFF8E1;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="840" y="155" width="300" height="85" as="geometry" /></mxCell>
+
+    <!-- ══════════════════════════════════════ -->
+    <!--  REPOSITORIES                          -->
+    <!-- ══════════════════════════════════════ -->
+    <mxCell id="repo_util_hdr"  value="«Repository» UtilisateurRepository"  style="text;html=1;strokeColor=#E65100;fillColor=#E65100;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="840"  y="265" width="300" height="32" as="geometry" /></mxCell>
+    <mxCell id="repo_util_body" value="JpaRepository&lt;Utilisateur, Long&gt;&#xa;+ findByEmail(email) : Optional&lt;Utilisateur&gt;" style="text;html=1;strokeColor=#E65100;fillColor=#FFF3E0;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="840"  y="297" width="300" height="38" as="geometry" /></mxCell>
+
+    <mxCell id="repo_etu_hdr"   value="«Repository» EtudiantRepository"      style="text;html=1;strokeColor=#E65100;fillColor=#E65100;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="840"  y="350" width="300" height="32" as="geometry" /></mxCell>
+    <mxCell id="repo_etu_body"  value="JpaRepository&lt;Etudiant, Long&gt;&#xa;+ findByEmail(email) : Optional&lt;Etudiant&gt;&#xa;+ findByEncadrant(ens) : List&lt;Etudiant&gt;&#xa;+ countByEncadrantIsNotNull() : long" style="text;html=1;strokeColor=#E65100;fillColor=#FFF3E0;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="840"  y="382" width="300" height="68" as="geometry" /></mxCell>
+
+    <mxCell id="repo_ens_hdr"   value="«Repository» EnseignantRepository"    style="text;html=1;strokeColor=#E65100;fillColor=#E65100;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="840"  y="465" width="300" height="32" as="geometry" /></mxCell>
+    <mxCell id="repo_ens_body"  value="JpaRepository&lt;Enseignant, Long&gt;&#xa;+ findByEmail(email) : Optional&lt;Enseignant&gt;" style="text;html=1;strokeColor=#E65100;fillColor=#FFF3E0;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="840"  y="497" width="300" height="38" as="geometry" /></mxCell>
+
+    <mxCell id="repo_entr_hdr"  value="«Repository» EntrepriseRepository"    style="text;html=1;strokeColor=#E65100;fillColor=#E65100;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="840"  y="550" width="300" height="32" as="geometry" /></mxCell>
+    <mxCell id="repo_entr_body" value="JpaRepository&lt;Entreprise, Long&gt;&#xa;+ findByNomContainingIgnoreCase(nom)" style="text;html=1;strokeColor=#E65100;fillColor=#FFF3E0;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="840"  y="582" width="300" height="38" as="geometry" /></mxCell>
+
+    <mxCell id="repo_stage_hdr" value="«Repository» StageRepository"          style="text;html=1;strokeColor=#E65100;fillColor=#E65100;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="840"  y="635" width="300" height="32" as="geometry" /></mxCell>
+    <mxCell id="repo_stage_body" value="JpaRepository&lt;Stage, Long&gt;&#xa;+ findByEtudiant(etudiant) : Optional&lt;Stage&gt;&#xa;+ findByEtudiantEncadrant(enc) : List&lt;Stage&gt;&#xa;+ countByStatut(statut) : long" style="text;html=1;strokeColor=#E65100;fillColor=#FFF3E0;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="840"  y="667" width="300" height="68" as="geometry" /></mxCell>
+
+    <mxCell id="repo_obs_hdr"   value="«Repository» ObservationRepository"    style="text;html=1;strokeColor=#E65100;fillColor=#E65100;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="1160" y="265" width="300" height="32" as="geometry" /></mxCell>
+    <mxCell id="repo_obs_body"  value="JpaRepository&lt;Observation, Long&gt;&#xa;+ findByStageId(stageId) : List&lt;Observation&gt;" style="text;html=1;strokeColor=#E65100;fillColor=#FFF3E0;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="1160" y="297" width="300" height="38" as="geometry" /></mxCell>
+
+    <mxCell id="repo_reu_hdr"   value="«Repository» ReunionRepository"         style="text;html=1;strokeColor=#E65100;fillColor=#E65100;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="1160" y="350" width="300" height="32" as="geometry" /></mxCell>
+    <mxCell id="repo_reu_body"  value="JpaRepository&lt;Reunion, Long&gt;&#xa;+ findByStageId(stageId) : List&lt;Reunion&gt;&#xa;+ findByStageIdOrderByDateHeureAsc(stageId)" style="text;html=1;strokeColor=#E65100;fillColor=#FFF3E0;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="1160" y="382" width="300" height="52" as="geometry" /></mxCell>
+
+    <mxCell id="repo_liv_hdr"   value="«Repository» LivrableRepository"        style="text;html=1;strokeColor=#E65100;fillColor=#E65100;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="1160" y="450" width="300" height="32" as="geometry" /></mxCell>
+    <mxCell id="repo_liv_body"  value="JpaRepository&lt;Livrable, Long&gt;&#xa;+ findByStageId(stageId) : List&lt;Livrable&gt;" style="text;html=1;strokeColor=#E65100;fillColor=#FFF3E0;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="1160" y="482" width="300" height="38" as="geometry" /></mxCell>
+
+    <mxCell id="repo_notif_hdr" value="«Repository» NotificationRepository"    style="text;html=1;strokeColor=#E65100;fillColor=#E65100;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="1160" y="535" width="300" height="32" as="geometry" /></mxCell>
+    <mxCell id="repo_notif_body" value="JpaRepository&lt;Notification, Long&gt;&#xa;+ findByDestinataireIdOrderByDateCreationDesc(id)&#xa;+ countByDestinataireIdAndLueFalse(id) : long" style="text;html=1;strokeColor=#E65100;fillColor=#FFF3E0;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="1160" y="567" width="300" height="52" as="geometry" /></mxCell>
+
+    <mxCell id="repo_rt_hdr"    value="«Repository» RefreshTokenRepository"    style="text;html=1;strokeColor=#E65100;fillColor=#E65100;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="1160" y="635" width="300" height="32" as="geometry" /></mxCell>
+    <mxCell id="repo_rt_body"   value="JpaRepository&lt;RefreshToken, Long&gt;&#xa;+ findByToken(token) : Optional&lt;RefreshToken&gt;&#xa;+ deleteByUtilisateur(utilisateur) : void" style="text;html=1;strokeColor=#E65100;fillColor=#FFF3E0;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1"><mxGeometry x="1160" y="667" width="300" height="52" as="geometry" /></mxCell>
+
+    <!-- ══════════════════════════════════════ -->
+    <!--  ARROWS: repos extend JpaRepository    -->
+    <!-- ══════════════════════════════════════ -->
+    <mxCell id="a_jpa_util"  style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;strokeColor=#F57F17;strokeWidth=1.5;dashed=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" source="repo_util_hdr"  target="jpa_hdr" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="a_jpa_etu"   style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;strokeColor=#F57F17;strokeWidth=1.5;entryX=0.3;entryY=1;entryDx=0;entryDy=0;" edge="1" source="repo_etu_hdr"   target="jpa_hdr" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="a_jpa_ens"   style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;strokeColor=#F57F17;strokeWidth=1.5;entryX=0.7;entryY=1;entryDx=0;entryDy=0;" edge="1" source="repo_ens_hdr"   target="jpa_hdr" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="a_jpa_entr"  style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;strokeColor=#F57F17;strokeWidth=1.5;entryX=0.9;entryY=1;entryDx=0;entryDy=0;" edge="1" source="repo_entr_hdr"  target="jpa_hdr" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="a_jpa_obs"   style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;strokeColor=#F57F17;strokeWidth=1.5;" edge="1" source="repo_obs_hdr"   target="jpa_hdr" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="a_jpa_reu"   style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;strokeColor=#F57F17;strokeWidth=1.5;" edge="1" source="repo_reu_hdr"   target="jpa_hdr" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="a_jpa_liv"   style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;strokeColor=#F57F17;strokeWidth=1.5;" edge="1" source="repo_liv_hdr"   target="jpa_hdr" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="a_jpa_notif" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;strokeColor=#F57F17;strokeWidth=1.5;" edge="1" source="repo_notif_hdr" target="jpa_hdr" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="a_jpa_rt"    style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;strokeColor=#F57F17;strokeWidth=1.5;" edge="1" source="repo_rt_hdr"    target="jpa_hdr" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+    <!-- ARROWS: JwtResponse ◆→ UtilisateurConnecteDTO -->
+    <mxCell id="a_jwt_user" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#c62828;strokeWidth=1.5;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="dto_jwt_hdr" target="dto_user_hdr" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="a_jwt_user_lbl" value="contient" style="edgeLabel;html=1;fontSize=10;fontStyle=2;" vertex="1" connectable="0" parent="a_jwt_user"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+    <!-- ARROWS: StageDTO ◆→ EtudiantDTO -->
+    <mxCell id="a_stage_etu" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#c62828;strokeWidth=1.5;dashed=1;" edge="1" source="dto_stage_hdr" target="dto_etu_hdr" parent="1"><mxGeometry relative="1" as="geometry" /></mxCell>
+    <mxCell id="a_stage_etu_lbl" value="contient" style="edgeLabel;html=1;fontSize=10;fontStyle=2;" vertex="1" connectable="0" parent="a_stage_etu"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+  </root>
+</mxGraphModel>

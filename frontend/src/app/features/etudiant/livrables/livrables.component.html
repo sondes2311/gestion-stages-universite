@@ -85,6 +85,11 @@
             <div class="deliverable-info">
 
               <strong>{{ deliverable.nom }}</strong>
+              <strong>{{ deliverable.nom }}</strong>
+
+<span [class]="'badge ' + getTypeClass(deliverable.type)">
+  {{ deliverable.type || 'AUTRE' }}
+</span>
 
               <small>
                 Submitted on
@@ -355,7 +360,23 @@
               placeholder="e.g. Internship report">
 
           </div>
+<div class="mb-3">
+  <label for="type" class="form-label">
+    Deliverable type *
+  </label>
 
+  <select
+    id="type"
+    class="form-select"
+    formControlName="type">
+
+    <option value="PDF">PDF Document</option>
+    <option value="GIT">Git Repository</option>
+    <option value="PREUVE">Proof / Evidence</option>
+    <option value="AUTRE">Other</option>
+
+  </select>
+</div>
           <div class="mb-3">
 
             <label for="lien" class="form-label">

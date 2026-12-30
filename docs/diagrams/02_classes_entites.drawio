@@ -1,0 +1,353 @@
+<mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <!-- TITLE -->
+    <mxCell id="title" value="Diagramme de Classes — Couche Entités (data.entity)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=18;fontStyle=1;fontColor=#1A1A2E;" vertex="1" parent="1">
+      <mxGeometry x="300" y="20" width="1000" height="40" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- ENUMS -->
+    <!-- ═══════════════════════════════════ -->
+
+    <!-- Role enum -->
+    <mxCell id="role_hdr" value="«enumeration»&#xa;Role" style="text;html=1;strokeColor=#F9A825;fillColor=#FFF9E6;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;whiteSpace=wrap;rounded=1;" vertex="1" parent="1">
+      <mxGeometry x="40" y="80" width="160" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="role_body" value="ADMIN&#xa;ENSEIGNANT&#xa;ETUDIANT" style="text;html=1;strokeColor=#F9A825;fillColor=#FFFDE7;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="40" y="120" width="160" height="60" as="geometry" />
+    </mxCell>
+
+    <!-- StatutStage enum -->
+    <mxCell id="statut_hdr" value="«enumeration»&#xa;StatutStage" style="text;html=1;strokeColor=#F9A825;fillColor=#FFF9E6;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;whiteSpace=wrap;rounded=1;" vertex="1" parent="1">
+      <mxGeometry x="230" y="80" width="160" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="statut_body" value="EN_COURS&#xa;TERMINE&#xa;VALIDE&#xa;ABANDONNE" style="text;html=1;strokeColor=#F9A825;fillColor=#FFFDE7;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="230" y="120" width="160" height="75" as="geometry" />
+    </mxCell>
+
+    <!-- TypeNotification enum -->
+    <mxCell id="typenotif_hdr" value="«enumeration»&#xa;TypeNotification" style="text;html=1;strokeColor=#F9A825;fillColor=#FFF9E6;align=center;verticalAlign=middle;fontStyle=1;fontSize=12;whiteSpace=wrap;rounded=1;" vertex="1" parent="1">
+      <mxGeometry x="420" y="80" width="200" height="40" as="geometry" />
+    </mxCell>
+    <mxCell id="typenotif_body" value="INTERNSHIP_CREATED&#xa;TEACHER_ASSIGNED&#xa;STUDENT_ASSIGNED&#xa;PROGRESS_UPDATED&#xa;DELIVERABLE_ADDED&#xa;MEETING_CREATED&#xa;MEETING_DELETED&#xa;OBSERVATION_ADDED&#xa;INTERNSHIP_VALIDATED" style="text;html=1;strokeColor=#F9A825;fillColor=#FFFDE7;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="420" y="120" width="200" height="160" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- UTILISATEUR (abstract base) -->
+    <!-- ═══════════════════════════════════ -->
+
+    <mxCell id="util_hdr" value="«Entity»&#xa;Utilisateur" style="text;html=1;strokeColor=#5B6EAE;fillColor=#5B6EAE;align=center;verticalAlign=middle;fontStyle=1;fontSize=13;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="560" y="80" width="220" height="45" as="geometry" />
+    </mxCell>
+    <mxCell id="util_attrs" value="- id : Long&#xa;- nom : String&#xa;- prenom : String&#xa;- email : String  «unique»&#xa;- motDePasse : String&#xa;- role : Role&#xa;- actif : boolean" style="text;html=1;strokeColor=#5B6EAE;fillColor=#EEF2FF;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="560" y="125" width="220" height="120" as="geometry" />
+    </mxCell>
+    <mxCell id="util_sep" value="" style="line;strokeColor=#5B6EAE;fillColor=none;" vertex="1" parent="1">
+      <mxGeometry x="560" y="245" width="220" height="8" as="geometry" />
+    </mxCell>
+    <mxCell id="util_methods" value="(aucune méthode métier)" style="text;html=1;strokeColor=#5B6EAE;fillColor=#EEF2FF;align=left;verticalAlign=top;fontSize=10;fontStyle=2;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="560" y="253" width="220" height="22" as="geometry" />
+    </mxCell>
+
+    <!-- INHERITANCE  «JOINED» note -->
+    <mxCell id="joined_note" value="Stratégie : JOINED&#xa;@Inheritance(JOINED)" style="text;html=1;strokeColor=#F9A825;fillColor=#FFFDE7;align=center;verticalAlign=middle;fontSize=10;fontStyle=2;rounded=1;" vertex="1" parent="1">
+      <mxGeometry x="800" y="130" width="170" height="40" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- ENSEIGNANT -->
+    <!-- ═══════════════════════════════════ -->
+
+    <mxCell id="ens_hdr" value="«Entity»&#xa;Enseignant" style="text;html=1;strokeColor=#1565C0;fillColor=#1565C0;align=center;verticalAlign=middle;fontStyle=1;fontSize=13;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="380" y="360" width="220" height="45" as="geometry" />
+    </mxCell>
+    <mxCell id="ens_attrs" value="- departement : String&#xa;- etudiantsSuivis : List&lt;Etudiant&gt;" style="text;html=1;strokeColor=#1565C0;fillColor=#E3F2FD;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="380" y="405" width="220" height="45" as="geometry" />
+    </mxCell>
+    <mxCell id="ens_sep" value="" style="line;strokeColor=#1565C0;fillColor=none;" vertex="1" parent="1">
+      <mxGeometry x="380" y="450" width="220" height="8" as="geometry" />
+    </mxCell>
+    <mxCell id="ens_methods" value="(hérite de Utilisateur)" style="text;html=1;strokeColor=#1565C0;fillColor=#E3F2FD;align=left;verticalAlign=top;fontSize=10;fontStyle=2;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="380" y="458" width="220" height="22" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- ETUDIANT -->
+    <!-- ═══════════════════════════════════ -->
+
+    <mxCell id="etu_hdr" value="«Entity»&#xa;Etudiant" style="text;html=1;strokeColor=#1565C0;fillColor=#1565C0;align=center;verticalAlign=middle;fontStyle=1;fontSize=13;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="740" y="360" width="220" height="45" as="geometry" />
+    </mxCell>
+    <mxCell id="etu_attrs" value="- numeroEtudiant : String&#xa;- filiere : String&#xa;- stage : Stage&#xa;- encadrant : Enseignant" style="text;html=1;strokeColor=#1565C0;fillColor=#E3F2FD;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="740" y="405" width="220" height="70" as="geometry" />
+    </mxCell>
+    <mxCell id="etu_sep" value="" style="line;strokeColor=#1565C0;fillColor=none;" vertex="1" parent="1">
+      <mxGeometry x="740" y="475" width="220" height="8" as="geometry" />
+    </mxCell>
+    <mxCell id="etu_methods" value="(hérite de Utilisateur)" style="text;html=1;strokeColor=#1565C0;fillColor=#E3F2FD;align=left;verticalAlign=top;fontSize=10;fontStyle=2;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="740" y="483" width="220" height="22" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- ENTREPRISE -->
+    <!-- ═══════════════════════════════════ -->
+
+    <mxCell id="entr_hdr" value="«Entity»&#xa;Entreprise" style="text;html=1;strokeColor=#388E3C;fillColor=#388E3C;align=center;verticalAlign=middle;fontStyle=1;fontSize=13;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="1100" y="360" width="220" height="45" as="geometry" />
+    </mxCell>
+    <mxCell id="entr_attrs" value="- id : Long&#xa;- nom : String&#xa;- adresse : String&#xa;- secteur : String&#xa;- image : String&#xa;- stages : List&lt;Stage&gt;" style="text;html=1;strokeColor=#388E3C;fillColor=#E8F5E9;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="1100" y="405" width="220" height="100" as="geometry" />
+    </mxCell>
+    <mxCell id="entr_sep" value="" style="line;strokeColor=#388E3C;fillColor=none;" vertex="1" parent="1">
+      <mxGeometry x="1100" y="505" width="220" height="8" as="geometry" />
+    </mxCell>
+    <mxCell id="entr_methods" value=" " style="text;html=1;strokeColor=#388E3C;fillColor=#E8F5E9;align=left;verticalAlign=top;fontSize=10;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="1100" y="513" width="220" height="20" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- STAGE (central entity) -->
+    <!-- ═══════════════════════════════════ -->
+
+    <mxCell id="stage_hdr" value="«Entity»&#xa;Stage" style="text;html=1;strokeColor=#E65100;fillColor=#E65100;align=center;verticalAlign=middle;fontStyle=1;fontSize=13;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="740" y="600" width="260" height="45" as="geometry" />
+    </mxCell>
+    <mxCell id="stage_attrs" value="- id : Long&#xa;- sujet : String&#xa;- dateDebut : LocalDate&#xa;- dateFin : LocalDate&#xa;- statut : StatutStage&#xa;- pourcentageAvancement : int&#xa;- etudiant : Etudiant&#xa;- entreprise : Entreprise&#xa;- observations : List&lt;Observation&gt;&#xa;- reunions : List&lt;Reunion&gt;&#xa;- livrables : List&lt;Livrable&gt;" style="text;html=1;strokeColor=#E65100;fillColor=#FFF3E0;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="740" y="645" width="260" height="195" as="geometry" />
+    </mxCell>
+    <mxCell id="stage_sep" value="" style="line;strokeColor=#E65100;fillColor=none;" vertex="1" parent="1">
+      <mxGeometry x="740" y="840" width="260" height="8" as="geometry" />
+    </mxCell>
+    <mxCell id="stage_methods" value=" " style="text;html=1;strokeColor=#E65100;fillColor=#FFF3E0;align=left;verticalAlign=top;fontSize=10;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="740" y="848" width="260" height="20" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- OBSERVATION -->
+    <!-- ═══════════════════════════════════ -->
+
+    <mxCell id="obs_hdr" value="«Entity»&#xa;Observation" style="text;html=1;strokeColor=#7B1FA2;fillColor=#7B1FA2;align=center;verticalAlign=middle;fontStyle=1;fontSize=13;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="380" y="680" width="200" height="45" as="geometry" />
+    </mxCell>
+    <mxCell id="obs_attrs" value="- id : Long&#xa;- contenu : String&#xa;- date : LocalDate&#xa;- stage : Stage" style="text;html=1;strokeColor=#7B1FA2;fillColor=#F3E5F5;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="380" y="725" width="200" height="75" as="geometry" />
+    </mxCell>
+    <mxCell id="obs_sep" value="" style="line;strokeColor=#7B1FA2;fillColor=none;" vertex="1" parent="1">
+      <mxGeometry x="380" y="800" width="200" height="8" as="geometry" />
+    </mxCell>
+    <mxCell id="obs_methods" value=" " style="text;html=1;strokeColor=#7B1FA2;fillColor=#F3E5F5;align=left;verticalAlign=top;fontSize=10;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="380" y="808" width="200" height="20" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- REUNION -->
+    <!-- ═══════════════════════════════════ -->
+
+    <mxCell id="reu_hdr" value="«Entity»&#xa;Reunion" style="text;html=1;strokeColor=#7B1FA2;fillColor=#7B1FA2;align=center;verticalAlign=middle;fontStyle=1;fontSize=13;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="1100" y="680" width="200" height="45" as="geometry" />
+    </mxCell>
+    <mxCell id="reu_attrs" value="- id : Long&#xa;- titre : String&#xa;- dateHeure : LocalDateTime&#xa;- stage : Stage" style="text;html=1;strokeColor=#7B1FA2;fillColor=#F3E5F5;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="1100" y="725" width="200" height="75" as="geometry" />
+    </mxCell>
+    <mxCell id="reu_sep" value="" style="line;strokeColor=#7B1FA2;fillColor=none;" vertex="1" parent="1">
+      <mxGeometry x="1100" y="800" width="200" height="8" as="geometry" />
+    </mxCell>
+    <mxCell id="reu_methods" value=" " style="text;html=1;strokeColor=#7B1FA2;fillColor=#F3E5F5;align=left;verticalAlign=top;fontSize=10;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="1100" y="808" width="200" height="20" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- LIVRABLE -->
+    <!-- ═══════════════════════════════════ -->
+
+    <mxCell id="liv_hdr" value="«Entity»&#xa;Livrable" style="text;html=1;strokeColor=#7B1FA2;fillColor=#7B1FA2;align=center;verticalAlign=middle;fontStyle=1;fontSize=13;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="740" y="930" width="260" height="45" as="geometry" />
+    </mxCell>
+    <mxCell id="liv_attrs" value="- id : Long&#xa;- nom : String&#xa;- type : String&#xa;- lienUrl : String&#xa;- dateDepot : LocalDate&#xa;- stage : Stage" style="text;html=1;strokeColor=#7B1FA2;fillColor=#F3E5F5;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="740" y="975" width="260" height="105" as="geometry" />
+    </mxCell>
+    <mxCell id="liv_sep" value="" style="line;strokeColor=#7B1FA2;fillColor=none;" vertex="1" parent="1">
+      <mxGeometry x="740" y="1080" width="260" height="8" as="geometry" />
+    </mxCell>
+    <mxCell id="liv_methods" value=" " style="text;html=1;strokeColor=#7B1FA2;fillColor=#F3E5F5;align=left;verticalAlign=top;fontSize=10;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="740" y="1088" width="260" height="20" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- NOTIFICATION -->
+    <!-- ═══════════════════════════════════ -->
+
+    <mxCell id="notif_hdr" value="«Entity»&#xa;Notification" style="text;html=1;strokeColor=#c62828;fillColor=#c62828;align=center;verticalAlign=middle;fontStyle=1;fontSize=13;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="1370" y="360" width="230" height="45" as="geometry" />
+    </mxCell>
+    <mxCell id="notif_attrs" value="- id : Long&#xa;- titre : String&#xa;- message : String&#xa;- type : TypeNotification&#xa;- dateCreation : LocalDateTime&#xa;- lue : boolean&#xa;- lien : String&#xa;- destinataire : Utilisateur" style="text;html=1;strokeColor=#c62828;fillColor=#FFEBEE;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="1370" y="405" width="230" height="145" as="geometry" />
+    </mxCell>
+    <mxCell id="notif_sep" value="" style="line;strokeColor=#c62828;fillColor=none;" vertex="1" parent="1">
+      <mxGeometry x="1370" y="550" width="230" height="8" as="geometry" />
+    </mxCell>
+    <mxCell id="notif_methods" value="+ initializeCreationDate() : void" style="text;html=1;strokeColor=#c62828;fillColor=#FFEBEE;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="1370" y="558" width="230" height="22" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- REFRESH TOKEN -->
+    <!-- ═══════════════════════════════════ -->
+
+    <mxCell id="rt_hdr" value="«Entity»&#xa;RefreshToken" style="text;html=1;strokeColor=#616161;fillColor=#616161;align=center;verticalAlign=middle;fontStyle=1;fontSize=13;fontColor=#FFFFFF;whiteSpace=wrap;" vertex="1" parent="1">
+      <mxGeometry x="1370" y="680" width="230" height="45" as="geometry" />
+    </mxCell>
+    <mxCell id="rt_attrs" value="- id : Long&#xa;- token : String&#xa;- utilisateur : Utilisateur&#xa;- expiresAt : LocalDateTime" style="text;html=1;strokeColor=#616161;fillColor=#F5F5F5;align=left;verticalAlign=top;fontSize=11;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="1370" y="725" width="230" height="75" as="geometry" />
+    </mxCell>
+    <mxCell id="rt_sep" value="" style="line;strokeColor=#616161;fillColor=none;" vertex="1" parent="1">
+      <mxGeometry x="1370" y="800" width="230" height="8" as="geometry" />
+    </mxCell>
+    <mxCell id="rt_methods" value=" " style="text;html=1;strokeColor=#616161;fillColor=#F5F5F5;align=left;verticalAlign=top;fontSize=10;whiteSpace=wrap;spacingLeft=8;" vertex="1" parent="1">
+      <mxGeometry x="1370" y="808" width="230" height="20" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- INHERITANCE ARROWS (JOINED) -->
+    <!-- ═══════════════════════════════════ -->
+
+    <!-- Utilisateur ◁─── Enseignant -->
+    <mxCell id="inh_ens" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;strokeColor=#1565C0;strokeWidth=2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" edge="1" source="ens_hdr" target="util_hdr" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="inh_ens_lbl" value="extends&#xa;«JOINED»" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=10;fontStyle=2;" vertex="1" connectable="0" parent="inh_ens">
+      <mxGeometry x="-0.2" relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Utilisateur ◁─── Etudiant -->
+    <mxCell id="inh_etu" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=0;strokeColor=#1565C0;strokeWidth=2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" source="etu_hdr" target="util_hdr" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="inh_etu_lbl" value="extends&#xa;«JOINED»" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=10;fontStyle=2;" vertex="1" connectable="0" parent="inh_etu">
+      <mxGeometry x="0.2" relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- ASSOCIATION ARROWS -->
+    <!-- ═══════════════════════════════════ -->
+
+    <!-- Utilisateur --> Role -->
+    <mxCell id="arr_role" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#F9A825;strokeWidth=1.5;dashed=1;" edge="1" source="util_attrs" target="role_body" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="arr_role_lbl" value="role" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=10;" vertex="1" connectable="0" parent="arr_role">
+      <mxGeometry x="-0.1" relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Stage --> StatutStage -->
+    <mxCell id="arr_statut" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#F9A825;strokeWidth=1.5;dashed=1;" edge="1" source="stage_attrs" target="statut_body" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="arr_statut_lbl" value="statut" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=10;" vertex="1" connectable="0" parent="arr_statut">
+      <mxGeometry x="-0.1" relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Notification --> TypeNotification -->
+    <mxCell id="arr_typenotif" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#F9A825;strokeWidth=1.5;dashed=1;" edge="1" source="notif_attrs" target="typenotif_body" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="arr_typenotif_lbl" value="type" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=10;" vertex="1" connectable="0" parent="arr_typenotif">
+      <mxGeometry x="-0.1" relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Stage @OneToOne --> Etudiant -->
+    <mxCell id="arr_stage_etu" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;strokeColor=#E65100;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmandOne;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" edge="1" source="stage_hdr" target="etu_hdr" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="arr_stage_etu_lbl" value="etudiant&#xa;«OneToOne, unique»" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=10;fontColor=#E65100;" vertex="1" connectable="0" parent="arr_stage_etu">
+      <mxGeometry x="0.3" relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Stage @ManyToOne --> Entreprise -->
+    <mxCell id="arr_stage_entr" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#388E3C;strokeWidth=2;startArrow=ERmany;startFill=0;endArrow=ERmandOne;endFill=0;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="stage_hdr" target="entr_hdr" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="arr_stage_entr_lbl" value="entreprise&#xa;«ManyToOne»" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=10;fontColor=#388E3C;" vertex="1" connectable="0" parent="arr_stage_entr">
+      <mxGeometry x="-0.1" relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Stage @OneToMany --> Observation -->
+    <mxCell id="arr_stage_obs" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#7B1FA2;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;exitX=0;exitY=0.4;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="stage_hdr" target="obs_hdr" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="700" y="624" />
+          <mxPoint x="700" y="703" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="arr_stage_obs_lbl" value="observations&#xa;«OneToMany, cascade»" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=10;fontColor=#7B1FA2;" vertex="1" connectable="0" parent="arr_stage_obs">
+      <mxGeometry x="-0.1" relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Stage @OneToMany --> Reunion -->
+    <mxCell id="arr_stage_reu" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#7B1FA2;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="stage_hdr" target="reu_hdr" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1040" y="624" />
+          <mxPoint x="1040" y="703" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="arr_stage_reu_lbl" value="reunions&#xa;«OneToMany, cascade»" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=10;fontColor=#7B1FA2;" vertex="1" connectable="0" parent="arr_stage_reu">
+      <mxGeometry x="-0.1" relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Stage @OneToMany --> Livrable -->
+    <mxCell id="arr_stage_liv" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#7B1FA2;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="stage_hdr" target="liv_hdr" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="arr_stage_liv_lbl" value="livrables&#xa;«OneToMany, cascade»" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=10;fontColor=#7B1FA2;" vertex="1" connectable="0" parent="arr_stage_liv">
+      <mxGeometry x="0.2" relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Etudiant @ManyToOne --> Enseignant -->
+    <mxCell id="arr_etu_ens" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#1565C0;strokeWidth=2;startArrow=ERmany;startFill=0;endArrow=ERzeroToOne;endFill=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="etu_hdr" target="ens_hdr" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="720" y="383" />
+          <mxPoint x="650" y="383" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="arr_etu_ens_lbl" value="encadrant&#xa;«ManyToOne»" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=10;fontColor=#1565C0;" vertex="1" connectable="0" parent="arr_etu_ens">
+      <mxGeometry x="-0.1" relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Notification @ManyToOne --> Utilisateur -->
+    <mxCell id="arr_notif_util" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#c62828;strokeWidth=2;startArrow=ERmany;startFill=0;endArrow=ERmandOne;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="notif_hdr" target="util_hdr" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1485" y="150" />
+          <mxPoint x="800" y="150" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="arr_notif_util_lbl" value="destinataire&#xa;«ManyToOne»" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=10;fontColor=#c62828;" vertex="1" connectable="0" parent="arr_notif_util">
+      <mxGeometry x="-0.1" relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- RefreshToken @ManyToOne --> Utilisateur -->
+    <mxCell id="arr_rt_util" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#616161;strokeWidth=1.5;startArrow=ERmany;startFill=0;endArrow=ERmandOne;endFill=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.8;entryDx=0;entryDy=0;" edge="1" source="rt_hdr" target="util_hdr" parent="1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1340" y="703" />
+          <mxPoint x="1340" y="230" />
+          <mxPoint x="800" y="230" />
+        </Array>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="arr_rt_util_lbl" value="utilisateur&#xa;«ManyToOne»" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fontSize=10;fontColor=#616161;" vertex="1" connectable="0" parent="arr_rt_util">
+      <mxGeometry x="-0.1" relative="1" as="geometry" />
+    </mxCell>
+
+  </root>
+</mxGraphModel>

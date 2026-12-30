@@ -66,9 +66,18 @@ body {
     box-shadow: 0 3px 16px rgba(23,35,58,.06);
 }
 
+.university-nav .container {
+    flex-wrap: nowrap;
+}
+
+.university-nav .navbar-collapse {
+    flex-grow: 1;
+}
+
 .university-nav .navbar-brand {
     color: var(--primary-blue);
     font-weight: 800;
+    flex-shrink: 0;
 }
 
 .nav-brand-mark {
@@ -95,6 +104,39 @@ body {
 .university-nav .nav-link:focus {
     color: var(--primary-blue);
     border-bottom-color: var(--primary-gold);
+}
+
+.navbar-account {
+    flex-shrink: 0;
+    margin-left: 1rem;
+    color: var(--ink);
+}
+
+.navbar-account__identity {
+    color: var(--ink);
+}
+
+.navbar-account form {
+    margin: 0;
+}
+
+.navbar-account .btn-outline-primary {
+    color: var(--primary-blue);
+    border-color: var(--primary-blue);
+}
+
+.navbar-account .btn-outline-primary:hover,
+.navbar-account .btn-outline-primary:focus {
+    color: #fff;
+    background: var(--primary-blue);
+}
+
+.navbar-account .btn {
+    min-height: 34px;
+    padding: .35rem .75rem;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(14,72,150,.12);
 }
 
 .site-main {
@@ -286,6 +328,26 @@ body {
 }
 
 @media (max-width: 991px) {
+    .university-nav .container {
+        position: relative;
+        flex-wrap: wrap;
+    }
+
+    .navbar-account {
+        position: absolute;
+        top: 50%;
+        right: 60px;
+        width: auto;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        transform: translateY(-50%);
+    }
+
+    .navbar-account__identity {
+        display: none;
+    }
+
     .student-main,
     .student-side { grid-column: span 12; }
 }
